@@ -6,7 +6,7 @@ A Retrieval-augmented generation (RAG) that answers questions grounded solely in
 ## Vision
 The primary goal of Zoned is reducing hallucination: A system that answers only from the documents it's given, and says "not in the documents" instead of outputting something plausible when the answer isn't even there. Handing an LLM a question and letting it answer from memory allows it to confidently make things up; LLM's are trained to be helpful, and "I don't know" fights that instinct. In order to stop this instinct, the retrieval must be grounded and verified before outputting any answers.
 
-Retrieval is implemented in raw SQL over PostgreSQL + pgvector, not hidden behind a framework or an ORM. Implementing the retrieval layer directly in SQL instead of reaching for a library enables me to specifically build everything into one Postgres database, allowing me to debug retrieval and grounding problems directly how I want to. Layer by layer, this will eventually let me to build Zoned into a hybrid-search RAG system with citation verification and cross-encoder reranking. Raw SQL is also a deliberate architectural choice for this project, allowing me to build SQL fluency.
+Retrieval is implemented in raw SQL over PostgreSQL + pgvector, not hidden behind a framework or an ORM. Implementing the retrieval layer directly in SQL instead of reaching for a library enables me to specifically build everything into one Postgres database, allowing me to debug retrieval and grounding problems directly how I want to. Layer by layer, this has let me build Zoned into a hybrid-search RAG system with cross-encoder reranking, with citation verification coming next. Raw SQL is also a deliberate architectural choice for this project, allowing me to build SQL fluency.
 
 ## Tech stack
 
@@ -14,11 +14,12 @@ This is the *current* tech stack as of project state
 
 **Core** — Python 3.13 · PostgreSQL 16 + pgvector · Docker Compose
 
-**Retrieval** — raw SQL via psycopg 3 (no ORM), HNSW index with cosine
-distance, `tsvector`/GIN full-text column for eventual hybrid search
+**Retrieval** — raw SQL via psycopg 3 (no ORM) · hybrid search: HNSW cosine +
+`tsvector`/GIN full text, merged with reciprocal rank fusion · local
+cross-encoder reranking with `BAAI/bge-reranker-v2-m3`
 
-**Ingestion** — Docling (PDF → text with page provenance) · tiktoken ·
-OpenAI `text-embedding-3-small` (1536d)
+**Ingestion** — Docling (PDF → text and tables, with page provenance) ·
+structure-aware chunking · tiktoken · OpenAI `text-embedding-3-small` (1536d)
 
 **Generation** — Anthropic Messages API (Claude)
 
@@ -33,9 +34,9 @@ OpenAI `text-embedding-3-small` (1536d)
 | 0 | Corpus, golden sets, environment | Done |
 | 1 | Skeleton: input one PDF, output one answer, a real schema | Done |
 | 2 | Multi-document retrieval, idempotent ingestion, attribution | Done |
-| 3 | Hybrid search, reranking, contextual retrieval | In-progress |
-| 4 | Grounding and reliable refusal (retrieval floor, citations, span verification) | Planned |
-| 5 |  | TBD |
+| 3 | Table-aware ingestion, hybrid search, reranking, chunk context | Done |
+| 4 | Verified citations and reliable refusal | Next |
+| 5 | App: upload PDFs, chat, click a citation to see its source | Planned |
 
 
 ## Corpora
@@ -47,6 +48,41 @@ Golden set contains 4 different question types
 - **which_document**: Questions that test the retrievals ability to select the correct source document before the correct passage
 - **refusal**: Questions that currently can _not_ be answered from sources in the corpora, and should be refused.
 - **expected_fail**: Questions that the RAG system is currently unable to answer due to current limited parsing capabilities; Currently excluded in evaluations.
+
+## Phase 3
+
+### What changed
+- **Tables** are now read. Phase 2 never saw the tables Docling detected.
+- **Chunks** follow headings, paragraphs and tables instead of a fixed token count, and running headers and footers are left out.
+- **Pages** are tracked through each chunk, so a fact can be cited on its real page.
+- **Context** (document, year, section) is searched along with each chunk, but is never part of the quoted text.
+- **Hybrid search** merges dense and keyword rankings. The keyword half matches *any* question word; requiring every word matched nothing for most questions.
+- **Reranking** scores the top 30 candidates with a cross-encoder and keeps 5.
+
+### Results
+23 answerable and 10 refusal questions, top 5 chunks. Retrieval is scored against the current golden set.
+
+| Metric | Phase 2 | Dense only | + Hybrid | + Rerank |
+| --- | --- | --- | --- | --- |
+| attribution@1 | 19/23 | 22/23 | 21/23 | **21/23** |
+| attribution@k | 23/23 | 23/23 | 23/23 | **23/23** |
+| expected_page in hits | 8/23* | 18/23 | 20/23 | **20/23** |
+| answered correctly | 17/23 | - | - | **23/23**† |
+| wrongly refused | 2/23 | - | - | **0/23**† |
+| correct refusals | 10/10 | - | - | **10/10**† |
+
+\* Phase 2 only recorded the page a chunk started on, so its score is understated.<br>
+† First-pass review of the answers, with main figures checked against the cited pages. Hand grading still to be done.
+
+### Diagnosis
+- "Dense only" uses Phase 2's search over the new chunks, so its gain comes mostly from ingestion.
+- F04: Dense search ranked the right document first but missed the page with the answer. Keyword search found it, and reranking lifted it into the top 5.
+- F06: Phase 2 estimated R&D spend at $18.6 billion. The table is now read, and the answer is the exact $18,497 million.
+- F03, F06, W05: Counted as expected_page misses, but answered correctly from other pages that state the same figure.
+- F17: The 2025 AI Index still ranks just above the correct 2026 one. Answered correctly.
+- F03: Says a figure appears in both documents but cites the same one twice. This is what Phase 4's claim checking is for.
+- Golden set updates: F07 accepts either 10-K, since both name the auditor and the year; F09 accepts 400M or 406M, since the paper gives both.
+- These questions guided the changes above, so 23/23 likely overstates performance on new ones. The synthetic set is the next check.
 
 ## Phase 2
 
@@ -175,6 +211,17 @@ uv run zoned-chatbot "What generator model does RAG use?"
 # 6. Score a run, then compare it with an earlier one
 uv run python eval/run.py my-run
 uv run python eval/run.py --compare eval/baseline_phase2_v3.json eval/runs/my-run.json
+```
+
+### Testing on the synthetic corpus
+It gets its own database, so the two corpora never mix.
+```bash
+docker compose exec db createdb -U zoned zoned_gen
+export DATABASE_URL=postgresql://zoned:zoned@localhost:5433/zoned_gen
+uv run alembic upgrade head
+uv run python -m zoned_chatbot.ingest corpus_gen
+uv run python eval/run.py gen-rerank --golden eval_gen/golden_set.jsonl
+unset DATABASE_URL        # back to the real corpus
 ```
 
 

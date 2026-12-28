@@ -3,6 +3,7 @@
 uv run python eval/run.py NAME                       # full run, saved to eval/runs/
 uv run python eval/run.py NAME --mode hybrid         # switch off later steps
 uv run python eval/run.py NAME --retrieval-only      # skip Claude: quick and nearly free
+uv run python eval/run.py NAME --golden FILE         # use another golden set
 uv run python eval/run.py --compare OLD.json NEW.json
 
 Modes: dense (Phase 2's method), hybrid (+ keywords), rerank (+ reranker, default).
@@ -42,18 +43,24 @@ def checks(row: dict) -> dict[str, bool]:
         pages = h.get("pages") or [h["page"]]
         return h["doc"] in docs and row["expected_page"] in pages
 
-    return {
+    out = {
         "right doc first": bool(hits) and hits[0]["doc"] in docs,
         "right doc in top k": any(h["doc"] in docs for h in hits),
-        "right page in top k": any(has_page(h) for h in hits),
     }
+    # The synthetic golden set doesn't record pages
+    if row["expected_page"] is not None:
+        out["right page in top k"] = any(has_page(h) for h in hits)
+    return out
 
 
 def load(path: Path) -> dict[str, dict]:
-    """Answerable rows by id, judged against the current golden set."""
+    """Answerable rows by id, judged against the golden set as it is now."""
     data = json.loads(path.read_text())
-    rows = data["results"] if isinstance(data, dict) else data
-    gold = {r["id"]: r for r in golden()}
+    rows, source = data, GOLDEN
+    if isinstance(data, dict):
+        rows = data["results"]
+        source = ROOT / data["config"].get("golden", GOLDEN)
+    gold = {r["id"]: r for r in golden(source)}
     return {
         r["id"]: r
         | {k: gold[r["id"]].get(k) for k in ("expected_docs", "expected_page")}
@@ -62,8 +69,8 @@ def load(path: Path) -> dict[str, dict]:
     }
 
 
-def golden() -> list[dict]:
-    lines = GOLDEN.read_text().splitlines()
+def golden(path: Path) -> list[dict]:
+    lines = path.read_text().splitlines()
     rows = [json.loads(line) for line in lines if line.strip()]
     return [r for r in rows if r["type"] != "expected_fail"]
 
@@ -77,6 +84,8 @@ def summarize(path: Path) -> None:
 def compare(old: Path, new: Path) -> None:
     a, b = load(old), load(new)
     shared = [i for i in a if i in b]
+    if not shared:
+        raise SystemExit("These runs have no questions in common.")
     print(f"{old.stem} -> {new.stem}, {len(shared)} answerable questions\n")
 
     for name in checks(a[shared[0]]):
@@ -89,7 +98,9 @@ def compare(old: Path, new: Path) -> None:
             print(f"    worse:  {', '.join(sorted(was - now))}")
 
 
-def run(name: str, mode: str, retrieval_only: bool) -> None:
+def run(name: str, mode: str, retrieval_only: bool, source: Path) -> None:
+    source = source.resolve()
+    rows = golden(source)
     out_path = RUNS / f"{name}.json"
     if out_path.exists():
         raise SystemExit(f"{out_path} already exists. Pick a new name.")
@@ -97,10 +108,13 @@ def run(name: str, mode: str, retrieval_only: bool) -> None:
     partial = RUNS / f"{name}.partial.json"
 
     settings = {s.lower(): getattr(config, s) for s in SETTINGS}
-    settings |= {"mode": mode, "retrieval_only": retrieval_only}
+    settings |= {
+        "mode": mode,
+        "retrieval_only": retrieval_only,
+        "golden": str(source.relative_to(ROOT)),
+    }
 
     out: list[dict] = []
-    rows = golden()
     for n, r in enumerate(rows, 1):
         rec = {
             "id": r["id"],
@@ -153,13 +167,14 @@ def main() -> None:
     ap.add_argument("name", nargs="?", help="name for this run")
     ap.add_argument("--mode", choices=MODES, default="rerank")
     ap.add_argument("--retrieval-only", action="store_true")
+    ap.add_argument("--golden", type=Path, default=GOLDEN, help="golden set to use")
     ap.add_argument("--compare", nargs=2, type=Path, metavar=("OLD", "NEW"))
     args = ap.parse_args()
 
     if args.compare:
         compare(*args.compare)
     elif args.name:
-        run(args.name, args.mode, args.retrieval_only)
+        run(args.name, args.mode, args.retrieval_only, args.golden)
     else:
         ap.error("give the run a name, or use --compare")
 
