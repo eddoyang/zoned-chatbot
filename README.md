@@ -166,14 +166,15 @@ uv sync
 # 3. Apply the schema
 uv run alembic upgrade head
 
-# 4. Ingest a document
-uv run python -m zoned_chatbot.ingest corpus/rag_lewis.pdf
+# 4. Ingest a folder of documents
+uv run python -m zoned_chatbot.ingest corpus
 
 # 5. Ask a question
 uv run zoned-chatbot "What generator model does RAG use?"
 
-# 6. Run the eval baseline
-uv run python eval/run.py
+# 6. Score a run, then compare it with an earlier one
+uv run python eval/run.py my-run
+uv run python eval/run.py --compare eval/baseline_phase2_v3.json eval/runs/my-run.json
 ```
 
 

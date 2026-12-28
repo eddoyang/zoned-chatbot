@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import re
 import sys
 from collections import Counter
 from dataclasses import dataclass
@@ -16,7 +17,10 @@ from .embed import embed_texts
 from .parse import parse
 
 SQL_FIND_BY_HASH = """
-    SELECT id, filename FROM documents WHERE content_hash = %(content_hash)s
+    SELECT d.id, d.filename,
+            EXISTS (SELECT 1 FROM pages p WHERE p.doc_id = d.id) AS has_pages
+    FROM documents d
+    WHERE d.content_hash = %(content_hash)s
 """
 
 SQL_FIND_BY_FILENAME = """
@@ -32,8 +36,15 @@ SQL_INSERT_DOC = """
 
 SQL_INSERT_CHUNKS = """
     INSERT INTO chunks 
-    (doc_id, chunk_index, content, page, char_start, char_end, embedding)
-    VALUES (%(doc_id)s, %(chunk_index)s, %(content)s, %(page)s, %(char_start)s, %(char_end)s, %(embedding)s)
+    (doc_id, chunk_index, content, heading, context, chunk_type,
+     page, char_start, char_end, embedding)
+    VALUES (%(doc_id)s, %(chunk_index)s, %(content)s, %(heading)s, %(context)s,
+            %(chunk_type)s, %(page)s, %(char_start)s, %(char_end)s, %(embedding)s)
+"""
+
+SQL_INSERT_PAGES = """
+    INSERT INTO pages (doc_id, page, char_start)
+    VALUES (%(doc_id)s, %(page)s, %(char_start)s)
 """
 
 SQL_DELETE_DOC = """
@@ -61,6 +72,12 @@ class Result:
     detail: str = ""
 
 
+def readable_title(stem: str) -> str:
+    """nvda_10k_fy2026 -> nvda 10k fiscal year 2026, so its words are searchable."""
+    title = re.sub(r"[_\-]+", " ", stem)
+    return re.sub(r"\bfy ?(\d{4})\b", r"fiscal year \1", title, flags=re.IGNORECASE)
+
+
 def ingest_one(
     conn: psycopg.Connection, path: Path, root: Path, replace: bool = False
 ) -> Result:
@@ -73,21 +90,26 @@ def ingest_one(
         row = cur.fetchone()
 
         if row is not None:
-            # Same content, same path; already exists
-            if row["filename"] == rel:
-                return Result(rel, "skipped", "already ingested")
+            same_path = row["filename"] == rel
 
             # Same content, different path, old file still on disk; duplicate
-            old = root / row["filename"]
-            if old.exists():
+            if not same_path and (root / row["filename"]).exists():
                 return Result(rel, "failed", f"identical content to {row['filename']}")
 
-            # Same content, different path, old file gone; rename
-            cur.execute(SQL_UPDATE_FILENAME, {"id": row["id"], "filename": rel})
-            return Result(rel, "renamed", f"was {row['filename']}")
+            if not row["has_pages"]:
+                # Ingested before Phase 3, so its tables and pages are missing
+                stale_id = row["id"]
+            elif same_path:
+                return Result(rel, "skipped", "already ingested")
+            else:
+                # Same content, different path, old file gone; rename
+                cur.execute(SQL_UPDATE_FILENAME, {"id": row["id"], "filename": rel})
+                return Result(rel, "renamed", f"was {row['filename']}")
 
-        cur.execute(SQL_FIND_BY_FILENAME, {"filename": rel})
-        rows = cur.fetchall()
+        rows = []
+        if stale_id is None:
+            cur.execute(SQL_FIND_BY_FILENAME, {"filename": rel})
+            rows = cur.fetchall()
 
         if len(rows) > 1:
             return Result(rel, "failed", f"{len(rows)} rows share this filename")
@@ -103,8 +125,12 @@ def ingest_one(
             stale_id = rows[0]["id"]
 
     parsed = parse(path)
-    chunks = chunk(parsed)
-    vectors = embed_texts([c.content for c in chunks])
+    if not parsed.page_starts:
+        raise ValueError("no readable text; is this a scanned PDF?")
+
+    title = readable_title(path.stem)
+    chunks = chunk(parsed, title)
+    vectors = embed_texts([f"{c.context}\n\n{c.content}" for c in chunks])
 
     with conn.transaction(), conn.cursor() as cur:
         if stale_id is not None:
@@ -113,7 +139,7 @@ def ingest_one(
         cur.execute(
             SQL_INSERT_DOC,
             {
-                "title": path.stem,
+                "title": title,
                 "filename": rel,
                 "content_hash": content_hash,
                 "page_count": parsed.page_count,
@@ -133,6 +159,9 @@ def ingest_one(
                     "doc_id": doc_id,
                     "chunk_index": c.index,
                     "content": c.content,
+                    "heading": c.heading,
+                    "context": c.context,
+                    "chunk_type": c.chunk_type,
                     "page": c.page,
                     "char_start": c.char_start,
                     "char_end": c.char_end,
@@ -142,8 +171,21 @@ def ingest_one(
             ],
         )
 
+        cur.executemany(
+            SQL_INSERT_PAGES,
+            [
+                {"doc_id": doc_id, "page": page, "char_start": start}
+                for start, page in parsed.page_starts
+            ],
+        )
+
     status = "replaced" if stale_id is not None else "ingested"
-    return Result(rel, status, f"{len(chunks)} chunks, {parsed.page_count} pages")
+    tables = sum(c.chunk_type == "table" for c in chunks)
+    return Result(
+        rel,
+        status,
+        f"{len(chunks)} chunks ({tables} with tables), {parsed.page_count} pages",
+    )
 
 
 def ingest_dir(root: Path, replace: bool = False, force: bool = False) -> list[Result]:
