@@ -38,6 +38,9 @@ OpenAI `text-embedding-3-small` (1536d)
 | 5 |  | TBD |
 
 
+## Corpora
+`corpus_gen/` and `eval_gen/` contain synthetic documents about a fictional company and matching test questions. The real corpus isn't included in this repo.
+
 ## Golden Set Evaluation
 Golden set contains 4 different question types
 - **factual**: Questions that can be answered from sources in the corpora.

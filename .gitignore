@@ -9,27 +9,38 @@ wheels/
 # Virtual environments
 .venv/
 
-# Secrets
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Secrets (keep the template)
 .env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
 
 # Generated data
 data/
-
-# macOS
-.DS_Store
-
 
 # Corpus
 corpus/
 
 # Other
 docs/
+other/
+scratch_*.py
+grade.py
 
 # Archives
 *.zip
 
-# Scratch
-scratch_*.py
-
-# Grade
-grade.py

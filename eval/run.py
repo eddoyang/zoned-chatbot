@@ -11,8 +11,7 @@ from zoned_chatbot.config import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "eval/baseline_phase2_v3.json"
-
+OUT = ROOT / "eval/baseline_phase3_hybrid.json"
 
 CONFIG = {
     "embed_model": EMBED_MODEL,
