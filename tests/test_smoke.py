@@ -1,8 +1,13 @@
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.mark.skipif(
+    not (ROOT / "corpus").is_dir(), reason="corpus/ is gitignored, absent in CI"
+)
 def test_corpus_exists():
     pdfs = list((ROOT / "corpus").glob("*.pdf"))
     assert len(pdfs) >= 6, f"expected 6+ PDFs, found {len(pdfs)}"
