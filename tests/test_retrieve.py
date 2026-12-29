@@ -4,9 +4,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from zoned_chatbot import retrieve as retrieve_module
 from zoned_chatbot.config import RERANK_POOL
-from zoned_chatbot.retrieve import retrieve
+from zoned_chatbot.retrieval import retrieve as retrieve_module
+from zoned_chatbot.retrieval.retrieve import retrieve
 
 
 @pytest.fixture
@@ -41,7 +41,7 @@ def test_rerank_reorders_a_wider_pool_then_keeps_k(cursor, monkeypatch):
 
     # Replaces the real module, so the model is never loaded.
     fake = SimpleNamespace(score=score)
-    monkeypatch.setitem(sys.modules, "zoned_chatbot.rerank", fake)
+    monkeypatch.setitem(sys.modules, "zoned_chatbot.retrieval.rerank", fake)
 
     hits = retrieve("question", k=2)
 

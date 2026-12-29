@@ -3,8 +3,8 @@ from pgvector import Vector
 from pgvector.psycopg import register_vector
 from psycopg.rows import dict_row
 
-from .config import DATABASE_URL, EF_SEARCH, POOL_SIZE, RERANK_POOL, TOP_K
-from .embed import embed_query
+from ..config import DATABASE_URL, EF_SEARCH, POOL_SIZE, RERANK_POOL, TOP_K
+from ..embed import embed_query
 
 MODES = ("dense", "hybrid", "rerank")
 

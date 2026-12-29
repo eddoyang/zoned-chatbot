@@ -3,8 +3,8 @@ from dataclasses import dataclass
 
 from anthropic import Anthropic
 
-from .config import ANSWER_MODEL, TOP_K
-from .retrieve import retrieve
+from ..config import ANSWER_MODEL, TOP_K
+from ..retrieval.retrieve import retrieve
 
 client = Anthropic()
 

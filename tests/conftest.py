@@ -8,7 +8,7 @@ from docling_core.types.doc import (
     TableData,
 )
 
-from zoned_chatbot.parse import ParsedDoc, from_docling
+from zoned_chatbot.ingestion.parse import ParsedDoc, from_docling
 
 
 def prov(page: int, span: tuple[int, int] = (0, 1)) -> ProvenanceItem:

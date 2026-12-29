@@ -11,10 +11,10 @@ from pgvector import Vector
 from pgvector.psycopg import register_vector
 from psycopg.rows import dict_row
 
-from .chunk import chunk
-from .config import DATABASE_URL
-from .embed import embed_texts
-from .parse import parse
+from ..config import DATABASE_URL
+from ..embed import embed_texts
+from ..ingestion.chunk import chunk
+from ..ingestion.parse import parse
 
 SQL_FIND_BY_HASH = """
     SELECT d.id, d.filename,

@@ -16,8 +16,8 @@ import json
 from pathlib import Path
 
 from zoned_chatbot import config
-from zoned_chatbot.ask import ask
-from zoned_chatbot.retrieve import MODES, retrieve
+from zoned_chatbot.pipelines.ask import ask
+from zoned_chatbot.retrieval.retrieve import MODES, retrieve
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "eval/runs"

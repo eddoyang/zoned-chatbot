@@ -3,7 +3,7 @@ from dataclasses import dataclass, replace
 
 import tiktoken
 
-from .config import CHUNK_OVERLAP, CHUNK_TOKENS
+from ..config import CHUNK_OVERLAP, CHUNK_TOKENS
 from .parse import Block, ParsedDoc, page_at
 
 _enc = tiktoken.get_encoding("cl100k_base")
