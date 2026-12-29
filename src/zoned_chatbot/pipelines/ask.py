@@ -1,3 +1,4 @@
+import json
 import re
 import sys
 from dataclasses import dataclass, field
@@ -5,8 +6,9 @@ from dataclasses import dataclass, field
 from anthropic import Anthropic
 
 from ..config import ANSWER_MODEL, MIN_RERANK, TOP_K
-from ..grounding.cite import Citation, document, resolve
+from ..grounding.cite import Citation, document, find_quote, passage, resolve
 from ..grounding.verify import verify
+from ..local import chat
 from ..retrieval.retrieve import retrieve
 
 client = Anthropic()
@@ -44,6 +46,35 @@ Examples of when to refuse:
 
 Example of when to correct instead:
 - Asked why sales fell when the documents say they rose: say they rose, and cite it."""
+
+
+# Only Claude has built-in citations. A local model copies out a quote for each claim
+# instead, and the code looks that quote up in the passage.
+LOCAL_SYSTEM = f"""{SYSTEM}
+
+The documents are numbered passages. Reply as JSON with a list of claims. Each claim is \
+one sentence of the answer, the number of the passage that supports it, and a quote \
+copied exactly, character for character, from that passage. To refuse, return one claim \
+whose text is exactly {REFUSAL}, with passage 0 and an empty quote."""
+
+LOCAL_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "claims": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string"},
+                    "passage": {"type": "integer"},
+                    "quote": {"type": "string"},
+                },
+                "required": ["text", "passage", "quote"],
+            },
+        }
+    },
+    "required": ["claims"],
+}
 
 
 @dataclass
@@ -96,16 +127,7 @@ def _reply(messages: list[dict], hits: list[dict]) -> list[Segment]:
     ]
 
 
-def ask(question: str, hits: list[dict] | None = None) -> Answer:
-    if hits is None:
-        hits = retrieve(question, k=TOP_K)
-
-    # Nothing relevant was found, so don't give the model a chance to improvise.
-    # Only the reranker's scores are comparable between questions.
-    best = max((h.get("rerank_score", 1.0) for h in hits), default=0.0)
-    if best < MIN_RERANK:
-        return Answer(hits, refused=True)
-
+def _claude_answer(question: str, hits: list[dict]) -> tuple[list[Segment], str]:
     content = [
         *(document(h) for h in hits),
         {"type": "text", "text": f"Question: {question}"},
@@ -122,6 +144,44 @@ def ask(question: str, hits: list[dict] | None = None) -> Answer:
         ]
         segments = _reply(messages, hits)
         raw += "\n---\n" + "".join(s.text for s in segments)
+    return segments, raw
+
+
+def _local_answer(question: str, hits: list[dict]) -> tuple[list[Segment], str]:
+    passages = "\n\n".join(passage(n, h) for n, h in enumerate(hits, 1))
+    raw = chat(
+        ANSWER_MODEL,
+        LOCAL_SYSTEM,
+        f"{passages}\n\nQuestion: {question}",
+        LOCAL_SCHEMA,
+    )
+
+    # One sentence supported by two passages comes back as two claims
+    segments: dict[str, Segment] = {}
+    for claim in json.loads(raw)["claims"]:
+        text = claim["text"].strip()
+        if not text:
+            continue
+        segment = segments.setdefault(text, Segment(f"{text} "))
+        # A quote that isn't in the passage is dropped, which leaves the claim uncited
+        citation = find_quote(claim["quote"], claim["passage"] - 1, hits)
+        if citation and citation not in segment.citations:
+            segment.citations.append(citation)
+    return list(segments.values()), raw
+
+
+def ask(question: str, hits: list[dict] | None = None) -> Answer:
+    if hits is None:
+        hits = retrieve(question, k=TOP_K)
+
+    # Nothing relevant was found, so don't give the model a chance to improvise.
+    # Only the reranker's scores are comparable between questions.
+    best = max((h.get("rerank_score", 1.0) for h in hits), default=0.0)
+    if best < MIN_RERANK:
+        return Answer(hits, refused=True)
+
+    write = _claude_answer if ANSWER_MODEL.startswith("claude-") else _local_answer
+    segments, raw = write(question, hits)
 
     # Still no citations means nothing here came from the documents.
     if not any(s.citations for s in segments):

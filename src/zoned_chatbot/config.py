@@ -34,7 +34,8 @@ POOL_SIZE = 50  # candidates taken from each of dense and keyword search
 EF_SEARCH = 100  # must be >= POOL_SIZE, or HNSW returns fewer rows than asked
 RERANK_POOL = 30  # fused candidates handed to the reranker
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
-ANSWER_MODEL = "claude-sonnet-5"
+# A Claude model, or one in Ollama such as qwen3.5:9b
+ANSWER_MODEL = os.environ.get("ANSWER_MODEL", "claude-sonnet-5")
 CHECK_MODEL = "claude-haiku-5-5"  # judges whether each citation supports its claim
 REWRITE_MODEL = "claude-haiku-5-5"  # turns follow-ups into full questions
 EARLIER_QUESTIONS = 5  # how far back a follow-up can refer

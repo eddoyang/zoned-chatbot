@@ -1,6 +1,7 @@
 """What went wrong, in words that help. The details go to the terminal."""
 
 import anthropic
+import httpx
 import openai
 import psycopg
 
@@ -11,6 +12,7 @@ KNOWN = (
     psycopg.errors.UndefinedColumn,
     anthropic.APIError,
     openai.APIError,
+    httpx.HTTPError,
     RuntimeError,
     ValueError,
 )
@@ -29,6 +31,8 @@ def explain(exc: Exception) -> tuple[int, str]:
         return 502, "An API key was rejected. Check the keys in your .env file."
     if isinstance(exc, (anthropic.APIConnectionError, openai.APIConnectionError)):
         return 502, "Could not reach the AI service. Check your connection."
+    if isinstance(exc, httpx.HTTPError):
+        return 502, "The local model didn't answer. Check that Ollama is running."
     if isinstance(exc, (anthropic.APIError, openai.APIError)):
         return 502, "The AI service returned an error. Try again in a minute."
     return 500, "Something went wrong. The terminal shows the details."

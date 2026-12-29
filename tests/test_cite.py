@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from zoned_chatbot.grounding.cite import document, pieces, resolve
+from zoned_chatbot.grounding.cite import document, find_quote, pieces, resolve
 
 
 @pytest.fixture
@@ -71,3 +71,18 @@ def test_the_same_passage_from_overlapping_chunks_is_one_source(hit):
     again = raw(0, 1, "Sales rose.")
     again.document_index = 1
     assert resolve(again, [hit, hit]) == first
+
+
+def test_a_copied_quote_is_found_and_widened_to_whole_rows(hit):
+    c = find_quote("R&D |  18,497", 0, [hit])
+    assert (c.quote, c.pages) == ("| R&D | 18,497 |", "p.8")
+    c = find_quote("They kept rising", 0, [hit])
+    assert (c.quote, c.pages) == ("They kept\nrising all year.", "pp.7-8")
+
+
+@pytest.mark.parametrize(
+    ("quote", "index"),
+    [("Sales fell.", 0), ("", 0), ("Sales rose.", 1), ("Sales rose.", -1)],
+)
+def test_a_quote_that_isnt_in_the_passage_is_no_citation(hit, quote, index):
+    assert find_quote(quote, index, [hit]) is None

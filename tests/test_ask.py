@@ -38,6 +38,8 @@ def verdicts(*values: str) -> SimpleNamespace:
 def claude(monkeypatch):
     """Queue up replies; returns the requests that were sent."""
 
+    monkeypatch.setattr(ask_module, "ANSWER_MODEL", "claude-test")
+
     def queue(*replies, stop="end_turn"):
         sent = []
         waiting = list(replies)
@@ -176,3 +178,62 @@ def test_cut_off_answer_is_an_error_not_an_answer(claude):
     claude([text("Leave is")], stop="max_tokens")
     with pytest.raises(RuntimeError, match="stopped early"):
         ask("How much leave?", hits=[HIT])
+
+
+@pytest.fixture
+def local(monkeypatch, claude):
+    """Answer with a local model. Claude still checks the claims."""
+
+    def reply(*claims, verdict=()):
+        monkeypatch.setattr(ask_module, "ANSWER_MODEL", "qwen3.5:9b")
+        found = [
+            dict(zip(("text", "passage", "quote"), c, strict=True)) for c in claims
+        ]
+        prompts = []
+
+        def chat(model, system, prompt, schema):
+            prompts.append(prompt)
+            return json.dumps({"claims": found})
+
+        monkeypatch.setattr(ask_module, "chat", chat)
+        return prompts, claude([verdicts(*verdict)])
+
+    return reply
+
+
+def test_local_answer_is_cited_from_our_own_text(local):
+    prompts, _ = local(
+        ("You get twenty days.", 1, "twenty  days"),
+        ("It resets in May.", 1, "It resets in May."),
+        verdict=["supported", "supported"],
+    )
+    answer = ask("How much leave?", hits=[HIT])
+    assert answer.text == "You get twenty days.[1] It resets in May.[2]"
+    assert answer.sources[0].quote == "Leave is twenty days."
+    assert '<passage number="1" file="handbook.pdf">' in prompts[0]
+
+
+def test_local_claim_with_a_made_up_quote_is_unverified(local):
+    local(
+        ("You get twenty days.", 1, "Leave is twenty days."),
+        ("You can carry over ten.", 1, "Ten days carry over."),
+        verdict=["supported", "unsupported"],
+    )
+    answer = ask("How much leave?", hits=[HIT])
+    assert answer.text.endswith("You can carry over ten. [unverified]")
+    assert len(answer.sources) == 1
+
+
+def test_local_answer_with_no_real_quote_is_never_shown(local):
+    _, sent = local(("Paris.", 1, "Paris is the capital."))
+    assert ask("Capital of France?", hits=[HIT]).refused
+    assert sent == []
+
+
+def test_repeated_local_claim_is_shown_once_with_both_sources(local):
+    local(
+        ("You get twenty days.", 1, "Leave is twenty days."),
+        ("You get twenty days.", 1, "It resets in May."),
+        verdict=["supported"],
+    )
+    assert ask("How much leave?", hits=[HIT]).text == "You get twenty days.[1][2]"

@@ -87,3 +87,40 @@ def resolve(raw, hits: list[dict]) -> Citation:
         page_end=cited[-1].page,
         quote=quote,
     )
+
+
+def passage(number: int, hit: dict) -> str:
+    """One chunk as a numbered passage, for models without built-in citations."""
+    return (
+        f'<passage number="{number}" file="{hit["filename"]}">\n'
+        f"{hit['context']}\n\n{hit['content']}\n</passage>"
+    )
+
+
+def find_quote(quote: str, index: int, hits: list[dict]) -> Citation | None:
+    """The passage a model quoted, cut from our own text. None if it isn't there.
+
+    Only spacing may differ. The citation is widened to whole sentences or table rows,
+    so a quote of a few characters can't be shown out of context.
+    """
+    wanted = "".join(quote.split())
+    if not wanted or not 0 <= index < len(hits):
+        return None
+
+    hit = hits[index]
+    text = hit["content"]
+    where = [i for i, ch in enumerate(text) if not ch.isspace()]
+    at = "".join(text[i] for i in where).find(wanted)
+    if at < 0:
+        return None
+
+    start, end = where[at], where[at + len(wanted) - 1] + 1
+    cited = [p for p in pieces(hit) if p.start < end and p.end > start]
+    return Citation(
+        hit=index,
+        filename=hit["filename"],
+        title=hit["title"],
+        page=cited[0].page,
+        page_end=cited[-1].page,
+        quote=text[cited[0].start : cited[-1].end],
+    )
