@@ -13,10 +13,11 @@ def test_corpus_exists():
     assert len(pdfs) >= 6, f"expected 6+ PDFs, found {len(pdfs)}"
 
 
-def test_golden_set_is_valid_jsonl():
+@pytest.mark.parametrize("name", ["golden_set.jsonl", "golden_tricky.jsonl"])
+def test_golden_set_is_valid_jsonl(name):
     import json
 
-    path = ROOT / ("eval/golden_set.jsonl")
+    path = ROOT / "eval" / name
 
     if path.stat().st_size == 0:
         return  # set not written

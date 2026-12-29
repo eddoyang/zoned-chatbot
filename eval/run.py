@@ -8,11 +8,13 @@ uv run python eval/run.py NAME --golden FILE         # use another golden set
 uv run python eval/run.py --compare OLD.json NEW.json
 
 Modes: dense (Phase 2's method), hybrid (+ keywords), rerank (+ reranker, default).
+Citations are checked by code and a second model, and refusals are counted.
 Whether an answer is *right* still needs hand grading with grade.py --run FILE.
 """
 
 import argparse
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 from zoned_chatbot import config
@@ -25,6 +27,8 @@ GOLDEN = ROOT / "eval/golden_set.jsonl"
 SETTINGS = (
     "EMBED_MODEL",
     "ANSWER_MODEL",
+    "CHECK_MODEL",
+    "MIN_RERANK",
     "RERANK_MODEL",
     "CHUNK_TOKENS",
     "CHUNK_OVERLAP",
@@ -78,8 +82,30 @@ def golden(path: Path) -> list[dict]:
 
 def summarize(path: Path) -> None:
     scored = [checks(r) for r in load(path).values()]
-    for name in scored[0]:
-        print(f"  {name:<22} {sum(s[name] for s in scored)}/{len(scored)}")
+    for name in ("right doc first", "right doc in top k", "right page in top k"):
+        found = [s[name] for s in scored if name in s]
+        if found:
+            print(f"  {name:<22} {sum(found)}/{len(found)}")
+
+    rows = json.loads(path.read_text())["results"]
+    if "refused" not in rows[0]:
+        return
+
+    unanswerable = [r["refused"] for r in rows if r["type"] == "refusal"]
+    answerable = [r["refused"] for r in rows if r["type"] != "refusal"]
+    print(f"  {'correctly refused':<22} {sum(unanswerable)}/{len(unanswerable)}")
+    print(f"  {'wrongly refused':<22} {sum(answerable)}/{len(answerable)}")
+
+    claims = [
+        (r["id"], s) for r in rows for s in r["segments"] if s["verdict"] != "no_claim"
+    ]
+    # A claim can also rest on a citation elsewhere in its sentence
+    cited = sum(bool(s["citations"]) or s["verdict"] == "supported" for _, s in claims)
+    print(f"  {'claims cited':<22} {cited}/{len(claims)}")
+    doubts = [(i, s) for i, s in claims if s["verdict"] == "unsupported"]
+    print(f"  {'claims supported':<22} {len(claims) - len(doubts)}/{len(claims)}")
+    for i, s in doubts:
+        print(f"    {i}: {s['text'].strip()[:90]!r}\n      {s['reason']}")
 
 
 def compare(old: Path, new: Path) -> None:
@@ -142,7 +168,11 @@ def run(name: str, mode: str, retrieval_only: bool, source: Path) -> None:
                 for h in hits
             ]
             if not retrieval_only:
-                rec["answer"] = ask(r["question"], hits).text
+                answer = ask(r["question"], hits)
+                rec["answer"] = answer.text
+                rec["refused"] = answer.refused
+                rec["raw"] = answer.raw
+                rec["segments"] = [asdict(s) for s in answer.segments]
         except Exception as exc:  # noqa: BLE001
             rec["error"] = f"{type(exc).__name__}: {exc}"
             print(f"failed {r['id']}: {rec['error']}")
