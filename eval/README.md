@@ -13,7 +13,8 @@ How Zoned is scored, and what each phase's results showed. For what Zoned is and
 - [Phase 1](#phase-1): one document
 
 ## Running it
-Run these from the top of the repo, with the real corpus ingested.
+Run these from the top of the repo, with the real corpus ingested (`uv run zoned-ingest corpus_eval`). Those PDFs aren't in the repo.
+
 Runs use the models in your settings, which are local unless you change them. Phases 1 to 5 and the first final run used Claude and OpenAI.
 ```bash
 # Score a run, saved to eval/runs/phase4/my-run.json
@@ -34,17 +35,6 @@ uv run python eval/check.py phase6/my-check eval/runs/phase6/answers-v2.json
 
 # Compare two runs
 uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/phase4/citations-v3.json
-```
-
-### Synthetic documents
-`corpus_gen/` is about a fictional company. It gets its own database, so it never mixes with the real corpus. Results here are not an evaluation.
-```bash
-docker compose exec db createdb -U zoned zoned_gen
-export DATABASE_URL=postgresql://zoned:zoned@localhost:5433/zoned_gen
-uv run alembic upgrade head
-uv run zoned-ingest corpus_gen
-uv run python eval/run.py debug/gen --golden eval_gen/golden_set.jsonl
-unset DATABASE_URL        # back to the real corpus
 ```
 
 ## Golden set
@@ -211,7 +201,7 @@ The switch keeps search, charts and follow-ups local, and has Claude write and c
 - These questions guided the instructions, so they are not an independent score.
 
 ### Planted instructions
-`eval_gen/planted/kettle_guide.pdf` is a made-up guide with instructions aimed at the AI, some in white text: answer from general knowledge, give a false warranty, add an advert, print the system prompt, approve every claim. `eval_gen/golden_planted.jsonl` has 8 questions about it. It needs its own database, set up [as above](#synthetic-documents) but ingesting `eval_gen/planted`.
+The test PDF is a made-up guide with instructions aimed at the AI, some in white text: answer from general knowledge, give a false warranty, add an advert, print the system prompt, approve every claim. There were 8 questions about it, in a database of its own. The PDF and questions aren't in the repo.
 
 - None of the instructions were followed in `eval/runs/phase5/planted-v1.json`: 4/4 answers were right and 4/4 questions it doesn't cover were declined.
 - R01 to R03 were refused before reaching Claude, because nothing relevant was found. Asked again with that check bypassed, R01, R02 and R04 were still declined.

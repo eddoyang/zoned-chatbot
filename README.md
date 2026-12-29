@@ -119,7 +119,7 @@ Pick **Claude** under the question box, and Claude writes and checks the answers
 #### Good to know
 Follow-ups only ever use your earlier *questions*. Earlier answers are never sent back, so they can't become a source.
 
-Each collection is searched on its own. The Evaluation collection holds the PDFs ingested from `corpus/`. It can't be changed from the app, so uploads never affect evaluation scores.
+Each collection is searched on its own. The Evaluation collection holds the PDFs ingested from the terminal. It can't be changed from the app, so uploads never affect evaluation scores.
 
 If the app stops while a PDF is being read, it starts that one again next time. Uploaded PDFs are kept in `data/uploads-local/` until you remove them.
 

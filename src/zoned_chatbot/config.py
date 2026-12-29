@@ -22,7 +22,8 @@ EMBED_DIM = EMBED_DIMS[EMBED_MODEL]
 EMBED_LOCAL = EMBED_MODEL != "text-embedding-3-small"
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434/v1")
 
-CORPUS_ROOT = ROOT / "corpus"
+# Where the PDFs ingested from the terminal are: your own, and the evaluation ones
+CORPUS_ROOTS = (ROOT / "corpus", ROOT / "corpus_eval")
 PARSE_CACHE = ROOT / "data/parsed"
 CHART_CACHE = ROOT / "data/charts"
 # One folder per collection, named by its id. Ids start again in each database, so

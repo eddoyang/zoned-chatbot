@@ -18,7 +18,7 @@ import psycopg
 import pypdfium2 as pdfium
 from psycopg.rows import dict_row
 
-from ..config import CORPUS_ROOT, DATABASE_URL, UPLOADS
+from ..config import CORPUS_ROOTS, DATABASE_URL, UPLOADS
 from ..ingestion.cache import forget
 from .pages import PDFIUM
 
@@ -130,10 +130,12 @@ def delete_collection(collection_id: int) -> None:
 
 def pdf_path(doc: dict) -> Path | None:
     """The PDF on disk, if it's still there and inside its own folder."""
-    folder = CORPUS_ROOT if doc["locked"] else UPLOADS / str(doc["collection_id"])
-    path = (folder / doc["filename"]).resolve()
-    inside = path.is_relative_to(folder.resolve())
-    return path if inside and path.is_file() else None
+    uploaded = UPLOADS / str(doc["collection_id"])
+    for folder in CORPUS_ROOTS if doc["locked"] else (uploaded,):
+        path = (folder / doc["filename"]).resolve()
+        if path.is_relative_to(folder.resolve()) and path.is_file():
+            return path
+    return None
 
 
 def find(ids: list[int]) -> dict[int, dict]:

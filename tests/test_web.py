@@ -13,7 +13,7 @@ from zoned_chatbot.web.errors import explain
 from zoned_chatbot.web.library import Uploads, safe_name
 from zoned_chatbot.web.pages import locate
 
-PDFS = Path(__file__).resolve().parents[1] / "corpus_gen"
+PDFS = Path(__file__).resolve().parent / "pdfs"
 HANDBOOK = PDFS / "01_employee_handbook.pdf"
 QUOTE = "Full-time employees receive 20 days of paid time off per calendar year"
 HIT = {"doc_id": 5, "filename": HANDBOOK.name, "page": 1}
@@ -52,7 +52,7 @@ def client(monkeypatch, tmp_path):
         return []
 
     monkeypatch.setattr(library, "query", query)
-    monkeypatch.setattr(library, "CORPUS_ROOT", PDFS)
+    monkeypatch.setattr(library, "CORPUS_ROOTS", (tmp_path / "corpus", PDFS))
     monkeypatch.setattr(library, "UPLOADS", tmp_path)
     monkeypatch.setattr(web, "UPLOADS", tmp_path)
     monkeypatch.setattr(web, "uploads", Uploads())
@@ -223,7 +223,7 @@ def test_upload_is_saved_and_queued(client, tmp_path):
 
 
 def test_unusable_files_are_refused_and_leave_nothing_behind(client, tmp_path):
-    scan = PDFS / "deferred/09_scanned_calibration_certificates.pdf"
+    scan = PDFS / "09_scanned_calibration_certificates.pdf"
     assert "no readable text" in send(client, scan.read_bytes()).json()["detail"]
     assert "can't be opened" in send(client, b"not a pdf").json()["detail"]
     assert send(client, b"", kind="text/plain").status_code == 415

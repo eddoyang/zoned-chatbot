@@ -51,7 +51,7 @@ SQL_DELETE_DOC = """
     DELETE FROM documents WHERE id = %(id)s
 """
 
-# corpus/ is ingested into the locked collection that evaluation uses
+# PDFs from the terminal go into the locked collection that evaluation uses
 SQL_LOCKED = """
     SELECT id FROM collections WHERE locked ORDER BY id LIMIT 1
 """
@@ -226,11 +226,7 @@ def ingest_dir(root: Path, replace: bool = False, force: bool = False) -> list[R
             rel = path.resolve().relative_to(root)
 
             try:
-                # Skip any deferred documents for now.
-                if "deferred" in rel.parts:
-                    results.append(Result(str(rel), "deferred"))
-                else:
-                    results.append(ingest_one(conn, path, root, replace=replace))
+                results.append(ingest_one(conn, path, root, replace=replace))
 
             except Exception as exc:  # noqa: BLE001
                 results.append(

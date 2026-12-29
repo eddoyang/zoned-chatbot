@@ -32,8 +32,14 @@ htmlcov/
 # Generated data
 data/
 
-# Corpus
-corpus/
+# Corpus: clones get corpus/ empty, ready for their own PDFs
+corpus/*
+!corpus/.gitkeep
+corpus_eval/
+
+# Made-up documents and their questions
+corpus_gen/
+eval_gen/
 
 # Other
 docs/
