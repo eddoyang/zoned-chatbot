@@ -23,7 +23,10 @@ cross-encoder reranking with `BAAI/bge-reranker-v2-m3`
 **Ingestion** — Docling (PDF → text and tables, with page provenance) ·
 structure-aware chunking · tiktoken · OpenAI `text-embedding-3-small` (1536d)
 
-**Generation** — Anthropic Messages API (Claude)
+**Generation** — Anthropic Messages API (Claude) with native citations
+
+**Grounding** — page numbers resolved in code · a second model checks every claim
+against its source
 
 **Schema** — Alembic migrations, raw DDL, reversible
 
@@ -37,7 +40,7 @@ structure-aware chunking · tiktoken · OpenAI `text-embedding-3-small` (1536d)
 | 1 | Skeleton: input one PDF, output one answer, a real schema | Done |
 | 2 | Multi-document retrieval, idempotent ingestion, attribution | Done |
 | 3 | Table-aware ingestion, hybrid search, reranking, chunk context | Done |
-| 4 | Verified citations and reliable refusal | Next |
+| 4 | Verified citations and reliable refusal | In progress |
 | 5 | App: upload PDFs, chat, click a citation to see its source | Planned |
 
 
@@ -50,6 +53,18 @@ Golden set contains 4 different question types
 - **which_document**: Questions that test the retrievals ability to select the correct source document before the correct passage
 - **refusal**: Questions that currently can _not_ be answered from sources in the corpora, and should be refused.
 - **expected_fail**: Questions that the RAG system is currently unable to answer due to current limited parsing capabilities; Currently excluded in evaluations.
+
+## Phase 4 (in progress)
+
+### How an answer is checked
+1. **Refuse early.** If even the best chunk scores near zero with the reranker, Zoned refuses without asking Claude.
+2. **Cite real text.** Claude points at a passage instead of typing a file and page. The quote and page are then looked up in the stored text, so they can't be made up.
+3. **Check each claim.** A second model judges whether the cited source supports the claim. Anything unsupported or uncited is marked `[unverified]`, with the reason.
+4. **Refuse clearly.** If the documents don't answer the question, Zoned says so and shows the closest passages it found.
+
+`eval/run.py` now also counts refusals, cited claims and supported claims. `eval/golden_tricky.jsonl` adds false premises, a calculation and questions that need outside knowledge.
+
+Not scored yet.
 
 ## Phase 3
 
@@ -221,7 +236,7 @@ uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/ph
 uv run pytest
 uv run ruff check .
 ```
-The unit tests cover parsing, chunking, ingestion helpers, retrieval modes and prompt building. They don't connect to the database or any API, so placeholder values in `.env` are enough. Database queries and answer quality are not unit tested; `eval/run.py` checks those against the golden set.
+The unit tests cover parsing, chunking, ingestion helpers, retrieval modes, citations and refusals. They don't connect to the database or any API, so placeholder values in `.env` are enough. Database queries and answer quality are not unit tested; `eval/run.py` checks those against the golden set.
 
 CI runs the tests, ruff and a lockfile check on every pull request and every push to `main`.
 
