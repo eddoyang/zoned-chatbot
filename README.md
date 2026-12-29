@@ -1,5 +1,7 @@
 # Zoned
 
+[![CI](https://github.com/eddoyang/zoned-chatbot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eddoyang/zoned-chatbot/actions/workflows/ci.yml)
+
 A Retrieval-augmented generation (RAG) that answers questions grounded solely in a set of user uploaded documents, with an explicit refusal when the answer isn't there.
 
 --- 
@@ -25,7 +27,7 @@ structure-aware chunking · tiktoken · OpenAI `text-embedding-3-small` (1536d)
 
 **Schema** — Alembic migrations, raw DDL, reversible
 
-**Tooling** — uv · ruff · pytest
+**Tooling** — uv · ruff · pytest · GitHub Actions
 
 ## Phases
 
@@ -196,22 +198,32 @@ Precision is great, distances are still far — generally inconclusive.
 docker compose up -d
 docker compose ps          # should read "healthy"
 
-# 2. Sync the Python environment
+# 2. Install dependencies and set up .env
 uv sync
+cp -n .env.example .env    # then add your API keys
 
 # 3. Apply the schema
 uv run alembic upgrade head
 
-# 4. Ingest a folder of documents
+# 4. Put your PDFs in corpus/, then ingest them (slow the first time)
 uv run python -m zoned_chatbot.pipelines.ingest corpus
 
-# 5. Ask a question
+# 5. Ask a question (the first one downloads the reranker, about 2 GB)
 uv run zoned-chatbot "What generator model does RAG use?"
 
 # 6. Score a run, then compare it with an earlier one
 uv run python eval/run.py phase4/my-run
 uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/phase4/my-run.json
 ```
+
+### Tests
+```bash
+uv run pytest
+uv run ruff check .
+```
+The unit tests cover parsing, chunking, ingestion helpers, retrieval modes and prompt building. They don't connect to the database or any API, so placeholder values in `.env` are enough. Database queries and answer quality are not unit tested; `eval/run.py` checks those against the golden set.
+
+CI runs the tests, ruff and a lockfile check on every pull request and every push to `main`.
 
 ### Debugging with the synthetic corpus
 It gets its own database, so the two corpora never mix. Results here are not an evaluation.
