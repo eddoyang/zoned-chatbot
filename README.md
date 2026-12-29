@@ -40,7 +40,7 @@ structure-aware chunking · tiktoken · OpenAI `text-embedding-3-small` (1536d)
 
 
 ## Corpora
-`corpus_gen/` and `eval_gen/` contain synthetic documents about a fictional company and matching test questions. The real corpus isn't included in this repo.
+`corpus_gen/` and `eval_gen/` contain synthetic documents about a fictional company and matching test questions. They are for testing and debugging only, not evaluation. The real corpus isn't included in this repo.
 
 ## Golden Set Evaluation
 Golden set contains 4 different question types
@@ -82,7 +82,7 @@ Golden set contains 4 different question types
 - F17: The 2025 AI Index still ranks just above the correct 2026 one. Answered correctly.
 - F02, F03, F08, W02: Right answers, but each has one citation that doesn't support its claim, such as the wrong page or the same document cited twice. This is what Phase 4's citation checking is for.
 - Golden set updates: F07 accepts either 10-K, since both name the auditor and the year; F09 accepts 400M or 406M, since the paper gives both.
-- These questions guided the changes above, so 23/23 likely overstates performance on new ones. The synthetic set is the next check.
+- These questions guided the changes above, so 23/23 likely overstates performance on new ones. The final evaluation will use a new corpus, once all phases are done.
 
 ## Phase 2
 
@@ -213,14 +213,14 @@ uv run python eval/run.py phase4/my-run
 uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/phase4/my-run.json
 ```
 
-### Testing on the synthetic corpus
-It gets its own database, so the two corpora never mix.
+### Debugging with the synthetic corpus
+It gets its own database, so the two corpora never mix. Results here are not an evaluation.
 ```bash
 docker compose exec db createdb -U zoned zoned_gen
 export DATABASE_URL=postgresql://zoned:zoned@localhost:5433/zoned_gen
 uv run alembic upgrade head
 uv run python -m zoned_chatbot.ingest corpus_gen
-uv run python eval/run.py phase3/gen-rerank --golden eval_gen/golden_set.jsonl
+uv run python eval/run.py debug/gen --golden eval_gen/golden_set.jsonl
 unset DATABASE_URL        # back to the real corpus
 ```
 
