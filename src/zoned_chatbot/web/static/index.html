@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zoned</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Zoned</h1>
+      <button id="toggle-documents" type="button" aria-expanded="false" aria-controls="documents">
+        Documents: all
+      </button>
+    </header>
+
+    <main class="columns">
+      <section id="documents" class="documents" aria-labelledby="documents-heading">
+        <h2 id="documents-heading">Documents</h2>
+        <div id="document-list"></div>
+      </section>
+
+      <section class="conversation" aria-label="Questions and answers">
+        <div class="scroll" id="scroll">
+          <div id="welcome" class="text">
+            <h2>Ask a question about your documents</h2>
+            <p>
+              Answers come only from the PDFs in your list. Select a numbered source
+              to see the page it came from.
+            </p>
+          </div>
+          <div id="log" role="log" aria-live="polite"></div>
+        </div>
+
+        <form id="form" class="ask">
+          <label for="question" class="hidden">Your question</label>
+          <textarea id="question" rows="2" maxlength="2000" placeholder="Type your question"></textarea>
+          <div class="ask-row">
+            <span>Each question is answered on its own.</span>
+            <button id="ask" type="submit" class="primary">Ask</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="viewer" class="viewer" aria-labelledby="viewer-name">
+        <div id="viewer-empty">
+          <h2>Source</h2>
+          <p>Select a numbered source to see the page here.</p>
+        </div>
+        <div id="viewer-open" hidden>
+          <div class="viewer-head">
+            <div>
+              <h2 id="viewer-name"></h2>
+              <p id="viewer-page" aria-live="polite"></p>
+            </div>
+            <button id="viewer-close" type="button">Close</button>
+          </div>
+          <p id="viewer-note" role="status"></p>
+          <div id="frame" class="frame">
+            <div id="sheet" class="sheet">
+              <img id="page-image" alt="">
+            </div>
+          </div>
+          <div class="viewer-nav">
+            <button id="previous" type="button">Previous</button>
+            <button id="next" type="button">Next</button>
+            <button id="zoom" type="button">Zoom in</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
