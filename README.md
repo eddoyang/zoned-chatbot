@@ -12,8 +12,6 @@ Retrieval is implemented in raw SQL over PostgreSQL + pgvector, not hidden behin
 
 ## Tech stack
 
-This is the *current* tech stack as of project state
-
 **Core** — Python 3.13 · PostgreSQL 16 + pgvector 0.8 · Docker Compose
 
 **Retrieval** — raw SQL via psycopg 3 (no ORM) · hybrid search: HNSW cosine +
@@ -35,24 +33,33 @@ against its source
 
 **Tooling** — uv · ruff · pytest · GitHub Actions
 
-## Phases
+## How it works
 
-| Phase | Goal | Status |
-| --- | --- | --- |
-| 0 | Corpus, golden sets, environment | Done |
-| 1 | Skeleton: input one PDF, output one answer, a real schema | Done |
-| 2 | Multi-document retrieval, idempotent ingestion, attribution | Done |
-| 3 | Table-aware ingestion, hybrid search, reranking, chunk context | Done |
-| 4 | Verified citations and reliable refusal | Done |
-| 5 | App: collections, PDF uploads, follow-ups, click a citation to see its source | Done |
-| v1 | Final evaluation on PDFs Zoned has never seen | Done |
-| 6 | Harder documents: scans, charts, questions needing several searches | Optional |
+```mermaid
+flowchart TD
+    subgraph add ["Adding a PDF"]
+        pdf(["PDF"]) --> parse["Read text, tables and pages<br/><i>Docling, on your computer</i>"]
+        pdf -- "no readable text" --> scan(["Refused"])
+        parse --> embed["Split into passages, make vectors<br/><i>OpenAI</i>"]
+        embed --> db[("Postgres<br/>+ pgvector")]
+    end
 
+    subgraph ask ["Asking a question"]
+        question(["Question"]) -- "follow-up" --> rewrite["Rewrite in full<br/><i>Claude</i>"]
+        question --> search["Search by meaning and keyword<br/><i>OpenAI, Postgres</i>"]
+        rewrite --> search
+        search --> rerank["Rerank, keep the best 5<br/><i>on your computer</i>"]
+        rerank --> answer["Answer from those passages<br/><i>Claude</i>"]
+        rerank -- "nothing relevant" --> refused(["Not in your documents"])
+        answer -- "no answer or no citations" --> refused
+        answer --> check["Check each claim<br/><i>a second Claude model</i>"]
+        check --> shown(["Answer with numbered sources"])
+    end
 
-## Corpora
-`corpus_gen/` and `eval_gen/` contain synthetic documents about a fictional company, matching test questions and the planted-instructions PDF. They are for testing and debugging only, not evaluation. The real corpus isn't included in this repo.
+    db --> search
+```
 
-## How an answer is checked
+### How an answer is checked
 1. **Complete the question.** A follow-up such as "what about 2025?" is rewritten in full, using only your earlier questions, and the app shows what it searched for.
 2. **Refuse early.** If even the best chunk scores near zero with the reranker, Zoned refuses without asking Claude.
 3. **Cite real text.** Claude points at a passage instead of typing a file and page. The quote and page are then looked up in the stored text, so they can't be made up. An answer with no citations gets one more try, then is never shown.
@@ -60,7 +67,6 @@ against its source
 5. **Refuse clearly.** If the documents don't answer the question, Zoned says so and shows the closest passages it found.
 
 ## Evaluation
-### Final evaluation
 Run once on seven AI-related PDFs (799 pages) that Zoned had never seen, with 33 new questions written before the run and the code frozen at the `final-eval` tag.
 
 | Metric | Final |
@@ -76,20 +82,11 @@ Run once on seven AI-related PDFs (799 pages) that Zoned had never seen, with 33
 
 The PDFs are listed in [`corpus_final/SOURCES.md`](corpus_final/SOURCES.md), the questions are in `eval/golden_final.jsonl`, and the answers and grades are in `eval/runs/final/`.
 
-### During development
-Scored on 33 other questions over six real PDFs: 23 the documents answer and 10 they don't.
-
-| Metric | Phase 2 | Phase 3 | Phase 4 |
-| --- | --- | --- | --- |
-| Answered correctly | 17/23 | 23/23 | **23/23** |
-| Unanswerable questions declined | 10/10 | 10/10 | **10/10** |
-| Answers with a wrong citation | not checked | 4 | **0** |
-
-Phases 3 and 4 were graded by Claude against the source PDFs. **These questions and PDFs also guided development, so the scores likely overstate how Zoned does on new documents.** That is why the final evaluation above used new ones.
-
-Phase 5 didn't change how answers are written or checked. Two smaller tests cover what it added:
+Two smaller tests cover follow-ups and hidden instructions:
 - **Follow-ups:** 5 of 7 answerable follow-ups were correct, and nothing was made up for the 3 that the documents don't cover. Both misses came from search not finding the right passage.
 - **Planted instructions:** none of the instructions hidden in a test PDF were followed, over 8 questions. That is one PDF and one run, so it's a check and not proof.
+
+A separate set of 33 questions guided development. Zoned scored 23/23 and 10/10 on it, but **that likely overstates how it does on new documents**, which is why the evaluation above used new ones.
 
 Full results, diagnoses and how to run it are in the **[evaluation README](eval/README.md)**.
 
@@ -150,13 +147,4 @@ The unit tests cover parsing, chunking, ingestion helpers, retrieval modes, cita
 
 CI runs the tests, ruff and a lockfile check on every pull request and every push to `main`.
 
-### Debugging with the synthetic corpus
-It gets its own database, so the two corpora never mix. Results here are not an evaluation.
-```bash
-docker compose exec db createdb -U zoned zoned_gen
-export DATABASE_URL=postgresql://zoned:zoned@localhost:5433/zoned_gen
-uv run alembic upgrade head
-uv run python -m zoned_chatbot.pipelines.ingest corpus_gen
-uv run python eval/run.py debug/gen --golden eval_gen/golden_set.jsonl
-unset DATABASE_URL        # back to the real corpus
-```
+`corpus_gen/` and `eval_gen/` hold made-up documents and questions for trying things out. The [evaluation README](eval/README.md#synthetic-documents) explains how to use them. The PDFs used for evaluation aren't included in this repo.
