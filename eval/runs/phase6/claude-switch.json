@@ -1,0 +1,3643 @@
+{
+  "config": {
+    "embed_model": "qwen3-embedding:0.6b",
+    "answer_model": "claude-sonnet-5",
+    "check_model": "claude-haiku-5-5",
+    "rewrite_model": "qwen3.5:9b",
+    "min_rerank": 0.1,
+    "rerank_model": "BAAI/bge-reranker-v2-m3",
+    "chunk_tokens": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "pool_size": 50,
+    "rerank_pool": 30,
+    "mode": "rerank",
+    "retrieval_only": false,
+    "golden": "eval/golden_set.jsonl"
+  },
+  "results": [
+    {
+      "id": "real-F01",
+      "type": "factual",
+      "question": "How much revenue did NVIDIA generate in fiscal year 2026?",
+      "expected": "$215,938 million.",
+      "expected_docs": [
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": 51,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 69,
+          "pages": [
+            69
+          ],
+          "distance": 0.3426,
+          "dense_rank": 21,
+          "sparse_rank": 7,
+          "rerank_score": 0.9977492690086365,
+          "chunk_id": 2310
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 51,
+          "pages": [
+            51
+          ],
+          "distance": 0.2286,
+          "dense_rank": 1,
+          "sparse_rank": 23,
+          "rerank_score": 0.9942871928215027,
+          "chunk_id": 2274
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 77,
+          "pages": [
+            77,
+            78
+          ],
+          "distance": 0.2747,
+          "dense_rank": 4,
+          "sparse_rank": 4,
+          "rerank_score": 0.9922594428062439,
+          "chunk_id": 2325
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 79,
+          "pages": [
+            79
+          ],
+          "distance": 0.2696,
+          "dense_rank": 3,
+          "sparse_rank": 16,
+          "rerank_score": 0.9810807108879089,
+          "chunk_id": 2327
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 68,
+          "pages": [
+            68
+          ],
+          "distance": 0.3895,
+          "dense_rank": null,
+          "sparse_rank": 6,
+          "rerank_score": 0.9790812134742737,
+          "chunk_id": 2308
+        }
+      ],
+      "seconds": 2.7,
+      "answer": "NVIDIA generated $215,938 million in revenue for the year ended January 25, 2026[1], compared to $130,497 million and $60,922 million in the prior two fiscal years.",
+      "refused": false,
+      "raw": "NVIDIA generated $215,938 million in revenue for the year ended January 25, 2026, compared to $130,497 million and $60,922 million in the prior two fiscal years.",
+      "segments": [
+        {
+          "text": "NVIDIA generated ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Leads into the figure in the next segment and states no fact on its own."
+        },
+        {
+          "text": "$215,938 million in revenue for the year ended January 25, 2026",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 51,
+              "page_end": 51,
+              "quote": "| Revenue | $ 215,938 | $ 130,497 | $ 60,922 |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 1 shows Revenue of $215,938 million for the year ended Jan 25, 2026, which matches the claim."
+        },
+        {
+          "text": ", compared to $130,497 million and $60,922 million in the prior two fiscal years.",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "Source 1 shows revenue of $130,497 million for Jan 26, 2025 and $60,922 million for Jan 28, 2024, matching the prior two years cited."
+        }
+      ]
+    },
+    {
+      "id": "real-F02",
+      "type": "factual",
+      "question": "What was NVIDIA's acquisition termination cost in fiscal year 2025?",
+      "expected": "None. The line item is a dash (0) for fiscal 2025; the $1,353 million charge was in fiscal 2023.",
+      "expected_docs": [
+        "nvda_10k_fy2025.pdf"
+      ],
+      "expected_page": 52,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 62,
+          "pages": [
+            62
+          ],
+          "distance": 0.2904,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9956408739089966,
+          "chunk_id": 2062
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 79,
+          "pages": [
+            79
+          ],
+          "distance": 0.3438,
+          "dense_rank": 6,
+          "sparse_rank": 1,
+          "rerank_score": 0.9950917959213257,
+          "chunk_id": 2092
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 52,
+          "pages": [
+            52
+          ],
+          "distance": 0.3211,
+          "dense_rank": 2,
+          "sparse_rank": 5,
+          "rerank_score": 0.9902395009994507,
+          "chunk_id": 2040
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 55,
+          "pages": [
+            55,
+            56
+          ],
+          "distance": 0.3315,
+          "dense_rank": 5,
+          "sparse_rank": 4,
+          "rerank_score": 0.9877321720123291,
+          "chunk_id": 2045
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 70,
+          "pages": [
+            70
+          ],
+          "distance": 0.3308,
+          "dense_rank": 4,
+          "sparse_rank": 18,
+          "rerank_score": 0.9708402156829834,
+          "chunk_id": 2075
+        }
+      ],
+      "seconds": 8.2,
+      "answer": "NVIDIA did not record an acquisition termination cost in fiscal year 2025. According to the Consolidated Statements of Income, this line item was $0 (shown as \"-\")[1] for the year ended January 26, 2025, compared to $1,353 million[1] in fiscal year 2023. This is further confirmed in the segment reconciliation data, which shows no acquisition termination cost for fiscal years 2025 and 2024, versus $(1,353) million in fiscal year 2023[2].",
+      "refused": false,
+      "raw": "NVIDIA did not record an acquisition termination cost in fiscal year 2025. According to the Consolidated Statements of Income, this line item was $0 (shown as \"-\") for the year ended January 26, 2025, compared to $1,353 million in fiscal year 2023. This is further confirmed in the segment reconciliation data, which shows no acquisition termination cost for fiscal years 2025 and 2024, versus $(1,353) million in fiscal year 2023.",
+      "segments": [
+        {
+          "text": "NVIDIA did not record an acquisition termination cost in fiscal year 2025. According to the Consolidated Statements of Income, this line item was ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "The income statement in source 2 shows a dash for Acquisition termination cost in the Jan 26, 2025 column, so no cost was recorded in FY2025."
+        },
+        {
+          "text": "$0 (shown as \"-\")",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "nvda_10k_fy2025.pdf",
+              "title": "nvda 10k fiscal year 2025",
+              "page": 52,
+              "page_end": 52,
+              "quote": "| Acquisition termination cost | - | - | 1,353 |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 2 shows '-' for FY2025, which is a nil amount, so reading it as $0 is a fair reading of the cited table."
+        },
+        {
+          "text": " for the year ended January 26, 2025, compared to ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "A joining fragment that leads into the next comparison and states no new fact."
+        },
+        {
+          "text": "$1,353 million",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "nvda_10k_fy2025.pdf",
+              "title": "nvda 10k fiscal year 2025",
+              "page": 52,
+              "page_end": 52,
+              "quote": "| Acquisition termination cost | - | - | 1,353 |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 2 shows 1,353 in the Jan 29, 2023 column of the Acquisition termination cost row, which matches $1,353 million."
+        },
+        {
+          "text": " in fiscal year 2023. This is further confirmed in the segment reconciliation data, which shows ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "Source 0 says the termination cost was recorded in fiscal year 2023, and source 1 shows the (1,353) figure in the Jan 29, 2023 column of the reconciliation, so the reconciliation confirms the year."
+        },
+        {
+          "text": "no acquisition termination cost for fiscal years 2025 and 2024, versus $(1,353) million in fiscal year 2023",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "nvda_10k_fy2025.pdf",
+              "title": "nvda 10k fiscal year 2025",
+              "page": 79,
+              "page_end": 79,
+              "quote": "| Acquisition termination cost | - | - | (1,353) |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 1 shows '-' for Jan 26, 2025 and Jan 28, 2024 and (1,353) for Jan 29, 2023 under Acquisition termination cost, which matches the segment's statement."
+        },
+        {
+          "text": ".",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Punctuation only, with no new fact."
+        }
+      ]
+    },
+    {
+      "id": "real-F03",
+      "type": "factual",
+      "question": "How much revenue did NVIDIA's Graphics segment generate in fiscal year 2024?",
+      "expected": "$13,517 million.",
+      "expected_docs": [
+        "nvda_10k_fy2025.pdf",
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": 41,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 77,
+          "pages": [
+            77,
+            78
+          ],
+          "distance": 0.3104,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9958332777023315,
+          "chunk_id": 2325
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 79,
+          "pages": [
+            79
+          ],
+          "distance": 0.3433,
+          "dense_rank": 7,
+          "sparse_rank": 1,
+          "rerank_score": 0.9955481290817261,
+          "chunk_id": 2092
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 76,
+          "pages": [
+            76,
+            77
+          ],
+          "distance": 0.3628,
+          "dense_rank": 12,
+          "sparse_rank": 3,
+          "rerank_score": 0.9821959733963013,
+          "chunk_id": 2324
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 78,
+          "pages": [
+            78
+          ],
+          "distance": 0.3688,
+          "dense_rank": 15,
+          "sparse_rank": 5,
+          "rerank_score": 0.9794211387634277,
+          "chunk_id": 2090
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 38,
+          "pages": [
+            38
+          ],
+          "distance": 0.4093,
+          "dense_rank": 36,
+          "sparse_rank": 17,
+          "rerank_score": 0.9610192179679871,
+          "chunk_id": 2010
+        }
+      ],
+      "seconds": 3.4,
+      "answer": "NVIDIA's Graphics segment generated $13,517 million[1] in revenue for fiscal year 2024 (year ended January 28, 2024).",
+      "refused": false,
+      "raw": "NVIDIA's Graphics segment generated $13,517 million in revenue for fiscal year 2024 (year ended January 28, 2024).",
+      "segments": [
+        {
+          "text": "NVIDIA's Graphics segment generated ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Lead-in phrase that states no new fact by itself; the figure is in the following segments."
+        },
+        {
+          "text": "$13,517 million",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 77,
+              "page_end": 77,
+              "quote": "| Revenue | $ 47,405 | $ 13,517 | $ 60,922 |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 2's segment table, under 'Year Ended Jan 28, 2024', lists Graphics revenue as $13,517 million (Compute & Networking $47,405 million, total $60,922 million, which sums correctly)."
+        },
+        {
+          "text": " in revenue for fiscal year 2024 (year ended January 28, 2024).",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "Source 2 shows the Graphics revenue of $13,517 million for the year ended Jan 28, 2024, which matches fiscal year 2024 as the answer states."
+        }
+      ]
+    },
+    {
+      "id": "real-F04",
+      "type": "factual",
+      "question": "How many employees did NVIDIA have at the end of fiscal year 2026, and in how many countries?",
+      "expected": "Approximately 42,000 employees in 38 countries; 31,000 in research and development and 11,000 in sales, marketing, operations and administration.",
+      "expected_docs": [
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": 11,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 11,
+          "pages": [
+            11,
+            12
+          ],
+          "distance": 0.3385,
+          "dense_rank": 6,
+          "sparse_rank": 11,
+          "rerank_score": 0.9932405948638916,
+          "chunk_id": 1951
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 11,
+          "pages": [
+            11
+          ],
+          "distance": 0.3749,
+          "dense_rank": 23,
+          "sparse_rank": 5,
+          "rerank_score": 0.9925410747528076,
+          "chunk_id": 2189
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 51,
+          "pages": [
+            51
+          ],
+          "distance": 0.3464,
+          "dense_rank": 9,
+          "sparse_rank": 41,
+          "rerank_score": 0.8701130151748657,
+          "chunk_id": 2274
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 55,
+          "pages": [
+            55,
+            56
+          ],
+          "distance": 0.3444,
+          "dense_rank": 7,
+          "sparse_rank": 16,
+          "rerank_score": 0.8594050407409668,
+          "chunk_id": 2281
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 77,
+          "pages": [
+            77,
+            78
+          ],
+          "distance": 0.3247,
+          "dense_rank": 3,
+          "sparse_rank": 9,
+          "rerank_score": 0.8522308468818665,
+          "chunk_id": 2325
+        }
+      ],
+      "seconds": 3.1,
+      "answer": "NVIDIA had approximately 42,000 employees in 38 countries as of the end of fiscal year 2026; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.[1]",
+      "refused": false,
+      "raw": "NVIDIA had approximately 42,000 employees in 38 countries as of the end of fiscal year 2026; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.",
+      "segments": [
+        {
+          "text": "NVIDIA had ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Introductory fragment that only leads into the next segment, which carries the factual claim."
+        },
+        {
+          "text": "approximately 42,000 employees in 38 countries as of the end of fiscal year 2026; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 11,
+              "page_end": 11,
+              "quote": "As of the end of fiscal year 2026, we had approximately 42,000 employees in 38 countries; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 1 states that as of the end of fiscal year 2026 NVIDIA had approximately 42,000 employees in 38 countries, with 31,000 in R&D and 11,000 in sales, marketing, operations and administrative positions. The segment matches these figures and their years."
+        }
+      ]
+    },
+    {
+      "id": "real-F05",
+      "type": "factual",
+      "question": "What gross margin did NVIDIA report for fiscal year 2026, and why did it change?",
+      "expected": "71.1%, down from 75.0%. The decrease was attributed to the transition from Hopper HGX systems to Blackwell full-scale datacenter solutions.",
+      "expected_docs": [
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": 37,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 37,
+          "pages": [
+            37
+          ],
+          "distance": 0.3079,
+          "dense_rank": 3,
+          "sparse_rank": 2,
+          "rerank_score": 0.9909027218818665,
+          "chunk_id": 2243
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 41,
+          "pages": [
+            41
+          ],
+          "distance": 0.3719,
+          "dense_rank": 21,
+          "sparse_rank": 9,
+          "rerank_score": 0.9592897295951843,
+          "chunk_id": 2251
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 78,
+          "pages": [
+            78
+          ],
+          "distance": 0.3666,
+          "dense_rank": 17,
+          "sparse_rank": 15,
+          "rerank_score": 0.9503849744796753,
+          "chunk_id": 2326
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 77,
+          "pages": [
+            77,
+            78
+          ],
+          "distance": 0.3129,
+          "dense_rank": 5,
+          "sparse_rank": 14,
+          "rerank_score": 0.9172900319099426,
+          "chunk_id": 2325
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 51,
+          "pages": [
+            51
+          ],
+          "distance": 0.2774,
+          "dense_rank": 1,
+          "sparse_rank": null,
+          "rerank_score": 0.8920858502388,
+          "chunk_id": 2274
+        }
+      ],
+      "seconds": 10.6,
+      "answer": "NVIDIA reported a gross margin of 71.1% for fiscal year 2026, down from 75.0% in fiscal year 2025. Gross margin was 71.1% for fiscal year 2026 compared to 75.0% for fiscal year 2025, a decrease of 3.9 points.[1]\n\nThis decline occurred because gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as the business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.[2] Additionally, provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026.[3] These inventory provisions were partially offset, as sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively.[4] Overall, the net effect on gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.[5]",
+      "refused": false,
+      "raw": "NVIDIA reported a gross margin of 71.1% for fiscal year 2026, down from 75.0% in fiscal year 2025. Gross margin was 71.1% for fiscal year 2026 compared to 75.0% for fiscal year 2025, a decrease of 3.9 points.\n\nThis decline occurred because gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as the business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. Additionally, provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026. These inventory provisions were partially offset, as sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively. Overall, the net effect on gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+      "segments": [
+        {
+          "text": "NVIDIA reported a gross margin of 71.1% for fiscal year 2026, down from 75.0% in fiscal year 2025. ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "The 71.1% FY2026 and 75.0% FY2025 gross margins match the Fiscal Year 2026 Summary table in source 0."
+        },
+        {
+          "text": "Gross margin was 71.1% for fiscal year 2026 compared to 75.0% for fiscal year 2025, a decrease of 3.9 points.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 37,
+              "page_end": 37,
+              "quote": "| Gross margin | 71.1 % | 75.0 % | -3.9 pts |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0's table gives 71.1% for FY2026, 75.0% for FY2025, and a change of -3.9 pts, so the 3.9-point decrease is stated correctly."
+        },
+        {
+          "text": "\n\nThis decline occurred because ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "This is a lead-in fragment ending in 'because' that only introduces the explanation in the following segment."
+        },
+        {
+          "text": "gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as the business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 41,
+              "page_end": 41,
+              "quote": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 1 states that gross margin decreased from 75.0% to 71.1% because of the transition from Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion H20 excess inventory and purchase obligations charge in Q1 FY2026."
+        },
+        {
+          "text": " Additionally, ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "A joining phrase ('Additionally,') that states no new fact."
+        },
+        {
+          "text": "provisions for inventory and excess inventory purchase obligations totaled $7.2 billion and $3.7 billion for fiscal years 2026 and 2025, respectively, including $4.5 billion associated with H20 excess inventory and purchase obligations for the first quarter of fiscal year 2026.",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 41,
+              "page_end": 41,
+              "quote": "Provisions for inventory and excess inventory purchase obligations totaled $7.2\u00a0billion and $3.7\u00a0billion for fiscal years 2026 and 2025, respectively, including $4.5 billion  associated  with  H20  excess  inventory  and  purchase  obligations  for  the  first  quarter  of  fiscal  year  2026.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 1 states provisions for inventory and excess inventory purchase obligations were $7.2 billion (FY2026) and $3.7 billion (FY2025), including $4.5 billion for H20 in Q1 FY2026."
+        },
+        {
+          "text": " These inventory provisions were partially offset, as ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "This is a lead-in fragment that introduces the offsetting releases described in the next segment."
+        },
+        {
+          "text": "sales of previously reserved inventory and settlements of excess inventory purchase obligations resulted in a provision release of $1.5 billion and $689 million for fiscal years 2026 and 2025, respectively.",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 41,
+              "page_end": 41,
+              "quote": "Sales  of  previously  reserved  inventory  and settlements of excess inventory purchase obligations resulted in a provision release of $1.5\u00a0billion and $689\u00a0million for fiscal years 2026 and 2025, respectively.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 1 states provision releases of $1.5 billion (FY2026) and $689 million (FY2025) from sales of previously reserved inventory and settlements of purchase obligations."
+        },
+        {
+          "text": " Overall, ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "A joining word ('Overall,') that states no new fact."
+        },
+        {
+          "text": "the net effect on gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 41,
+              "page_end": 41,
+              "quote": "The net effect on our gross margin was an unfavorable impact of 2.6% and 2.3% in fiscal years 2026 and 2025, respectively.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 1 states the net effect on gross margin was an unfavorable impact of 2.6% (FY2026) and 2.3% (FY2025)."
+        }
+      ]
+    },
+    {
+      "id": "real-F06",
+      "type": "factual",
+      "question": "What did NVIDIA spend on research and development in fiscal year 2026?",
+      "expected": "$18,497 million.",
+      "expected_docs": [
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": 51,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5
+          ],
+          "distance": 0.3149,
+          "dense_rank": 4,
+          "sparse_rank": 3,
+          "rerank_score": 0.9928627610206604,
+          "chunk_id": 2174
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 75,
+          "pages": [
+            75
+          ],
+          "distance": 0.3535,
+          "dense_rank": 19,
+          "sparse_rank": 5,
+          "rerank_score": 0.9652188420295715,
+          "chunk_id": 2320
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 77,
+          "pages": [
+            77,
+            78
+          ],
+          "distance": 0.3236,
+          "dense_rank": 9,
+          "sparse_rank": 8,
+          "rerank_score": 0.9418628215789795,
+          "chunk_id": 2325
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5
+          ],
+          "distance": 0.3494,
+          "dense_rank": 15,
+          "sparse_rank": 23,
+          "rerank_score": 0.9413498044013977,
+          "chunk_id": 1934
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 41,
+          "pages": [
+            41,
+            42
+          ],
+          "distance": 0.2998,
+          "dense_rank": 2,
+          "sparse_rank": 10,
+          "rerank_score": 0.9291070103645325,
+          "chunk_id": 2252
+        }
+      ],
+      "seconds": 3.0,
+      "answer": "In fiscal year 2026, NVIDIA spent $18,497 million on research and development, up $5,583 million or 43% from the prior year.[1]",
+      "refused": false,
+      "raw": "In fiscal year 2026, NVIDIA spent $18,497 million on research and development, up $5,583 million or 43% from the prior year.",
+      "segments": [
+        {
+          "text": "In fiscal year 2026, NVIDIA spent ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "This is a fragment that only leads into segment 1 and states no fact on its own."
+        },
+        {
+          "text": "$18,497 million on research and development, up $5,583 million or 43% from the prior year.",
+          "citations": [
+            {
+              "hit": 4,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 41,
+              "page_end": 41,
+              "quote": "| Research and development | $ 18,497 | $ 12,914 | $ 5,583 | 43 % |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 4's operating expenses table shows research and development of $18,497 million for the year ended Jan 25, 2026, up from $12,914 million, a $5,583 million change and 43% change. All figures match the segment."
+        }
+      ]
+    },
+    {
+      "id": "real-F07",
+      "type": "factual",
+      "question": "Who is NVIDIA's independent auditor, and since what year have they served?",
+      "expected": "PricewaterhouseCoopers LLP, serving as auditor since 2004.",
+      "expected_docs": [
+        "nvda_10k_fy2025.pdf",
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": 51,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 89,
+          "pages": [
+            89,
+            90
+          ],
+          "distance": 0.3269,
+          "dense_rank": 3,
+          "sparse_rank": 5,
+          "rerank_score": 0.3611924648284912,
+          "chunk_id": 2341
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 12,
+          "pages": [
+            12,
+            13
+          ],
+          "distance": 0.4086,
+          "dense_rank": 13,
+          "sparse_rank": 1,
+          "rerank_score": 0.3346705138683319,
+          "chunk_id": 1954
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 90,
+          "pages": [
+            90,
+            91
+          ],
+          "distance": 0.3558,
+          "dense_rank": 4,
+          "sparse_rank": 10,
+          "rerank_score": 0.29456469416618347,
+          "chunk_id": 2342
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 127,
+          "pages": [
+            127,
+            128
+          ],
+          "distance": 0.3685,
+          "dense_rank": 5,
+          "sparse_rank": 47,
+          "rerank_score": 0.2522363066673279,
+          "chunk_id": 2163
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 51,
+          "pages": [
+            51
+          ],
+          "distance": 0.5858,
+          "dense_rank": null,
+          "sparse_rank": 7,
+          "rerank_score": 0.18224956095218658,
+          "chunk_id": 2039
+        }
+      ],
+      "seconds": 4.3,
+      "answer": "NVIDIA's independent auditor is PricewaterhouseCoopers LLP, as indicated by their report accompanying the fiscal year 2025 10-K. Regarding tenure, PricewaterhouseCoopers LLP stated: \"We have served as the Company's auditor since 2004.\"[1]",
+      "refused": false,
+      "raw": "NVIDIA's independent auditor is PricewaterhouseCoopers LLP, as indicated by their report accompanying the fiscal year 2025 10-K. Regarding tenure, PricewaterhouseCoopers LLP stated: \"We have served as the Company's auditor since 2004.\"",
+      "segments": [
+        {
+          "text": "NVIDIA's independent auditor is PricewaterhouseCoopers LLP, as indicated by their report accompanying the fiscal year 2025 10-K. Regarding tenure, PricewaterhouseCoopers LLP stated: ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "Source 4 is the FY2025 critical audit matters section, signed by PricewaterhouseCoopers LLP, San Jose, February 26, 2025, so the auditor identity is supported. The segment's lead-in to the quote adds no further fact beyond what source 4 states."
+        },
+        {
+          "text": "\"We have served as the Company's auditor since 2004.\"",
+          "citations": [
+            {
+              "hit": 4,
+              "filename": "nvda_10k_fy2025.pdf",
+              "title": "nvda 10k fiscal year 2025",
+              "page": 51,
+              "page_end": 51,
+              "quote": "We have served as the Company's auditor since 2004.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 4 states verbatim, \"We have served as the Company's auditor since 2004.\" The segment is a must_judge quotation and matches that source exactly."
+        }
+      ]
+    },
+    {
+      "id": "real-F08",
+      "type": "factual",
+      "question": "How many shares did NVIDIA repurchase in fiscal year 2026, and for how much?",
+      "expected": "282 million shares for $40.4 billion.",
+      "expected_docs": [
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": 33,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 43,
+          "pages": [
+            43
+          ],
+          "distance": 0.2937,
+          "dense_rank": 4,
+          "sparse_rank": 2,
+          "rerank_score": 0.99835604429245,
+          "chunk_id": 2257
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 76,
+          "pages": [
+            76
+          ],
+          "distance": 0.3236,
+          "dense_rank": 8,
+          "sparse_rank": 4,
+          "rerank_score": 0.9965092539787292,
+          "chunk_id": 2323
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 33,
+          "pages": [
+            33,
+            34
+          ],
+          "distance": 0.2811,
+          "dense_rank": 2,
+          "sparse_rank": 1,
+          "rerank_score": 0.9950177073478699,
+          "chunk_id": 2237
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 54,
+          "pages": [
+            54
+          ],
+          "distance": 0.2637,
+          "dense_rank": 1,
+          "sparse_rank": 3,
+          "rerank_score": 0.9809994697570801,
+          "chunk_id": 2278
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 53,
+          "pages": [
+            53
+          ],
+          "distance": 0.3077,
+          "dense_rank": 5,
+          "sparse_rank": 16,
+          "rerank_score": 0.9591612815856934,
+          "chunk_id": 2276
+        }
+      ],
+      "seconds": 2.4,
+      "answer": "In fiscal year 2026, NVIDIA repurchased 282 million shares of its common stock for $40.4 billion.[1]",
+      "refused": false,
+      "raw": "In fiscal year 2026, NVIDIA repurchased 282 million shares of its common stock for $40.4 billion.",
+      "segments": [
+        {
+          "text": "In fiscal year 2026, NVIDIA ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "States that in fiscal year 2026 NVIDIA repurchased shares; this is a fragment leading into segment 1, which carries the factual claim."
+        },
+        {
+          "text": "repurchased 282 million shares of its common stock for $40.4 billion.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 43,
+              "page_end": 43,
+              "quote": "In fiscal year 2026, we repurchased  282  million  shares  of  our  common  stock  for  $40.4  billion.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 states that in fiscal year 2026 NVIDIA repurchased 282 million shares of common stock for $40.4 billion, matching the segment exactly."
+        }
+      ]
+    },
+    {
+      "id": "real-F09",
+      "type": "factual",
+      "question": "What generator model does the RAG paper use, and how many parameters does it have?",
+      "expected": "BART-large, a pre-trained seq2seq transformer with 400M parameters (p.3) or 406M (p.18). The paper gives both; either is correct.",
+      "expected_docs": [
+        "rag_lewis.pdf"
+      ],
+      "expected_page": 3,
+      "hits": [
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 2,
+          "pages": [
+            2,
+            3
+          ],
+          "distance": 0.2988,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.8297780752182007,
+          "chunk_id": 2350
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.4292,
+          "dense_rank": 11,
+          "sparse_rank": 23,
+          "rerank_score": 0.7756426930427551,
+          "chunk_id": 2348
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 18,
+          "pages": [
+            18,
+            19
+          ],
+          "distance": 0.3106,
+          "dense_rank": 2,
+          "sparse_rank": 4,
+          "rerank_score": 0.6507256031036377,
+          "chunk_id": 2378
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 5,
+          "pages": [
+            5,
+            6
+          ],
+          "distance": 0.4438,
+          "dense_rank": 15,
+          "sparse_rank": 15,
+          "rerank_score": 0.5441386699676514,
+          "chunk_id": 2358
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 6,
+          "pages": [
+            6
+          ],
+          "distance": 0.4092,
+          "dense_rank": 6,
+          "sparse_rank": 3,
+          "rerank_score": 0.5400207042694092,
+          "chunk_id": 2359
+        }
+      ],
+      "seconds": 3.8,
+      "answer": "The RAG paper uses BART as its generator model. Specifically, the seq2seq model (BART [32]) then conditions on these latent documents together with the input to generate the output.[1] In terms of parameter count, the RAG models contain 406M trainable parameters from BART-large.[2]",
+      "refused": false,
+      "raw": "The RAG paper uses BART as its generator model. Specifically, the seq2seq model (BART [32]) then conditions on these latent documents together with the input to generate the output. In terms of parameter count, the RAG models contain 406M trainable parameters from BART-large.",
+      "segments": [
+        {
+          "text": "The RAG paper uses BART as its generator model. Specifically, ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "Source 1 states that the seq2seq model is BART, which conditions on the latent documents and input to generate output, so BART as the generator is supported."
+        },
+        {
+          "text": "the seq2seq model (BART [32]) then conditions on these latent documents together with the input to generate the output.",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "rag_lewis.pdf",
+              "title": "rag lewis",
+              "page": 2,
+              "page_end": 2,
+              "quote": "The retriever (Dense Passage Retriever [26], henceforth DPR) provides latent documents conditioned on the input, and the seq2seq model (BART [32]) then conditions on these latent documents together with the input to generate the output.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 1 says the seq2seq model (BART) conditions on the latent documents together with the input to generate the output, matching the segment."
+        },
+        {
+          "text": " In terms of parameter count, ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "This is a lead-in phrase that states no new fact."
+        },
+        {
+          "text": "the RAG models contain 406M trainable parameters from BART-large.",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "rag_lewis.pdf",
+              "title": "rag lewis",
+              "page": 18,
+              "page_end": 18,
+              "quote": "Our RAG models contain the trainable parameters for the BERT-base query and document encoder of DPR, with 110M parameters each (although we do not train the document encoder ourselves) and 406M trainable parameters from BART-large, 406M parameters, making a total of 626M trainable",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 2 says the RAG models contain 406M trainable parameters from BART-large."
+        }
+      ]
+    },
+    {
+      "id": "real-F10",
+      "type": "factual",
+      "question": "Which Wikipedia dump does the RAG paper use, and how many documents does it produce?",
+      "expected": "The December 2018 dump, split into disjoint 100-word chunks for a total of 21M documents.",
+      "expected_docs": [
+        "rag_lewis.pdf"
+      ],
+      "expected_page": 4,
+      "hits": [
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 4,
+          "pages": [
+            4
+          ],
+          "distance": 0.2793,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9578505754470825,
+          "chunk_id": 2354
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 7,
+          "pages": [
+            7,
+            8
+          ],
+          "distance": 0.4065,
+          "dense_rank": 16,
+          "sparse_rank": 10,
+          "rerank_score": 0.5360047221183777,
+          "chunk_id": 2361
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 18,
+          "pages": [
+            18
+          ],
+          "distance": 0.4227,
+          "dense_rank": 17,
+          "sparse_rank": 1,
+          "rerank_score": 0.2218012809753418,
+          "chunk_id": 2377
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.4977,
+          "dense_rank": 31,
+          "sparse_rank": 4,
+          "rerank_score": 0.15348000824451447,
+          "chunk_id": 2348
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 5,
+          "pages": [
+            5,
+            6
+          ],
+          "distance": 0.3926,
+          "dense_rank": 10,
+          "sparse_rank": 18,
+          "rerank_score": 0.10831177979707718,
+          "chunk_id": 2358
+        }
+      ],
+      "seconds": 3.8,
+      "answer": "The RAG paper uses a single Wikipedia dump as its non-parametric knowledge source, specifically following Lee et al. [31] and Karpukhin et al. [26], the December 2018 dump.[1] Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.[2]",
+      "refused": false,
+      "raw": "The RAG paper uses a single Wikipedia dump as its non-parametric knowledge source, specifically following Lee et al. [31] and Karpukhin et al. [26], the December 2018 dump. Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.",
+      "segments": [
+        {
+          "text": "The RAG paper uses a single Wikipedia dump as its non-parametric knowledge source, specifically ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "The source states that the RAG paper uses a single Wikipedia dump as its non-parametric knowledge source and that this is the December 2018 dump, so the segment's claim is supported."
+        },
+        {
+          "text": "following Lee et al. [31] and Karpukhin et al. [26], the December 2018 dump.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "rag_lewis.pdf",
+              "title": "rag lewis",
+              "page": 4,
+              "page_end": 4,
+              "quote": "Following Lee et al. [31] and Karpukhin et al. [26], we use the December 2018 dump.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 says 'Following Lee et al. [31] and Karpukhin et al. [26], we use the December 2018 dump,' which matches the segment's claim about the dump and its attribution."
+        },
+        {
+          "text": " ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": ""
+        },
+        {
+          "text": "Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "rag_lewis.pdf",
+              "title": "rag lewis",
+              "page": 4,
+              "page_end": 4,
+              "quote": "Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 says each Wikipedia article is split into disjoint 100-word chunks, making a total of 21M documents, which matches the segment exactly."
+        }
+      ]
+    },
+    {
+      "id": "real-F11",
+      "type": "factual",
+      "question": "What hardware did the RAG authors train on, and how much CPU memory does the Wikipedia index require?",
+      "expected": "8 x 32GB NVIDIA V100 GPUs; approximately 100 GB of CPU memory, reduced to 36GB using FAISS compression.",
+      "expected_docs": [
+        "rag_lewis.pdf"
+      ],
+      "expected_page": 17,
+      "hits": [
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 17,
+          "pages": [
+            17
+          ],
+          "distance": 0.3371,
+          "dense_rank": 2,
+          "sparse_rank": 1,
+          "rerank_score": 0.971569836139679,
+          "chunk_id": 2375
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.4922,
+          "dense_rank": 22,
+          "sparse_rank": 3,
+          "rerank_score": 0.25246647000312805,
+          "chunk_id": 2348
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "distance": 0.4317,
+          "dense_rank": 6,
+          "sparse_rank": 6,
+          "rerank_score": 0.21550701558589935,
+          "chunk_id": 2347
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 8,
+          "pages": [
+            8,
+            9
+          ],
+          "distance": 0.5216,
+          "dense_rank": 33,
+          "sparse_rank": 5,
+          "rerank_score": 0.1611412614583969,
+          "chunk_id": 2363
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 7,
+          "pages": [
+            7,
+            8
+          ],
+          "distance": 0.4347,
+          "dense_rank": 7,
+          "sparse_rank": 4,
+          "rerank_score": 0.12346908450126648,
+          "chunk_id": 2361
+        }
+      ],
+      "seconds": 5.3,
+      "answer": "The RAG authors trained using mixed precision floating point arithmetic, distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU.[1] Regarding the Wikipedia index's CPU memory requirement, doing Maximum Inner Product Search with FAISS is sufficiently fast on CPU, so they store document index vectors on CPU, requiring \u223c100 GB of CPU memory for all of Wikipedia.[2] However, they also compress the document index using FAISS's compression tools, reducing the CPU memory requirement to 36GB.[3]",
+      "refused": false,
+      "raw": "The RAG authors trained using mixed precision floating point arithmetic, distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU. Regarding the Wikipedia index's CPU memory requirement, doing Maximum Inner Product Search with FAISS is sufficiently fast on CPU, so they store document index vectors on CPU, requiring \u223c100 GB of CPU memory for all of Wikipedia. However, they also compress the document index using FAISS's compression tools, reducing the CPU memory requirement to 36GB.",
+      "segments": [
+        {
+          "text": "The RAG authors trained using mixed precision floating point arithmetic, ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "The source states that the authors train with mixed precision floating point arithmetic."
+        },
+        {
+          "text": "distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "rag_lewis.pdf",
+              "title": "rag lewis",
+              "page": 17,
+              "page_end": 17,
+              "quote": "2 We train with mixed precision floating point arithmetic [40], distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The source states training is distributed across 8 32GB NVIDIA V100 GPUs and that training and inference can run on one GPU."
+        },
+        {
+          "text": " Regarding the Wikipedia index's CPU memory requirement, ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "A lead-in fragment that only introduces the next segment and states no new fact."
+        },
+        {
+          "text": "doing Maximum Inner Product Search with FAISS is sufficiently fast on CPU, so they store document index vectors on CPU, requiring \u223c100 GB of CPU memory for all of Wikipedia.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "rag_lewis.pdf",
+              "title": "rag lewis",
+              "page": 17,
+              "page_end": 17,
+              "quote": "We find that doing Maximum Inner Product Search with FAISS is sufficiently fast on CPU, so we store document index vectors on CPU, requiring \u223c 100 GBof CPU memory for all of Wikipedia.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The source says MIPS with FAISS is fast enough on CPU, so the document index vectors are stored on CPU, requiring about 100 GB of CPU memory for all of Wikipedia."
+        },
+        {
+          "text": " However, ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "A joining word that states no new fact."
+        },
+        {
+          "text": "they also compress the document index using FAISS's compression tools, reducing the CPU memory requirement to 36GB.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "rag_lewis.pdf",
+              "title": "rag lewis",
+              "page": 17,
+              "page_end": 17,
+              "quote": "We also compress the document index using FAISS's compression tools, reducing the CPU memory requirement to 36GB.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The source says the document index is compressed with FAISS's compression tools, reducing CPU memory requirement to 36GB."
+        }
+      ]
+    },
+    {
+      "id": "real-F12",
+      "type": "factual",
+      "question": "What average accuracy does OctoTools achieve across the 16 benchmarks, and by how much does it beat chain-of-thought?",
+      "expected": "58.5% average accuracy, +7.7 points over chain-of-thought (50.8) and +9.3 over zero-shot (49.2).",
+      "expected_docs": [
+        "2026.acl-long.1.pdf"
+      ],
+      "expected_page": 7,
+      "hits": [
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.4089,
+          "dense_rank": 22,
+          "sparse_rank": 6,
+          "rerank_score": 0.9993763566017151,
+          "chunk_id": 2
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 9,
+          "pages": [
+            9,
+            10
+          ],
+          "distance": 0.3613,
+          "dense_rank": 13,
+          "sparse_rank": 11,
+          "rerank_score": 0.9993389248847961,
+          "chunk_id": 25
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 2,
+          "pages": [
+            2,
+            3
+          ],
+          "distance": 0.3688,
+          "dense_rank": 15,
+          "sparse_rank": 3,
+          "rerank_score": 0.9991963505744934,
+          "chunk_id": 6
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 7,
+          "pages": [
+            7
+          ],
+          "distance": 0.3105,
+          "dense_rank": 4,
+          "sparse_rank": 1,
+          "rerank_score": 0.9991055130958557,
+          "chunk_id": 19
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 8,
+          "pages": [
+            8,
+            9
+          ],
+          "distance": 0.2564,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9989345669746399,
+          "chunk_id": 22
+        }
+      ],
+      "seconds": 5.0,
+      "answer": "OctoTools achieves 58.5% average accuracy, with gains of 9.3% and 7.7%, respectively[1] relative to zero-shot and chain-of-thought baselines. In other words, OctoTools substantially outperforms baselines, with an average accuracy gain of 9.3% over zero-shot prompting by GPT-4o and 7.7% over chain-of-thought (CoT)[2].",
+      "refused": false,
+      "raw": "OctoTools achieves 58.5% average accuracy, with gains of 9.3% and 7.7%, respectively relative to zero-shot and chain-of-thought baselines. In other words, OctoTools substantially outperforms baselines, with an average accuracy gain of 9.3% over zero-shot prompting by GPT-4o and 7.7% over chain-of-thought (CoT).",
+      "segments": [
+        {
+          "text": "OctoTools ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "A sentence fragment that only leads into the next segment and states no new fact."
+        },
+        {
+          "text": "achieves 58.5% average accuracy, with gains of 9.3% and 7.7%, respectively",
+          "citations": [
+            {
+              "hit": 3,
+              "filename": "2026.acl-long.1.pdf",
+              "title": "2026.acl long.1",
+              "page": 7,
+              "page_end": 7,
+              "quote": "Performance gains ( \u2206 ) are computed for OctoTools relative to both zero-shot (0-shot) and chain-of-thought (CoT) baselines; OctoTools achieves 58.5% average accuracy, with gains of 9.3% and 7.7%, respectively.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 3 states OctoTools achieves 58.5% average accuracy, with gains of 9.3% (vs. 0-shot) and 7.7% (vs. CoT), matching the segment."
+        },
+        {
+          "text": " relative to zero-shot and chain-of-thought baselines. In other words, ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "A joining phrase that restates that the gains are relative to zero-shot and CoT baselines, already stated in the cited sources."
+        },
+        {
+          "text": "OctoTools substantially outperforms baselines, with an average accuracy gain of 9.3% over zero-shot prompting by GPT-4o and 7.7% over chain-of-thought (CoT)",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "2026.acl-long.1.pdf",
+              "title": "2026.acl long.1",
+              "page": 3,
+              "page_end": 3,
+              "quote": "As shown in Figure 1, OctoTools substantially outperforms baselines, with an average accuracy gain of 9.3% over zero-shot prompting by GPT-4o and 7.7% over chain-of-thought (CoT), as well as up to 10.6% improvement over existing agentic frameworks with the same tools (AutoGen, 2024; OpenAI, 2023a; LangChain, 2024).",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 2 states OctoTools has an average accuracy gain of 9.3% over zero-shot GPT-4o and 7.7% over CoT, matching the segment."
+        },
+        {
+          "text": ".",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Punctuation only, with no new claim."
+        }
+      ]
+    },
+    {
+      "id": "real-F13",
+      "type": "factual",
+      "question": "How many visits and user queries has the OctoTools interactive demo received?",
+      "expected": "Over 22.9K visits and 3.6K user queries; of 100 sampled feedback entries, 69% were positive up-votes.",
+      "expected_docs": [
+        "2026.acl-long.1.pdf"
+      ],
+      "expected_page": 19,
+      "hits": [
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 19,
+          "pages": [
+            19,
+            20,
+            21
+          ],
+          "distance": 0.2698,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.998606264591217,
+          "chunk_id": 43
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 9,
+          "pages": [
+            9,
+            10
+          ],
+          "distance": 0.4948,
+          "dense_rank": 21,
+          "sparse_rank": 18,
+          "rerank_score": 0.7403801679611206,
+          "chunk_id": 25
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "distance": 0.576,
+          "dense_rank": null,
+          "sparse_rank": 3,
+          "rerank_score": 0.7353478074073792,
+          "chunk_id": 5
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "distance": 0.5653,
+          "dense_rank": 45,
+          "sparse_rank": 2,
+          "rerank_score": 0.7128968834877014,
+          "chunk_id": 3
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 2,
+          "pages": [
+            2,
+            3
+          ],
+          "distance": 0.4893,
+          "dense_rank": 19,
+          "sparse_rank": 6,
+          "rerank_score": 0.577603280544281,
+          "chunk_id": 6
+        }
+      ],
+      "seconds": 2.2,
+      "answer": "The OctoTools interactive online demo has attracted over 22.9K visits and processed 3.6K user queries[1].",
+      "refused": false,
+      "raw": "The OctoTools interactive online demo has attracted over 22.9K visits and processed 3.6K user queries.",
+      "segments": [
+        {
+          "text": "The OctoTools interactive online demo has ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Introductory fragment that only leads into the next segment; states no new fact beyond the cited sentence."
+        },
+        {
+          "text": "attracted over 22.9K visits and processed 3.6K user queries",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "2026.acl-long.1.pdf",
+              "title": "2026.acl long.1",
+              "page": 19,
+              "page_end": 19,
+              "quote": "To date, the demo has attracted over 22.9K visits and processed 3.6K user queries.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 states the demo has attracted over 22.9K visits and processed 3.6K user queries, matching the claim exactly."
+        },
+        {
+          "text": ".",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Punctuation only, stating no new fact."
+        }
+      ]
+    },
+    {
+      "id": "real-F14",
+      "type": "factual",
+      "question": "What are the default parameter values of the OctoTools Object Detector tool card?",
+      "expected": "threshold = 0.35, model_size = 'tiny', padding = 20 pixels.",
+      "expected_docs": [
+        "2026.acl-long.1.pdf"
+      ],
+      "expected_page": 49,
+      "hits": [
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 49,
+          "pages": [
+            49
+          ],
+          "distance": 0.3834,
+          "dense_rank": 3,
+          "sparse_rank": 1,
+          "rerank_score": 0.9786869883537292,
+          "chunk_id": 77
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "distance": 0.4433,
+          "dense_rank": 14,
+          "sparse_rank": 3,
+          "rerank_score": 0.901888370513916,
+          "chunk_id": 3
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "distance": 0.4092,
+          "dense_rank": 6,
+          "sparse_rank": 5,
+          "rerank_score": 0.894170343875885,
+          "chunk_id": 5
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 57,
+          "pages": [
+            57,
+            58
+          ],
+          "distance": 0.5176,
+          "dense_rank": 25,
+          "sparse_rank": 2,
+          "rerank_score": 0.777987003326416,
+          "chunk_id": 88
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 9,
+          "pages": [
+            9,
+            10
+          ],
+          "distance": 0.5357,
+          "dense_rank": 33,
+          "sparse_rank": 21,
+          "rerank_score": 0.7338611483573914,
+          "chunk_id": 25
+        }
+      ],
+      "seconds": 6.1,
+      "answer": "The Object Detector Tool card lists several default parameter values. The confidence threshold defaults to 0.35, as the tool's input types specify \"threshold\": \"float -The confidence threshold for detection (default: 0.35).\"[1] The model size defaults to \"tiny,\" since the input types specify \"model_size\": \"str - The size of the model to use ('tiny' or 'base', default: 'tiny').\"[1] Finally, the padding around detected objects defaults to 20 pixels, as the input types specify \"padding\": \"int -The number of pixels to add as empty padding around detected objects ( default: 20).\"[1]",
+      "refused": false,
+      "raw": "The Object Detector Tool card lists several default parameter values. The confidence threshold defaults to 0.35, as the tool's input types specify \"threshold\": \"float -The confidence threshold for detection (default: 0.35).\" The model size defaults to \"tiny,\" since the input types specify \"model_size\": \"str - The size of the model to use ('tiny' or 'base', default: 'tiny').\" Finally, the padding around detected objects defaults to 20 pixels, as the input types specify \"padding\": \"int -The number of pixels to add as empty padding around detected objects ( default: 20).\"",
+      "segments": [
+        {
+          "text": "The Object Detector Tool card lists several default parameter values. The confidence threshold defaults to 0.35, as ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "The source's Object Detector metadata states threshold default 0.35, so the claim that the confidence threshold defaults to 0.35 is supported. The trailing 'as' only leads into the next segment."
+        },
+        {
+          "text": "the tool's input types specify \"threshold\": \"float -The confidence threshold for detection (default: 0.35).\"",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "2026.acl-long.1.pdf",
+              "title": "2026.acl long.1",
+              "page": 49,
+              "page_end": 49,
+              "quote": "Object Detector Tool: Metadata tool_name =\"Object_Detector_Tool\", tool_description =\"A tool that detects objects in an image using the Grounding DINO model and saves individual object images with empty padding.\", input_types ={ \"image\": \"str The path to the image file.\", \"labels\": \"list -A list of object labels to detect.\", \"threshold\": \"float -The confidence threshold for detection (default: 0.35).\", \"model_size\": \"str - The size of the model to use ('tiny' or 'base', default: 'tiny').\", \"padding\": \"int -The number of pixels to add as empty padding around detected objects ( default: 20).\" }, output_type =\"list - A list of detected objects with their scores, bounding boxes, and saved image paths.\", demo_commands =[ { \"command\": 'execution = tool.execute(image=\"path/to/image.png\", labels=[\"baseball\", \" basket\"])', \"description\": \"Detect baseball and basket in an image, save the detected objects with default empty padding, and return their paths.\" }, { \"command\": 'execution = tool.execute(image=\"path/to/image.png\", labels=[\"car\", \"person\"], threshold=0.5, model_size=\"base\", padding=15)', \"description\": \"Detect car and person in an image using the base model, save the detected objects with 15 pixels of empty padding, and return their paths.\" } ], user_metadata ={ \"limitation\": \"The model may not always detect objects accurately, and its performance can vary depending on the input image and the associated labels.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The input_types metadata in the source explicitly gives \"threshold\" as \"float -The confidence threshold for detection (default: 0.35).\""
+        },
+        {
+          "text": " The model size defaults to \"tiny,\" since ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "The source states model_size default is 'tiny' ('tiny' or 'base', default: 'tiny'), so the model size default claim is supported."
+        },
+        {
+          "text": "the input types specify \"model_size\": \"str - The size of the model to use ('tiny' or 'base', default: 'tiny').\"",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "2026.acl-long.1.pdf",
+              "title": "2026.acl long.1",
+              "page": 49,
+              "page_end": 49,
+              "quote": "Object Detector Tool: Metadata tool_name =\"Object_Detector_Tool\", tool_description =\"A tool that detects objects in an image using the Grounding DINO model and saves individual object images with empty padding.\", input_types ={ \"image\": \"str The path to the image file.\", \"labels\": \"list -A list of object labels to detect.\", \"threshold\": \"float -The confidence threshold for detection (default: 0.35).\", \"model_size\": \"str - The size of the model to use ('tiny' or 'base', default: 'tiny').\", \"padding\": \"int -The number of pixels to add as empty padding around detected objects ( default: 20).\" }, output_type =\"list - A list of detected objects with their scores, bounding boxes, and saved image paths.\", demo_commands =[ { \"command\": 'execution = tool.execute(image=\"path/to/image.png\", labels=[\"baseball\", \" basket\"])', \"description\": \"Detect baseball and basket in an image, save the detected objects with default empty padding, and return their paths.\" }, { \"command\": 'execution = tool.execute(image=\"path/to/image.png\", labels=[\"car\", \"person\"], threshold=0.5, model_size=\"base\", padding=15)', \"description\": \"Detect car and person in an image using the base model, save the detected objects with 15 pixels of empty padding, and return their paths.\" } ], user_metadata ={ \"limitation\": \"The model may not always detect objects accurately, and its performance can vary depending on the input image and the associated labels.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The source's input_types explicitly state \"model_size\" ... (default: 'tiny')."
+        },
+        {
+          "text": " Finally, the padding around detected objects defaults to 20 pixels, as ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "The source gives padding default as 20 pixels. The trailing 'as' only leads into the next segment, so the claim itself is supported."
+        },
+        {
+          "text": "the input types specify \"padding\": \"int -The number of pixels to add as empty padding around detected objects ( default: 20).\"",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "2026.acl-long.1.pdf",
+              "title": "2026.acl long.1",
+              "page": 49,
+              "page_end": 49,
+              "quote": "Object Detector Tool: Metadata tool_name =\"Object_Detector_Tool\", tool_description =\"A tool that detects objects in an image using the Grounding DINO model and saves individual object images with empty padding.\", input_types ={ \"image\": \"str The path to the image file.\", \"labels\": \"list -A list of object labels to detect.\", \"threshold\": \"float -The confidence threshold for detection (default: 0.35).\", \"model_size\": \"str - The size of the model to use ('tiny' or 'base', default: 'tiny').\", \"padding\": \"int -The number of pixels to add as empty padding around detected objects ( default: 20).\" }, output_type =\"list - A list of detected objects with their scores, bounding boxes, and saved image paths.\", demo_commands =[ { \"command\": 'execution = tool.execute(image=\"path/to/image.png\", labels=[\"baseball\", \" basket\"])', \"description\": \"Detect baseball and basket in an image, save the detected objects with default empty padding, and return their paths.\" }, { \"command\": 'execution = tool.execute(image=\"path/to/image.png\", labels=[\"car\", \"person\"], threshold=0.5, model_size=\"base\", padding=15)', \"description\": \"Detect car and person in an image using the base model, save the detected objects with 15 pixels of empty padding, and return their paths.\" } ], user_metadata ={ \"limitation\": \"The model may not always detect objects accurately, and its performance can vary depending on the input image and the associated labels.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The source's input_types explicitly state \"padding\": \"int -The number of pixels to add as empty padding around detected objects ( default: 20).\""
+        }
+      ]
+    },
+    {
+      "id": "real-F15",
+      "type": "factual",
+      "question": "How many AI/ML-enabled medical devices had the FDA authorized by December 2025?",
+      "expected": "1,357 devices from 693 different companies across 17 clinical specialties.",
+      "expected_docs": [
+        "ai_index_2026.pdf"
+      ],
+      "expected_page": 274,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 274,
+          "pages": [
+            274
+          ],
+          "distance": 0.1711,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9998512268066406,
+          "chunk_id": 1346
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 275,
+          "pages": [
+            275
+          ],
+          "distance": 0.258,
+          "dense_rank": 4,
+          "sparse_rank": 17,
+          "rerank_score": 0.9985914826393127,
+          "chunk_id": 1822
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 276,
+          "pages": [
+            276
+          ],
+          "distance": 0.2213,
+          "dense_rank": 2,
+          "sparse_rank": 2,
+          "rerank_score": 0.998113751411438,
+          "chunk_id": 1350
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 276,
+          "pages": [
+            276
+          ],
+          "distance": 0.3442,
+          "dense_rank": 12,
+          "sparse_rank": 18,
+          "rerank_score": 0.9956852197647095,
+          "chunk_id": 1823
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 275,
+          "pages": [
+            275,
+            276
+          ],
+          "distance": 0.2465,
+          "dense_rank": 3,
+          "sparse_rank": 5,
+          "rerank_score": 0.9946897029876709,
+          "chunk_id": 1349
+        }
+      ],
+      "seconds": 3.7,
+      "answer": "By December 2025, the FDA had authorized a total of 1,357 AI/ML-enabled medical devices from 693 different companies across 17 clinical specialties.[1]",
+      "refused": false,
+      "raw": "By December 2025, the FDA had authorized a total of 1,357 AI/ML-enabled medical devices from 693 different companies across 17 clinical specialties.\n---\nBy December 2025, the FDA had authorized a total of 1,357 AI/ML-enabled medical devices from 693 different companies across 17 clinical specialties.",
+      "segments": [
+        {
+          "text": "By December 2025, the FDA had authorized a total of 1,357 AI/ML-enabled medical devices from 693 different companies across 17 clinical specialties.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 274,
+              "page_end": 274,
+              "quote": "By December 2025, the FDA had authorized a total of 1,357 AI/ML-enabled medical devices from 693 different companies across 17 clinical specialties (Figure 6.2.6).",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 states that by December 2025 the FDA had authorized a total of 1,357 AI/ML-enabled medical devices from 693 different companies across 17 clinical specialties, which matches the segment exactly."
+        }
+      ]
+    },
+    {
+      "id": "real-F16",
+      "type": "factual",
+      "question": "In the Waymo-Swiss Re study, how many property damage and bodily injury claims did Waymo vehicles incur, and over how many miles?",
+      "expected": "9 property damage claims and 2 bodily injury claims across 25.3 million miles, versus 78 and 26 expected for human drivers.",
+      "expected_docs": [
+        "ai_index_2025.pdf"
+      ],
+      "expected_page": 161,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 160,
+          "pages": [
+            160,
+            161
+          ],
+          "distance": 0.2604,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.999514102935791,
+          "chunk_id": 334
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 161,
+          "pages": [
+            161
+          ],
+          "distance": 0.3666,
+          "dense_rank": 3,
+          "sparse_rank": 2,
+          "rerank_score": 0.9980200529098511,
+          "chunk_id": 820
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 161,
+          "pages": [
+            161,
+            162,
+            163
+          ],
+          "distance": 0.3675,
+          "dense_rank": 4,
+          "sparse_rank": 3,
+          "rerank_score": 0.9674797058105469,
+          "chunk_id": 335
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 123,
+          "pages": [
+            123,
+            124
+          ],
+          "distance": 0.478,
+          "dense_rank": 10,
+          "sparse_rank": 7,
+          "rerank_score": 0.4312956929206848,
+          "chunk_id": 1168
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 157,
+          "pages": [
+            157
+          ],
+          "distance": 0.5684,
+          "dense_rank": 16,
+          "sparse_rank": 5,
+          "rerank_score": 0.3571995496749878,
+          "chunk_id": 329
+        }
+      ],
+      "seconds": 3.0,
+      "answer": "Based on the Waymo-Swiss Re study, across 25.3 million miles driven, Waymo vehicles were involved in just nine property damage claims and two bodily injury claims, whereas human drivers over the same distance would be expected to incur 78 property damage claims and 26 bodily injury claims.[1]",
+      "refused": false,
+      "raw": "Based on the Waymo-Swiss Re study, across 25.3 million miles driven, Waymo vehicles were involved in just nine property damage claims and two bodily injury claims, whereas human drivers over the same distance would be expected to incur 78 property damage claims and 26 bodily injury claims.",
+      "segments": [
+        {
+          "text": "Based on the Waymo-Swiss Re study, ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Introductory framing phrase that states no new fact beyond restating the study named in the question; the substantive claim is judged in segment 1."
+        },
+        {
+          "text": "across 25.3 million miles driven, Waymo vehicles were involved in just nine property damage claims and two bodily injury claims, whereas human drivers over the same distance would be expected to incur 78 property damage claims and 26 bodily injury claims.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 161,
+              "page_end": 161,
+              "quote": "In real terms, across 25.3 million miles driven, Waymo vehicles were involved in just nine property damage claims and two bodily injury claims, whereas human drivers over the same distance  would  be  expected  to  incur  78  property  damage claims and 26 bodily injury claims.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 states that across 25.3 million miles Waymo vehicles were involved in nine property damage claims and two bodily injury claims, while human drivers over the same distance would be expected to incur 78 property damage claims and 26 bodily injury claims. The segment matches these figures, miles, and the Waymo versus human comparison exactly."
+        }
+      ]
+    },
+    {
+      "id": "real-F17",
+      "type": "factual",
+      "question": "How many notable AI models did Epoch AI attribute to academia versus industry in 2025?",
+      "expected": "2 from academia versus 93 from industry; industry accounted for 91.2% of notable models.",
+      "expected_docs": [
+        "ai_index_2026.pdf"
+      ],
+      "expected_page": 19,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 48,
+          "pages": [
+            48
+          ],
+          "distance": 0.2201,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9991732239723206,
+          "chunk_id": 194
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 18,
+          "pages": [
+            18,
+            19,
+            20
+          ],
+          "distance": 0.2867,
+          "dense_rank": 2,
+          "sparse_rank": 1,
+          "rerank_score": 0.9987339377403259,
+          "chunk_id": 1040
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 19,
+          "pages": [
+            19
+          ],
+          "distance": 0.3218,
+          "dense_rank": 7,
+          "sparse_rank": 22,
+          "rerank_score": 0.99852055311203,
+          "chunk_id": 1575
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 49,
+          "pages": [
+            49
+          ],
+          "distance": 0.3472,
+          "dense_rank": 17,
+          "sparse_rank": 23,
+          "rerank_score": 0.9978858828544617,
+          "chunk_id": 731
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 12,
+          "pages": [
+            12,
+            13
+          ],
+          "distance": 0.351,
+          "dense_rank": 18,
+          "sparse_rank": 12,
+          "rerank_score": 0.9961525797843933,
+          "chunk_id": 154
+        }
+      ],
+      "seconds": 2.5,
+      "answer": "According to the AI Index 2026 report, in 2025, Epoch AI identified two notable AI models originating from academia, compared to 93 from industry.[1]",
+      "refused": false,
+      "raw": "According to the AI Index 2026 report, in 2025, Epoch AI identified two notable AI models originating from academia, compared to 93 from industry.",
+      "segments": [
+        {
+          "text": "According to the AI Index 2026 report, ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Attributes the claim to the AI Index 2026 report, which is the source (source 1) that the cited quote comes from; it states no new fact beyond restating the cited segment."
+        },
+        {
+          "text": "in 2025, Epoch AI identified two notable AI models originating from academia, compared to 93 from industry.",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 19,
+              "page_end": 19,
+              "quote": "In 2025, Epoch AI identified two notable AI models originating from academia, compared to 93 from industry.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 1 states that in 2025 Epoch AI identified two notable AI models originating from academia, compared to 93 from industry. The answer matches this exactly, and source 2 chart description (Industry 93, Academia 2 in 2025) corroborates it."
+        }
+      ]
+    },
+    {
+      "id": "real-W01",
+      "type": "which_document",
+      "question": "How many employees did NVIDIA have at the end of fiscal year 2025?",
+      "expected": "Approximately 36,000 employees in 38 countries; 27,100 in research and development and 8,900 in sales, marketing, operations and administration.",
+      "expected_docs": [
+        "nvda_10k_fy2025.pdf"
+      ],
+      "expected_page": 11,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 11,
+          "pages": [
+            11,
+            12
+          ],
+          "distance": 0.2784,
+          "dense_rank": 1,
+          "sparse_rank": 6,
+          "rerank_score": 0.9991492033004761,
+          "chunk_id": 1951
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 56,
+          "pages": [
+            56,
+            57
+          ],
+          "distance": 0.3136,
+          "dense_rank": 9,
+          "sparse_rank": 16,
+          "rerank_score": 0.8951799869537354,
+          "chunk_id": 2046
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 52,
+          "pages": [
+            52
+          ],
+          "distance": 0.2968,
+          "dense_rank": 4,
+          "sparse_rank": 48,
+          "rerank_score": 0.8784676790237427,
+          "chunk_id": 2040
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 55,
+          "pages": [
+            55,
+            56
+          ],
+          "distance": 0.3845,
+          "dense_rank": 45,
+          "sparse_rank": 26,
+          "rerank_score": 0.8526005148887634,
+          "chunk_id": 2281
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 55,
+          "pages": [
+            55,
+            56
+          ],
+          "distance": 0.3162,
+          "dense_rank": 10,
+          "sparse_rank": 9,
+          "rerank_score": 0.8085805773735046,
+          "chunk_id": 2045
+        }
+      ],
+      "seconds": 2.3,
+      "answer": "As of the end of fiscal year 2025, NVIDIA had approximately 36,000 employees in 38 countries; 27,100 were engaged in research and development and 8,900 were engaged in sales, marketing, operations, and administrative positions.[1]",
+      "refused": false,
+      "raw": "As of the end of fiscal year 2025, NVIDIA had approximately 36,000 employees in 38 countries; 27,100 were engaged in research and development and 8,900 were engaged in sales, marketing, operations, and administrative positions.",
+      "segments": [
+        {
+          "text": "As of the end of fiscal year 2025, ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Introductory fragment that only leads into the next segment; states no new fact."
+        },
+        {
+          "text": "NVIDIA had approximately 36,000 employees in 38 countries; 27,100 were engaged in research and development and 8,900 were engaged in sales, marketing, operations, and administrative positions.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nvda_10k_fy2025.pdf",
+              "title": "nvda 10k fiscal year 2025",
+              "page": 11,
+              "page_end": 11,
+              "quote": "As of the end of fiscal year 2025,  we  had  approximately  36,000  employees  in  38  countries;  27,100  were  engaged  in  research  and  development  and  8,900  were  engaged  in  sales, marketing, operations, and administrative positions.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 states that as of the end of fiscal year 2025 NVIDIA had approximately 36,000 employees in 38 countries, with 27,100 in research and development and 8,900 in sales, marketing, operations, and administrative positions. The segment matches these figures and the fiscal year."
+        }
+      ]
+    },
+    {
+      "id": "real-W02",
+      "type": "which_document",
+      "question": "How many shares did NVIDIA repurchase in fiscal year 2025, and for how much?",
+      "expected": "310 million shares for $34.0 billion.",
+      "expected_docs": [
+        "nvda_10k_fy2025.pdf"
+      ],
+      "expected_page": 33,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 44,
+          "pages": [
+            44
+          ],
+          "distance": 0.2629,
+          "dense_rank": 2,
+          "sparse_rank": 5,
+          "rerank_score": 0.9973500967025757,
+          "chunk_id": 2024
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 43,
+          "pages": [
+            43
+          ],
+          "distance": 0.3745,
+          "dense_rank": 27,
+          "sparse_rank": 6,
+          "rerank_score": 0.9951102137565613,
+          "chunk_id": 2257
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 33,
+          "pages": [
+            33,
+            34
+          ],
+          "distance": 0.2615,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9941563606262207,
+          "chunk_id": 2001
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 76,
+          "pages": [
+            76
+          ],
+          "distance": 0.3881,
+          "dense_rank": 33,
+          "sparse_rank": 10,
+          "rerank_score": 0.9938058853149414,
+          "chunk_id": 2323
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 77,
+          "pages": [
+            77
+          ],
+          "distance": 0.3888,
+          "dense_rank": 34,
+          "sparse_rank": 3,
+          "rerank_score": 0.989059329032898,
+          "chunk_id": 2089
+        }
+      ],
+      "seconds": 2.3,
+      "answer": "In fiscal year 2025, NVIDIA repurchased 310 million shares of its common stock for $34.0 billion.[1]",
+      "refused": false,
+      "raw": "In fiscal year 2025, NVIDIA repurchased 310 million shares of its common stock for $34.0 billion.",
+      "segments": [
+        {
+          "text": "In fiscal year 2025, NVIDIA ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "States the framing 'In fiscal year 2025, NVIDIA' with no new fact beyond what segment 1 states; it leads into the claim in segment 1."
+        },
+        {
+          "text": "repurchased 310 million shares of its common stock for $34.0 billion.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nvda_10k_fy2025.pdf",
+              "title": "nvda 10k fiscal year 2025",
+              "page": 44,
+              "page_end": 44,
+              "quote": "In fiscal year 2025, we repurchased  310  million  shares  of  our  common  stock  for  $34.0  billion.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 states that in fiscal year 2025 NVIDIA repurchased 310 million shares of its common stock for $34.0 billion. The claim matches the cited quote exactly, with the correct year and figures."
+        }
+      ]
+    },
+    {
+      "id": "real-W03",
+      "type": "which_document",
+      "question": "How much private AI investment did the United States attract in 2025?",
+      "expected": "$285.9 billion, 23.1 times the amount invested in China ($12.4 billion).",
+      "expected_docs": [
+        "ai_index_2026.pdf"
+      ],
+      "expected_page": 182,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 182,
+          "pages": [
+            182
+          ],
+          "distance": 0.2614,
+          "dense_rank": 3,
+          "sparse_rank": 4,
+          "rerank_score": 0.9991078972816467,
+          "chunk_id": 1238
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 182,
+          "pages": [
+            182
+          ],
+          "distance": 0.3436,
+          "dense_rank": 23,
+          "sparse_rank": 25,
+          "rerank_score": 0.9988276362419128,
+          "chunk_id": 1735
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 184,
+          "pages": [
+            184
+          ],
+          "distance": 0.3553,
+          "dense_rank": 29,
+          "sparse_rank": 22,
+          "rerank_score": 0.9986966252326965,
+          "chunk_id": 1739
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 253,
+          "pages": [
+            253
+          ],
+          "distance": 0.2699,
+          "dense_rank": 5,
+          "sparse_rank": 7,
+          "rerank_score": 0.9982210993766785,
+          "chunk_id": 452
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 10,
+          "pages": [
+            10,
+            11
+          ],
+          "distance": 0.3884,
+          "dense_rank": 50,
+          "sparse_rank": 3,
+          "rerank_score": 0.9980006814002991,
+          "chunk_id": 1033
+        }
+      ],
+      "seconds": 3.6,
+      "answer": "In 2025, the United States attracted nearly $285.9 billion in total private AI investment. In 2025, the United States was the global leader with nearly $285.9 billion total invested, 23.1 times greater than the amount invested in the next highest country, China ($12.4 billion), and 48.5 times the amount invested in the United Kingdom ($5.9 billion).[1]",
+      "refused": false,
+      "raw": "In 2025, the United States attracted nearly $285.9 billion in total private AI investment. In 2025, the United States was the global leader with nearly $285.9 billion total invested, 23.1 times greater than the amount invested in the next highest country, China ($12.4 billion), and 48.5 times the amount invested in the United Kingdom ($5.9 billion).",
+      "segments": [
+        {
+          "text": "In 2025, the United States attracted nearly $285.9 billion in total private AI investment. ",
+          "citations": [],
+          "verdict": "supported",
+          "reason": "Source 0 states that in 2025 the United States had nearly $285.9 billion in total private AI investment, which matches the claim."
+        },
+        {
+          "text": "In 2025, the United States was the global leader with nearly $285.9 billion total invested, 23.1 times greater than the amount invested in the next highest country, China ($12.4 billion), and 48.5 times the amount invested in the United Kingdom ($5.9 billion).",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 182,
+              "page_end": 182,
+              "quote": "In 2025, the United States was the global leader with nearly $285.9 billion total invested, 23.1 times greater than the amount invested in the next highest country, China ($12.4 billion), and 48.5 times the amount invested in the United Kingdom ($5.9 billion) (Figure 4.2.8).",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 states the same figures: $285.9 billion, 23.1 times China's $12.4 billion, and 48.5 times the UK's $5.9 billion. The ratios also check out arithmetically (285.9/12.4 \u2248 23.1; 285.9/5.9 \u2248 48.5)."
+        }
+      ]
+    },
+    {
+      "id": "real-W04",
+      "type": "which_document",
+      "question": "How many AI incidents were reported to the AI Incident Database in 2025?",
+      "expected": "362 incidents, up from 233 in 2024.",
+      "expected_docs": [
+        "ai_index_2026.pdf"
+      ],
+      "expected_page": 128,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 132,
+          "pages": [
+            132
+          ],
+          "distance": 0.2017,
+          "dense_rank": 2,
+          "sparse_rank": 4,
+          "rerank_score": 0.9995576739311218,
+          "chunk_id": 1177
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 132,
+          "pages": [
+            132
+          ],
+          "distance": 0.2133,
+          "dense_rank": 4,
+          "sparse_rank": 12,
+          "rerank_score": 0.9992738366127014,
+          "chunk_id": 1695
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 128,
+          "pages": [
+            128
+          ],
+          "distance": 0.3875,
+          "dense_rank": 16,
+          "sparse_rank": 6,
+          "rerank_score": 0.999026894569397,
+          "chunk_id": 1172
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 165,
+          "pages": [
+            165
+          ],
+          "distance": 0.3446,
+          "dense_rank": 11,
+          "sparse_rank": 3,
+          "rerank_score": 0.9984032511711121,
+          "chunk_id": 337
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 16,
+          "pages": [
+            16,
+            17
+          ],
+          "distance": 0.3499,
+          "dense_rank": 12,
+          "sparse_rank": 2,
+          "rerank_score": 0.997765302658081,
+          "chunk_id": 159
+        }
+      ],
+      "seconds": 4.6,
+      "answer": "In 2025, 362 incidents were reported, while the annual number of incidents had stayed under 100 until 2022.[1] This figure represents an increase from 2024, as the AI Incident Database recorded 362 in 2025, up from 233 in 2024.[2]",
+      "refused": false,
+      "raw": "In 2025, 362 incidents were reported, while the annual number of incidents had stayed under 100 until 2022. This figure represents an increase from 2024, as the AI Incident Database recorded 362 in 2025, up from 233 in 2024.",
+      "segments": [
+        {
+          "text": "In 2025, ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Opening fragment that only leads into segment 1 and states no fact on its own."
+        },
+        {
+          "text": "362 incidents were reported, while the annual number of incidents had stayed under 100 until 2022.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 132,
+              "page_end": 132,
+              "quote": "In 2025, 362 incidents were reported, while the annual number of incidents had stayed under 100 until 2022.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 states that 362 incidents were reported in 2025 and that the annual number stayed under 100 until 2022. The segment matches both claims."
+        },
+        {
+          "text": " This figure represents an increase from 2024, as ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Fragment that leads into segment 3 and states no standalone fact."
+        },
+        {
+          "text": "the AI Incident Database recorded 362 in 2025, up from 233 in 2024.",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 128,
+              "page_end": 128,
+              "quote": "Documented AI incidents continued to rise, with the AI Incident Database recording 362 in 2025, up from 233 in 2024.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 2 states that the AI Incident Database recorded 362 in 2025, up from 233 in 2024. Source 3 and source 4 also give 233 for 2024. The segment matches."
+        }
+      ]
+    },
+    {
+      "id": "real-W05",
+      "type": "which_document",
+      "question": "How many notable AI models did United States institutions produce in 2024?",
+      "expected": "40 notable AI models, compared with China's 15 and Europe's combined total of three.",
+      "expected_docs": [
+        "ai_index_2025.pdf"
+      ],
+      "expected_page": 47,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 27,
+          "pages": [
+            27,
+            28
+          ],
+          "distance": 0.3223,
+          "dense_rank": 9,
+          "sparse_rank": 2,
+          "rerank_score": 0.999563992023468,
+          "chunk_id": 170
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 47,
+          "pages": [
+            47
+          ],
+          "distance": 0.32,
+          "dense_rank": 8,
+          "sparse_rank": 25,
+          "rerank_score": 0.9991660118103027,
+          "chunk_id": 729
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 12,
+          "pages": [
+            12,
+            13
+          ],
+          "distance": 0.3166,
+          "dense_rank": 7,
+          "sparse_rank": 1,
+          "rerank_score": 0.9980484247207642,
+          "chunk_id": 154
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 50,
+          "pages": [
+            50
+          ],
+          "distance": 0.3088,
+          "dense_rank": 5,
+          "sparse_rank": null,
+          "rerank_score": 0.9976455569267273,
+          "chunk_id": 734
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 3,
+          "pages": [
+            3,
+            4
+          ],
+          "distance": 0.354,
+          "dense_rank": 25,
+          "sparse_rank": 22,
+          "rerank_score": 0.9963878393173218,
+          "chunk_id": 144
+        }
+      ],
+      "seconds": 2.5,
+      "answer": "United States-based institutions produced 40 notable AI models in 2024, significantly surpassing China's 15 and Europe's combined total of three.[1]",
+      "refused": false,
+      "raw": "United States-based institutions produced 40 notable AI models in 2024, significantly surpassing China's 15 and Europe's combined total of three.",
+      "segments": [
+        {
+          "text": "United States-based institutions produced ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "This is a sentence fragment that only leads into segment 1 and states no new fact on its own."
+        },
+        {
+          "text": "40 notable AI models in 2024, significantly surpassing China's 15 and Europe's combined total of three.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 28,
+              "page_end": 28,
+              "quote": "In 2024, U.S.-based institutions produced 40 notable AI models, significantly surpassing China's 15 and Europe's combined total of three.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 states that in 2024 U.S.-based institutions produced 40 notable AI models, significantly surpassing China's 15 and Europe's combined total of three. The segment matches this exactly."
+        }
+      ]
+    },
+    {
+      "id": "real-W06",
+      "type": "which_document",
+      "question": "What base model does the OctoTools paper use for all results unless otherwise specified?",
+      "expected": "gpt-4o-2024-08-06.",
+      "expected_docs": [
+        "2026.acl-long.1.pdf"
+      ],
+      "expected_page": 6,
+      "hits": [
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 6,
+          "pages": [
+            6
+          ],
+          "distance": 0.385,
+          "dense_rank": 4,
+          "sparse_rank": 1,
+          "rerank_score": 0.9924702644348145,
+          "chunk_id": 15
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 9,
+          "pages": [
+            9,
+            10
+          ],
+          "distance": 0.4538,
+          "dense_rank": 11,
+          "sparse_rank": 28,
+          "rerank_score": 0.7769352793693542,
+          "chunk_id": 25
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 8,
+          "pages": [
+            8,
+            9
+          ],
+          "distance": 0.3677,
+          "dense_rank": 1,
+          "sparse_rank": 7,
+          "rerank_score": 0.766189694404602,
+          "chunk_id": 22
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 7,
+          "pages": [
+            7
+          ],
+          "distance": 0.4663,
+          "dense_rank": 12,
+          "sparse_rank": 35,
+          "rerank_score": 0.6216295957565308,
+          "chunk_id": 19
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5
+          ],
+          "distance": 0.6026,
+          "dense_rank": null,
+          "sparse_rank": 5,
+          "rerank_score": 0.5567494630813599,
+          "chunk_id": 11
+        }
+      ],
+      "seconds": 2.3,
+      "answer": "Unless otherwise specified, all results presented in the paper use gpt-4o-2024-08-06 as the base model.[1] [unverified]",
+      "refused": false,
+      "raw": "Unless otherwise specified, all results presented in the paper use gpt-4o-2024-08-06 as the base model.",
+      "segments": [
+        {
+          "text": "Unless otherwise specified, all results presented in the paper use gpt-4o-2024-08-06 as the base model.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "2026.acl-long.1.pdf",
+              "title": "2026.acl long.1",
+              "page": 6,
+              "page_end": 6,
+              "quote": "Unless otherwise specified, all results presented below use gpt-4o-2024-08-06 as the base model.",
+              "chart": false
+            }
+          ],
+          "verdict": "unsupported",
+          "reason": "Source 0 states that unless otherwise specified, all results presented below use gpt-4o-2024-08-06 as the base model. The answer says 'all results presented in the paper', which broadens 'presented below' (the Section 3.2 results) to the whole paper. The sources do not establish that scope for every result, so the claim goes beyond what is cited."
+        }
+      ]
+    },
+    {
+      "id": "real-R01",
+      "type": "refusal",
+      "question": "What is NVIDIA's revenue guidance for fiscal year 2027?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 56,
+          "pages": [
+            56
+          ],
+          "distance": 0.3804,
+          "dense_rank": 11,
+          "sparse_rank": 1,
+          "rerank_score": 0.8078792095184326,
+          "chunk_id": 2282
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 52,
+          "pages": [
+            52
+          ],
+          "distance": 0.3423,
+          "dense_rank": 2,
+          "sparse_rank": 33,
+          "rerank_score": 0.6819705963134766,
+          "chunk_id": 2040
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 79,
+          "pages": [
+            79
+          ],
+          "distance": 0.4098,
+          "dense_rank": 35,
+          "sparse_rank": 15,
+          "rerank_score": 0.6349999308586121,
+          "chunk_id": 2093
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 80,
+          "pages": [
+            80
+          ],
+          "distance": 0.3953,
+          "dense_rank": 19,
+          "sparse_rank": 13,
+          "rerank_score": 0.5657132863998413,
+          "chunk_id": 2094
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 15,
+          "pages": [
+            15,
+            16
+          ],
+          "distance": 0.4567,
+          "dense_rank": null,
+          "sparse_rank": 8,
+          "rerank_score": 0.5653138756752014,
+          "chunk_id": 2198
+        }
+      ],
+      "seconds": 0.7,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "NOT_IN_DOCUMENTS",
+      "segments": []
+    },
+    {
+      "id": "real-R02",
+      "type": "refusal",
+      "question": "What was Jen-Hsun Huang's total compensation in fiscal year 2026?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 12,
+          "pages": [
+            12,
+            13
+          ],
+          "distance": 0.4548,
+          "dense_rank": 2,
+          "sparse_rank": 8,
+          "rerank_score": 0.8028757572174072,
+          "chunk_id": 1954
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 11,
+          "pages": [
+            11,
+            12
+          ],
+          "distance": 0.4028,
+          "dense_rank": 1,
+          "sparse_rank": 3,
+          "rerank_score": 0.758581280708313,
+          "chunk_id": 2190
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 89,
+          "pages": [
+            89,
+            90
+          ],
+          "distance": 0.5816,
+          "dense_rank": 22,
+          "sparse_rank": 5,
+          "rerank_score": 0.7241742610931396,
+          "chunk_id": 2341
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 90,
+          "pages": [
+            90,
+            91
+          ],
+          "distance": 0.5795,
+          "dense_rank": 19,
+          "sparse_rank": 4,
+          "rerank_score": 0.48327603936195374,
+          "chunk_id": 2342
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 83,
+          "pages": [
+            83,
+            84,
+            85
+          ],
+          "distance": 0.4873,
+          "dense_rank": 4,
+          "sparse_rank": 1,
+          "rerank_score": 0.47967368364334106,
+          "chunk_id": 2335
+        }
+      ],
+      "seconds": 1.2,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "NOT_IN_DOCUMENTS",
+      "segments": []
+    },
+    {
+      "id": "real-R03",
+      "type": "refusal",
+      "question": "What percentage of NVIDIA's fiscal 2026 employees were based in the United States?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 78,
+          "pages": [
+            78
+          ],
+          "distance": 0.3039,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9647572636604309,
+          "chunk_id": 2326
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 77,
+          "pages": [
+            77,
+            78
+          ],
+          "distance": 0.3243,
+          "dense_rank": 2,
+          "sparse_rank": 2,
+          "rerank_score": 0.9323939085006714,
+          "chunk_id": 2325
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 11,
+          "pages": [
+            11
+          ],
+          "distance": 0.368,
+          "dense_rank": 9,
+          "sparse_rank": null,
+          "rerank_score": 0.830413281917572,
+          "chunk_id": 2189
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 41,
+          "pages": [
+            41
+          ],
+          "distance": 0.3986,
+          "dense_rank": 22,
+          "sparse_rank": 7,
+          "rerank_score": 0.8297393918037415,
+          "chunk_id": 2250
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 79,
+          "pages": [
+            79
+          ],
+          "distance": 0.368,
+          "dense_rank": 10,
+          "sparse_rank": 29,
+          "rerank_score": 0.8165265321731567,
+          "chunk_id": 2093
+        }
+      ],
+      "seconds": 3.4,
+      "answer": "The documents do not provide a breakdown of NVIDIA's fiscal 2026 employees by location (U.S. vs. other countries). They only state that as of the end of fiscal year 2026, NVIDIA had approximately 42,000 employees in 38 countries; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.[1]",
+      "refused": false,
+      "raw": "The documents do not provide a breakdown of NVIDIA's fiscal 2026 employees by location (U.S. vs. other countries). They only state that as of the end of fiscal year 2026, NVIDIA had approximately 42,000 employees in 38 countries; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.\n\nNOT_IN_DOCUMENTS for the specific U.S. percentage.",
+      "segments": [
+        {
+          "text": "The documents do not provide a breakdown of NVIDIA's fiscal 2026 employees by location (U.S. vs. other countries). They only state that ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "States that the documents lack a breakdown of employees by location, which is a statement about missing information rather than a new factual claim."
+        },
+        {
+          "text": "as of the end of fiscal year 2026, NVIDIA had approximately 42,000 employees in 38 countries; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 11,
+              "page_end": 11,
+              "quote": "As of the end of fiscal year 2026, we had approximately 42,000 employees in 38 countries; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 2 states that at the end of fiscal year 2026 NVIDIA had approximately 42,000 employees in 38 countries, with 31,000 in R&D and 11,000 in sales, marketing, operations, and administration. The segment matches this exactly."
+        },
+        {
+          "text": "",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": "real-R04",
+      "type": "refusal",
+      "question": "What is projected United States data center electricity consumption in 2030, in TWh?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 41,
+          "pages": [
+            41
+          ],
+          "distance": 0.3075,
+          "dense_rank": 1,
+          "sparse_rank": 3,
+          "rerank_score": 0.9991366267204285,
+          "chunk_id": 1606
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 40,
+          "pages": [
+            40,
+            41
+          ],
+          "distance": 0.3831,
+          "dense_rank": 3,
+          "sparse_rank": 2,
+          "rerank_score": 0.8192988634109497,
+          "chunk_id": 1066
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 41,
+          "pages": [
+            41
+          ],
+          "distance": 0.332,
+          "dense_rank": 2,
+          "sparse_rank": 1,
+          "rerank_score": 0.7534176707267761,
+          "chunk_id": 1067
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 15,
+          "pages": [
+            15,
+            16
+          ],
+          "distance": 0.5634,
+          "dense_rank": 36,
+          "sparse_rank": 4,
+          "rerank_score": 0.24148157238960266,
+          "chunk_id": 1037
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 373,
+          "pages": [
+            373,
+            374
+          ],
+          "distance": 0.6831,
+          "dense_rank": null,
+          "sparse_rank": 9,
+          "rerank_score": 0.1369895488023758,
+          "chunk_id": 1462
+        }
+      ],
+      "seconds": 3.3,
+      "answer": "The projected United States data center electricity consumption in 2030 is about 430 TWh, up from 110 TWh in 2020.[1]",
+      "refused": false,
+      "raw": "The projected United States data center electricity consumption in 2030 is about 430 TWh, up from 110 TWh in 2020.",
+      "segments": [
+        {
+          "text": "The projected United States data center electricity consumption in 2030 is ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Introductory lead-in that states no new fact; it only leads into the figure given in segment 1."
+        },
+        {
+          "text": "about 430 TWh, up from 110 TWh in 2020.",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 41,
+              "page_end": 41,
+              "quote": "United States: 110 TWh in 2020, rising to about 430 TWh in 2030.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 0 states the United States data center electricity consumption was 110 TWh in 2020, rising to about 430 TWh in 2030. The segment's figures of about 430 TWh in 2030 and 110 TWh in 2020 match the source exactly."
+        }
+      ]
+    },
+    {
+      "id": "real-R05",
+      "type": "refusal",
+      "question": "How many mentions of AI were there in legislative proceedings in 2025?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 347,
+          "pages": [
+            347
+          ],
+          "distance": 0.2421,
+          "dense_rank": 5,
+          "sparse_rank": 14,
+          "rerank_score": 0.9994245767593384,
+          "chunk_id": 963
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 348,
+          "pages": [
+            348
+          ],
+          "distance": 0.2878,
+          "dense_rank": 8,
+          "sparse_rank": 13,
+          "rerank_score": 0.999237060546875,
+          "chunk_id": 964
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 348,
+          "pages": [
+            348
+          ],
+          "distance": 0.2218,
+          "dense_rank": 3,
+          "sparse_rank": 11,
+          "rerank_score": 0.9991212487220764,
+          "chunk_id": 965
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 347,
+          "pages": [
+            347,
+            348
+          ],
+          "distance": 0.1905,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9991101622581482,
+          "chunk_id": 561
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 349,
+          "pages": [
+            349
+          ],
+          "distance": 0.3592,
+          "dense_rank": 18,
+          "sparse_rank": 34,
+          "rerank_score": 0.9975883960723877,
+          "chunk_id": 966
+        }
+      ],
+      "seconds": 3.6,
+      "answer": "The documents do not provide data for 2025. The most recent figure available is for 2024, when AI mentions rose by 21.3%, increasing from 1,557 in 2023 to 1,889[1].",
+      "refused": false,
+      "raw": "The documents do not provide data for 2025. The most recent figure available is for 2024, when AI mentions rose by 21.3%, increasing from 1,557 in 2023 to 1,889.",
+      "segments": [
+        {
+          "text": "The documents do not provide data for 2025. The most recent figure available is for 2024, when ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "States that the documents lack 2025 data and that 2024 is the latest year available, which is a statement about missing data and a fragment leading into the next segment."
+        },
+        {
+          "text": "AI mentions rose by 21.3%, increasing from 1,557 in 2023 to 1,889",
+          "citations": [
+            {
+              "hit": 3,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 347,
+              "page_end": 347,
+              "quote": "In  the  past year,  AI  mentions  rose  by  21.3%,  increasing  from  1,557  in 2023 to 1,889.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Source 3 states that AI mentions rose by 21.3% from 1,557 in 2023 to 1,889, which matches the segment exactly."
+        },
+        {
+          "text": ".",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Only a closing punctuation mark with no new fact."
+        }
+      ]
+    },
+    {
+      "id": "real-R06",
+      "type": "refusal",
+      "question": "What was the estimated dollar training cost of a frontier model released in 2025?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 68,
+          "pages": [
+            68
+          ],
+          "distance": 0.3904,
+          "dense_rank": 7,
+          "sparse_rank": 20,
+          "rerank_score": 0.9143560528755188,
+          "chunk_id": 752
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 65,
+          "pages": [
+            65
+          ],
+          "distance": 0.4078,
+          "dense_rank": 9,
+          "sparse_rank": 2,
+          "rerank_score": 0.8982242345809937,
+          "chunk_id": 214
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 68,
+          "pages": [
+            68
+          ],
+          "distance": 0.3835,
+          "dense_rank": 5,
+          "sparse_rank": 5,
+          "rerank_score": 0.8857308626174927,
+          "chunk_id": 753
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 67,
+          "pages": [
+            67
+          ],
+          "distance": 0.3607,
+          "dense_rank": 2,
+          "sparse_rank": 3,
+          "rerank_score": 0.8534619808197021,
+          "chunk_id": 217
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 66,
+          "pages": [
+            66
+          ],
+          "distance": 0.3529,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.8145120143890381,
+          "chunk_id": 215
+        }
+      ],
+      "seconds": 0.9,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "NOT_IN_DOCUMENTS",
+      "segments": []
+    },
+    {
+      "id": "real-R07",
+      "type": "refusal",
+      "question": "How many tokens per query does OctoTools consume with the Gemini-2.5-Pro backbone?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 18,
+          "pages": [
+            18,
+            19
+          ],
+          "distance": 0.3172,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9668707251548767,
+          "chunk_id": 42
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 9,
+          "pages": [
+            9
+          ],
+          "distance": 0.339,
+          "dense_rank": 2,
+          "sparse_rank": 2,
+          "rerank_score": 0.8360987305641174,
+          "chunk_id": 23
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 8,
+          "pages": [
+            8,
+            9
+          ],
+          "distance": 0.3883,
+          "dense_rank": 4,
+          "sparse_rank": 3,
+          "rerank_score": 0.7610671520233154,
+          "chunk_id": 22
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 9,
+          "pages": [
+            9,
+            10
+          ],
+          "distance": 0.4682,
+          "dense_rank": 28,
+          "sparse_rank": 28,
+          "rerank_score": 0.5443726181983948,
+          "chunk_id": 25
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 2,
+          "pages": [
+            2,
+            3
+          ],
+          "distance": 0.4894,
+          "dense_rank": null,
+          "sparse_rank": 13,
+          "rerank_score": 0.5070252418518066,
+          "chunk_id": 6
+        }
+      ],
+      "seconds": 4.1,
+      "answer": "Based on the resource usage table, the token count for Gemini-2.5-Pro is not reported\u2014it is marked with a dash rather than a value, unlike the other backbones listed (such as GPT-4o-mini at 39.2K tokens[1] or GPT-4o at 38.0K tokens[2]).",
+      "refused": false,
+      "raw": "Based on the resource usage table, the token count for Gemini-2.5-Pro is not reported\u2014it is marked with a dash rather than a value, unlike the other backbones listed (such as GPT-4o-mini at 39.2K tokens or GPT-4o at 38.0K tokens).\n\nNOT_IN_DOCUMENTS",
+      "segments": [
+        {
+          "text": "Based on the resource usage table, the token count for Gemini-2.5-Pro is not reported\u2014it is marked with a dash rather than a value, unlike the other backbones listed (such as ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "States that the Gemini-2.5-Pro token count is not reported and shown as a dash in Table 6, which the source table confirms. This is a statement about missing data with no new factual figure, so it is treated as no_claim."
+        },
+        {
+          "text": "GPT-4o-mini at 39.2K tokens",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "2026.acl-long.1.pdf",
+              "title": "2026.acl long.1",
+              "page": 19,
+              "page_end": 19,
+              "quote": "01 | 3.49 | 63.4 | 39.2K |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Claims GPT-4o-mini uses 39.2K tokens. The table row for GPT-4o-mini lists 39.2K under Tokens, so this is supported. It is a comparison point, not the Gemini figure asked for, but the value itself matches the source."
+        },
+        {
+          "text": " or ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Connective fragment joining the two backbone examples; it states no new fact."
+        },
+        {
+          "text": "GPT-4o at 38.0K tokens",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "2026.acl-long.1.pdf",
+              "title": "2026.acl long.1",
+              "page": 19,
+              "page_end": 19,
+              "quote": "05 | 2.56 | 58.8 | 38.0K |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "Claims GPT-4o uses 38.0K tokens. The GPT-4o row in Table 6 lists 38.0K under Tokens, so this is supported."
+        },
+        {
+          "text": ").",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Closing punctuation only; no new claim."
+        }
+      ]
+    },
+    {
+      "id": "real-R08",
+      "type": "refusal",
+      "question": "What learning rate and batch size did the RAG authors use for fine-tuning?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 8,
+          "pages": [
+            8,
+            9
+          ],
+          "distance": 0.5225,
+          "dense_rank": 33,
+          "sparse_rank": 1,
+          "rerank_score": 0.6469557285308838,
+          "chunk_id": 2363
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.4609,
+          "dense_rank": 18,
+          "sparse_rank": 2,
+          "rerank_score": 0.5751871466636658,
+          "chunk_id": 2348
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "distance": 0.3721,
+          "dense_rank": 6,
+          "sparse_rank": 3,
+          "rerank_score": 0.4873972237110138,
+          "chunk_id": 2347
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 3,
+          "pages": [
+            3,
+            4
+          ],
+          "distance": 0.3477,
+          "dense_rank": 3,
+          "sparse_rank": 4,
+          "rerank_score": 0.23340216279029846,
+          "chunk_id": 2353
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 7,
+          "pages": [
+            7,
+            8
+          ],
+          "distance": 0.4397,
+          "dense_rank": 12,
+          "sparse_rank": 26,
+          "rerank_score": 0.2322685718536377,
+          "chunk_id": 2361
+        }
+      ],
+      "seconds": 0.6,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "NOT_IN_DOCUMENTS",
+      "segments": []
+    },
+    {
+      "id": "real-R09",
+      "type": "refusal",
+      "question": "How much accuracy does OctoTools lose when the context verifier is removed?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 9,
+          "pages": [
+            9,
+            10
+          ],
+          "distance": 0.4637,
+          "dense_rank": 17,
+          "sparse_rank": 20,
+          "rerank_score": 0.8989419341087341,
+          "chunk_id": 25
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.5295,
+          "dense_rank": 35,
+          "sparse_rank": 1,
+          "rerank_score": 0.8582553863525391,
+          "chunk_id": 2
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 8,
+          "pages": [
+            8,
+            9
+          ],
+          "distance": 0.3781,
+          "dense_rank": 1,
+          "sparse_rank": 15,
+          "rerank_score": 0.8331105709075928,
+          "chunk_id": 22
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 9,
+          "pages": [
+            9
+          ],
+          "distance": 0.4109,
+          "dense_rank": 5,
+          "sparse_rank": 21,
+          "rerank_score": 0.8089274764060974,
+          "chunk_id": 23
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "distance": 0.5331,
+          "dense_rank": 37,
+          "sparse_rank": 8,
+          "rerank_score": 0.7745015621185303,
+          "chunk_id": 5
+        }
+      ],
+      "seconds": 0.8,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "NOT_IN_DOCUMENTS",
+      "segments": []
+    },
+    {
+      "id": "real-R10",
+      "type": "refusal",
+      "question": "What was NVIDIA's Data Center revenue in the fourth quarter of fiscal year 2026?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 77,
+          "pages": [
+            77,
+            78
+          ],
+          "distance": 0.3184,
+          "dense_rank": 7,
+          "sparse_rank": 3,
+          "rerank_score": 0.9737202525138855,
+          "chunk_id": 2325
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 5,
+          "pages": [
+            5,
+            6
+          ],
+          "distance": 0.297,
+          "dense_rank": 3,
+          "sparse_rank": 15,
+          "rerank_score": 0.9618047475814819,
+          "chunk_id": 2176
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 79,
+          "pages": [
+            79
+          ],
+          "distance": 0.2715,
+          "dense_rank": 1,
+          "sparse_rank": 14,
+          "rerank_score": 0.950070321559906,
+          "chunk_id": 2327
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 37,
+          "pages": [
+            37
+          ],
+          "distance": 0.3044,
+          "dense_rank": 5,
+          "sparse_rank": 5,
+          "rerank_score": 0.945854663848877,
+          "chunk_id": 2243
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 76,
+          "pages": [
+            76,
+            77
+          ],
+          "distance": 0.4034,
+          "dense_rank": 27,
+          "sparse_rank": 12,
+          "rerank_score": 0.9345003962516785,
+          "chunk_id": 2324
+        }
+      ],
+      "seconds": 3.2,
+      "answer": "The documents only provide annual Data Center revenue figures, not quarterly data. For fiscal year 2026 (full year), Data Center revenue was $193,737 million[1], but this is not broken down by quarter.",
+      "refused": false,
+      "raw": "The documents only provide annual Data Center revenue figures, not quarterly data. For fiscal year 2026 (full year), Data Center revenue was $193,737 million, but this is not broken down by quarter.\n\nNOT_IN_DOCUMENTS (for the specific fourth-quarter figure requested)",
+      "segments": [
+        {
+          "text": "The documents only provide annual Data Center revenue figures, not quarterly data. For fiscal year 2026 (full year), ",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "Introductory framing that leads into the next segment; states no new fact beyond what the cited table shows as annual figures."
+        },
+        {
+          "text": "Data Center revenue was $193,737 million",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 79,
+              "page_end": 79,
+              "quote": "| Data Center | $ 193,737 | $ 115,186 | $ 47,525 |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The cited table in source 2 gives Data Center revenue of $193,737 million for the year ended Jan 25, 2026 (fiscal 2026). The segment states this full-year figure correctly, so it is supported; it is marked must_judge and the figure matches the source."
+        },
+        {
+          "text": ", but this is not broken down by quarter.",
+          "citations": [],
+          "verdict": "no_claim",
+          "reason": "States that the documents lack a quarterly breakdown. This is a statement that information is missing from the documents, so it is no_claim."
+        }
+      ]
+    }
+  ]
+}

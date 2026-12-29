@@ -14,6 +14,7 @@ How Zoned is scored, and what each phase's results showed. For what Zoned is and
 
 ## Running it
 Run these from the top of the repo, with the real corpus ingested.
+Runs use the models in your settings, which are local unless you change them. Phases 1 to 5 and the first final run used Claude and OpenAI.
 ```bash
 # Score a run, saved to eval/runs/phase4/my-run.json
 uv run python eval/run.py phase4/my-run
@@ -29,7 +30,7 @@ uv run python eval/run.py phase5/my-followups --golden eval/golden_followups.jso
 
 # Score answers again with the passages a run already found, and test a claim checker
 uv run python eval/run.py phase6/my-answers --hits eval/runs/phase6/embed-rerank.json
-CHECK_MODEL=qwen3.5:9b uv run python eval/check.py phase6/my-check eval/runs/phase6/answers-v2.json
+uv run python eval/check.py phase6/my-check eval/runs/phase6/answers-v2.json
 
 # Compare two runs
 uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/phase4/citations-v3.json
@@ -145,7 +146,7 @@ With every model local, 4 of 7 answerable follow-ups were correct and nothing wa
 - F05 first failed because the rewrite swapped the OctoTools paper for the RAG paper from an earlier question. The code now keeps the question as typed when a rewrite loses a name or number from it.
 
 ### Charts
-With `CHART_MODEL` set, `qwen3.5:9b` describes every picture that covers at least 6% of a page. The six PDFs have 820 of those. It described 681 as charts, skipped the rest as photos or diagrams, and failed on 4. That took about 4.5 hours, and only has to happen once.
+`qwen3.5:9b` describes every picture that covers at least 6% of a page. The six PDFs have 820 of those. It described 681 as charts, skipped the rest as photos or diagrams, and failed on 4. That took about 4.5 hours, and only has to happen once.
 
 `eval/golden_charts.jsonl` has 14 new questions: 8 with a figure printed on the chart, 3 that have to be read from an axis, and 3 that no chart answers. Every model was local.
 
@@ -177,6 +178,21 @@ The 33 golden-set questions again, with search, answers, checks and charts all l
 - Adding 681 chart descriptions didn't push out any passage these questions need: the right page was found for 21/23, against 20/23 before.
 - Single answers took from 14 to 93 seconds, without search.
 - These questions guided development. The [final evaluation](#final-evaluation) is the one to compare.
+
+### Switching to Claude in the app
+The switch keeps search, charts and follow-ups local, and has Claude write and check the answer. These are the same questions as above, on the same database.
+
+| Metric | All local | Claude switch |
+| --- | --- | --- |
+| golden set, answered correctly | 23/23 | **23/23** |
+| golden set, correct refusals | 9/9 | **9/9** |
+| chart questions, answered correctly | 10/11 | **9/11** |
+| chart questions, declined | 3/3 | **3/3** |
+| median seconds to answer and check, golden set | 45 | **3** |
+
+- As in earlier phases, 4 of Claude's refusals decline in words and add a related fact.
+- F10 calls 198 radiology devices a running total when it's for 2025 alone, and was marked not verified. F11 gives the right peak but also calls another month the peak.
+- These questions guided development, and Claude graded its own answers. The final questions weren't run on this mix.
 
 ## Phase 5
 
