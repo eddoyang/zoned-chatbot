@@ -6,7 +6,7 @@ A retrieval-augmented generation (RAG) app that answers questions grounded solel
 
 **Demo** (39 seconds, with sound). Waits are shortened: the first answer took about 43 seconds with the local model.
 
-https://github.com/user-attachments/assets/b6efa5ad-c214-436b-a4dd-a8b324aaa471
+https://github.com/user-attachments/assets/5f18f823-f16f-407c-bc12-4d9e9eeab309
 
 --- 
 ## Zoned
