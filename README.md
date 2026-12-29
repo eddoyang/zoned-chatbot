@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/eddoyang/zoned-chatbot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eddoyang/zoned-chatbot/actions/workflows/ci.yml)
 
-A Retrieval-augmented generation that answers questions grounded solely in a set of user uploaded documents, with an explicit refusal when the answer isn't there.
+A retrieval-augmented generation (RAG) app that answers questions grounded solely in a set of user uploaded documents, with an explicit refusal when the answer isn't there.
 
 --- 
 ## Zoned
@@ -92,7 +92,7 @@ uv run alembic upgrade head
 uv run zoned-ingest corpus
 
 # 6. Ask those PDFs a question (the first one downloads the reranker, about 2 GB)
-uv run zoned-chatbot "What generator model does RAG use?"
+uv run zoned-chatbot "Ask a question about your PDFs"
 ```
 
 If you set Zoned up before local models were the default, see [Search models](#search-models) first, because your database was made for OpenAI.

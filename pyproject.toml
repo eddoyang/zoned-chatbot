@@ -1,7 +1,7 @@
 [project]
 name = "zoned-chatbot"
 version = "0.1.0"
-description = "Add your description here"
+description = "Answers questions using only the PDFs you give it, with verified citations, and refuses when the answer isn't there"
 readme = "README.md"
 authors = [
     { name = "eddoyang", email = "eddoyang@students.cs.ubc.ca" }
