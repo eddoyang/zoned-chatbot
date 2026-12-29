@@ -42,7 +42,7 @@ uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/ph
 docker compose exec db createdb -U zoned zoned_gen
 export DATABASE_URL=postgresql://zoned:zoned@localhost:5433/zoned_gen
 uv run alembic upgrade head
-uv run python -m zoned_chatbot.pipelines.ingest corpus_gen
+uv run zoned-ingest corpus_gen
 uv run python eval/run.py debug/gen --golden eval_gen/golden_set.jsonl
 unset DATABASE_URL        # back to the real corpus
 ```

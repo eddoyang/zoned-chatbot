@@ -89,7 +89,7 @@ cp -n .env.example .env
 uv run alembic upgrade head
 
 # 5. Put your PDFs in corpus/, then ingest them (slow the first time)
-uv run python -m zoned_chatbot.pipelines.ingest corpus
+uv run zoned-ingest corpus
 
 # 6. Ask those PDFs a question (the first one downloads the reranker, about 2 GB)
 uv run zoned-chatbot "What generator model does RAG use?"
@@ -148,7 +148,7 @@ docker compose exec db createdb -U zoned zoned_local
 Change the end of `DATABASE_URL` in `.env` from `/zoned` to `/zoned_local`, then:
 ```bash
 uv run alembic upgrade head
-uv run python -m zoned_chatbot.pipelines.ingest corpus
+uv run zoned-ingest corpus
 ```
 
 ### Known limits
