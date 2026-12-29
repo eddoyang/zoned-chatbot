@@ -72,7 +72,7 @@ Golden set contains 4 different question types
 | correct refusals | 10/10 | - | - | **10/10**† |
 
 \* Phase 2 only recorded the page a chunk started on, so its score is understated.<br>
-† Graded by Claude against the golden set and the source PDFs. Verdicts and notes are in `eval/runs/p3-rerank.grades.json`.
+† Graded by Claude against the golden set and the source PDFs. Verdicts and notes are in `eval/runs/phase3/p3-rerank.grades.json`.
 
 ### Diagnosis
 - "Dense only" uses Phase 2's search over the new chunks, so its gain comes mostly from ingestion.
@@ -209,8 +209,8 @@ uv run python -m zoned_chatbot.ingest corpus
 uv run zoned-chatbot "What generator model does RAG use?"
 
 # 6. Score a run, then compare it with an earlier one
-uv run python eval/run.py my-run
-uv run python eval/run.py --compare eval/baseline_phase2_v3.json eval/runs/my-run.json
+uv run python eval/run.py phase4/my-run
+uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/phase4/my-run.json
 ```
 
 ### Testing on the synthetic corpus
@@ -220,7 +220,7 @@ docker compose exec db createdb -U zoned zoned_gen
 export DATABASE_URL=postgresql://zoned:zoned@localhost:5433/zoned_gen
 uv run alembic upgrade head
 uv run python -m zoned_chatbot.ingest corpus_gen
-uv run python eval/run.py gen-rerank --golden eval_gen/golden_set.jsonl
+uv run python eval/run.py phase3/gen-rerank --golden eval_gen/golden_set.jsonl
 unset DATABASE_URL        # back to the real corpus
 ```
 

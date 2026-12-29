@@ -1,6 +1,7 @@
 """Score Zoned against the golden set.
 
 uv run python eval/run.py NAME                       # full run, saved to eval/runs/
+uv run python eval/run.py phase4/NAME                # the same, in a phase's folder
 uv run python eval/run.py NAME --mode hybrid         # switch off later steps
 uv run python eval/run.py NAME --retrieval-only      # skip Claude: quick and nearly free
 uv run python eval/run.py NAME --golden FILE         # use another golden set
@@ -104,7 +105,7 @@ def run(name: str, mode: str, retrieval_only: bool, source: Path) -> None:
     out_path = RUNS / f"{name}.json"
     if out_path.exists():
         raise SystemExit(f"{out_path} already exists. Pick a new name.")
-    RUNS.mkdir(parents=True, exist_ok=True)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     partial = RUNS / f"{name}.partial.json"
 
     settings = {s.lower(): getattr(config, s) for s in SETTINGS}
