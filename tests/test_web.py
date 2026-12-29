@@ -70,7 +70,9 @@ def send(client, content: bytes, name="report.pdf", place=2, kind="application/p
 
 
 def test_page_and_its_files_load(client):
-    assert "Ask a question" in client.get("/").text
+    page = client.get("/").text
+    assert "Ask a question" in page
+    assert "OpenAI" in page and "Anthropic" in page  # who the text is sent to
     assert client.get("/static/app.js").status_code == 200
     assert client.get("/static/style.css").status_code == 200
 
