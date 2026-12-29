@@ -73,17 +73,17 @@ function note(text) {
 
 const current = () => collections.find((c) => c.id === Number($("collection").value));
 
-function remember(id) {
+function remember(key, value) {
   try {
-    localStorage.setItem("collection", id);
+    localStorage.setItem(key, value);
   } catch {
     // Private windows may not allow it. The app works without.
   }
 }
 
-function remembered() {
+function remembered(key) {
   try {
-    return Number(localStorage.getItem("collection"));
+    return Number(localStorage.getItem(key));
   } catch {
     return 0;
   }
@@ -106,7 +106,7 @@ async function loadCollections(wanted) {
   });
   $("collection").replaceChildren(...options);
 
-  const pick = [wanted, remembered()].find((id) => collections.some((c) => c.id === id));
+  const pick = [wanted, remembered("collection")].find((id) => collections.some((c) => c.id === id));
   // With nothing remembered, open one that has something in it
   const full = collections.find((c) => c.documents > 0) ?? collections[0];
   $("collection").value = pick ?? full?.id;
@@ -117,7 +117,7 @@ async function openCollection() {
   const collection = current();
   note("");
   if (!collection) return;
-  remember(collection.id);
+  remember("collection", collection.id);
   if (collection.id !== asking) newTopic(`Now asking ${collection.name}`);
   asking = collection.id;
   documents = [];
@@ -471,6 +471,84 @@ function pageText(source) {
     ? `pages ${source.pages.slice(3).replace("-", " to ")}`
     : `page ${source.page}`;
 }
+
+/* Panel widths */
+
+const MIN_MIDDLE = 320; // the conversation always keeps at least this much
+const panels = [
+  { id: "documents", min: 180, grows: 1 }, // wider when dragged right
+  { id: "viewer", min: 260, grows: -1 }, // wider when dragged left
+];
+const width = (id) => $(id).getBoundingClientRect().width;
+
+// The widest a panel can be without squeezing the conversation
+function widest({ id, min }) {
+  const other = panels.find((p) => p.id !== id).id;
+  return Math.max(min, innerWidth - width(other) - MIN_MIDDLE);
+}
+
+function setWidth({ id }, pixels) {
+  const columns = document.querySelector(".columns");
+  if (pixels) columns.style.setProperty(`--${id}`, `${Math.round(pixels)}px`);
+  else columns.style.removeProperty(`--${id}`); // back to the stylesheet's
+}
+
+// Give each panel the width that was chosen, or as near as the window allows. The
+// one being dragged gives way first, so it never pushes the other.
+function fitPanels(dragged) {
+  if (matchMedia("(max-width: 900px)").matches) return;
+  for (const panel of panels) {
+    setWidth(panel, panel.wanted && Math.max(panel.wanted, panel.min));
+  }
+  for (const panel of [...panels].sort((a, b) => (b === dragged) - (a === dragged))) {
+    if (width(panel.id) > widest(panel)) setWidth(panel, widest(panel));
+  }
+  for (const panel of panels) {
+    const divider = $(`${panel.id}-divider`);
+    divider.setAttribute("aria-valuemin", panel.min);
+    divider.setAttribute("aria-valuemax", Math.round(widest(panel)));
+    divider.setAttribute("aria-valuenow", Math.round(width(panel.id)));
+  }
+}
+
+function chooseWidth(panel, wanted) {
+  panel.wanted = wanted;
+  fitPanels(panel);
+  if (wanted) panel.wanted = width(panel.id); // not past where it stopped
+  remember(`${panel.id}-width`, panel.wanted);
+}
+
+for (const panel of panels) {
+  panel.wanted = remembered(`${panel.id}-width`);
+  const divider = $(`${panel.id}-divider`);
+  let from = null; // where a drag began
+
+  divider.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault(); // or text gets selected along the way
+    divider.setPointerCapture(event.pointerId);
+    divider.classList.add("dragging");
+    from = { x: event.clientX, width: width(panel.id) };
+  });
+  divider.addEventListener("pointermove", (event) => {
+    if (!from || event.clientX === from.x) return;
+    chooseWidth(panel, from.width + (event.clientX - from.x) * panel.grows);
+  });
+  divider.addEventListener("lostpointercapture", () => {
+    from = null;
+    divider.classList.remove("dragging");
+  });
+  divider.addEventListener("dblclick", () => chooseWidth(panel, 0));
+  divider.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: -20, ArrowRight: 20 }[event.key];
+    if (step) chooseWidth(panel, width(panel.id) + step * panel.grows);
+    else if (event.key === "Enter") chooseWidth(panel, 0);
+    else return;
+    event.preventDefault();
+  });
+}
+addEventListener("resize", () => fitPanels());
+fitPanels();
 
 /* Asking */
 

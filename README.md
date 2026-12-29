@@ -96,6 +96,7 @@ Then open http://127.0.0.1:8000.
 2. Ask about the whole collection, or just the documents you tick.
 3. Select a numbered source to see its page with the passage highlighted.
 4. Ask a follow-up such as "what about 2025?". Zoned turns it into a full question, shows you what it searched for, and answers that. **New topic** makes it forget the earlier questions, and so does opening another collection.
+5. Drag the lines between the panels to resize them. Double-click a line to go back to the usual width.
 
 Follow-ups only ever use your earlier *questions*. Earlier answers are never sent back, so they can't become a source.
 

@@ -111,7 +111,35 @@ button.primary:disabled {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) minmax(340px, 34vw);
+  /* The dividers take no room of their own: they sit on the lines between panels */
+  grid-template-columns:
+    var(--documents, 240px) 0 minmax(0, 1fr) 0
+    var(--viewer, max(340px, 34vw));
+}
+
+.divider {
+  position: relative;
+  z-index: 1;
+  width: 13px;
+  margin-left: -6px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.divider::after {
+  content: "";
+  position: absolute;
+  inset: 0 5px;
+}
+
+.divider:hover::after,
+.divider:focus-visible::after,
+.divider.dragging::after {
+  background: var(--action);
+}
+
+.divider:focus-visible {
+  outline: none;
 }
 
 /* Documents */
@@ -543,6 +571,10 @@ button.primary:disabled {
   .columns {
     display: flex;
     flex-direction: column;
+  }
+
+  .divider {
+    display: none;
   }
 
   .documents {
