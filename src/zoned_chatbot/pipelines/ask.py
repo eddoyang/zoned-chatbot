@@ -5,7 +5,13 @@ from dataclasses import dataclass, field
 
 from anthropic import Anthropic
 
-from ..config import ANSWER_MODEL, MIN_RERANK, TOP_K
+from ..config import (
+    ANSWER_MODEL,
+    CLAUDE_ANSWER_MODEL,
+    CLAUDE_CHECK_MODEL,
+    MIN_RERANK,
+    TOP_K,
+)
 from ..grounding.cite import Citation, document, find_quote, passage, resolve
 from ..grounding.verify import verify
 from ..local import chat
@@ -145,9 +151,9 @@ class Answer:
         return "".join(out).strip()
 
 
-def _reply(messages: list[dict], hits: list[dict]) -> list[Segment]:
+def _reply(model: str, messages: list[dict], hits: list[dict]) -> list[Segment]:
     msg = client.messages.create(
-        model=ANSWER_MODEL, max_tokens=2048, system=SYSTEM, messages=messages
+        model=model, max_tokens=2048, system=SYSTEM, messages=messages
     )
     if msg.stop_reason != "end_turn":
         raise RuntimeError(f"the answer stopped early: {msg.stop_reason}")
@@ -159,13 +165,15 @@ def _reply(messages: list[dict], hits: list[dict]) -> list[Segment]:
     ]
 
 
-def _claude_answer(question: str, hits: list[dict]) -> tuple[list[Segment], str]:
+def _claude_answer(
+    model: str, question: str, hits: list[dict]
+) -> tuple[list[Segment], str]:
     content = [
         *(document(h) for h in hits),
         {"type": "text", "text": f"Question: {question}"},
     ]
     messages = [{"role": "user", "content": content}]
-    segments = _reply(messages, hits)
+    segments = _reply(model, messages, hits)
     raw = "".join(s.text for s in segments)
 
     # Claude sometimes gives a good answer but forgets to cite it. Ask once more.
@@ -174,7 +182,7 @@ def _claude_answer(question: str, hits: list[dict]) -> tuple[list[Segment], str]
             {"role": "assistant", "content": raw.strip()},
             {"role": "user", "content": CITE_AGAIN},
         ]
-        segments = _reply(messages, hits)
+        segments = _reply(model, messages, hits)
         raw += "\n---\n" + "".join(s.text for s in segments)
     return segments, raw
 
@@ -232,10 +240,12 @@ def _read_claims(
     return list(segments.values()), problems
 
 
-def _local_answer(question: str, hits: list[dict]) -> tuple[list[Segment], str]:
+def _local_answer(
+    model: str, question: str, hits: list[dict]
+) -> tuple[list[Segment], str]:
     passages = "\n\n".join(passage(n, h) for n, h in enumerate(hits, 1))
     messages = [{"role": "user", "content": f"{passages}\n\nQuestion: {question}"}]
-    raw = chat(ANSWER_MODEL, LOCAL_SYSTEM, messages, LOCAL_SCHEMA)
+    raw = chat(model, LOCAL_SYSTEM, messages, LOCAL_SCHEMA)
     segments, problems = _read_claims(raw, question, hits)
 
     # Often the answer is right but the quote is reworded or is the wrong one. Ask once
@@ -249,13 +259,14 @@ def _local_answer(question: str, hits: list[dict]) -> tuple[list[Segment], str]:
                 "content": QUOTE_AGAIN.format(problems="\n".join(problems)),
             },
         ]
-        second = chat(ANSWER_MODEL, LOCAL_SYSTEM, messages, LOCAL_SCHEMA)
+        second = chat(model, LOCAL_SYSTEM, messages, LOCAL_SCHEMA)
         segments, _ = _read_claims(second, question, hits, strict=True)
         raw += "\n---\n" + second
     return segments, raw
 
 
-def ask(question: str, hits: list[dict] | None = None) -> Answer:
+def ask(question: str, hits: list[dict] | None = None, claude: bool = False) -> Answer:
+    """Answer from the passages. With claude, Claude writes and checks this answer."""
     if hits is None:
         hits = retrieve(question, k=TOP_K)
 
@@ -265,8 +276,9 @@ def ask(question: str, hits: list[dict] | None = None) -> Answer:
     if best < MIN_RERANK:
         return Answer(hits, refused=True)
 
-    write = _claude_answer if ANSWER_MODEL.startswith("claude-") else _local_answer
-    segments, raw = write(question, hits)
+    model = CLAUDE_ANSWER_MODEL if claude else ANSWER_MODEL
+    write = _claude_answer if model.startswith("claude-") else _local_answer
+    segments, raw = write(model, question, hits)
 
     # Still no citations means nothing here came from the documents.
     if not any(s.citations for s in segments):
@@ -277,7 +289,13 @@ def ask(question: str, hits: list[dict] | None = None) -> Answer:
         s.text = re.sub(rf"\s*{REFUSAL}[^\n]*", "", s.text)
 
     checked = [s for s in segments if s.text.strip()]
-    verdicts = verify(client, question, [(s.text, s.citations) for s in checked], hits)
+    verdicts = verify(
+        client,
+        question,
+        [(s.text, s.citations) for s in checked],
+        hits,
+        CLAUDE_CHECK_MODEL if claude else None,
+    )
     for s, (verdict, reason) in zip(checked, verdicts, strict=True):
         s.verdict, s.reason = verdict, reason
 

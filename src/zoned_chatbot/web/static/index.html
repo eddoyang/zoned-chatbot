@@ -38,9 +38,8 @@
         <p id="library-note" role="status"></p>
 
         <h2>Where your text goes</h2>
-        <p>
-          {{where}}
-        </p>
+        <p id="where">{{where}}</p>
+        <p id="where-claude" hidden>{{where-claude}}</p>
 
         <div id="editing" hidden>
           <input id="files" type="file" accept="application/pdf,.pdf" multiple hidden>
@@ -69,6 +68,13 @@
         <form id="form" class="ask">
           <label for="question" class="hidden">Your question</label>
           <textarea id="question" rows="2" maxlength="2000" placeholder="Type your question"></textarea>
+          <div class="writer" {{switch}}>
+            <label for="writer">Answer with</label>
+            <select id="writer">
+              <option value="local">Local model, private</option>
+              {{claude}}
+            </select>
+          </div>
           <div class="ask-row">
             <span id="topic-note" role="status">Answers come only from your documents.</span>
             <button id="new-topic" type="button" class="link" hidden>New topic</button>

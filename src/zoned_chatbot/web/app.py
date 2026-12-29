@@ -1,6 +1,7 @@
 """The web app: one page, and the three requests it makes."""
 
 import logging
+import os
 import tempfile
 import threading
 from contextlib import asynccontextmanager
@@ -69,6 +70,7 @@ class Question(BaseModel):
     # Earlier questions in full, oldest first, to make sense of a follow-up. Answers
     # are never sent back, so they can't become a source.
     earlier: list[Annotated[str, Field(max_length=10_000)]] = Field([], max_length=50)
+    claude: bool = False  # Claude writes and checks this answer, not the local model
 
 
 class CollectionName(BaseModel):
@@ -152,10 +154,15 @@ def to_json(answer: Answer) -> dict:
     }
 
 
-def where_text_goes() -> str:
-    """Which services see the documents, going by the models that are set."""
+def can_switch() -> bool:
+    """Whether the page offers Claude. Not if the settings already use it."""
+    return not config.ANSWER_MODEL.startswith("claude-")
+
+
+def where_text_goes(claude: bool = False) -> str:
+    """Which services see the documents, going by the models that are used."""
     models = (config.ANSWER_MODEL, config.CHECK_MODEL, config.REWRITE_MODEL)
-    claude = any(m.startswith("claude-") for m in models)
+    claude = claude or any(m.startswith("claude-") for m in models)
     if config.EMBED_LOCAL and not claude:
         return (
             "Nothing is sent anywhere. PDF files, their text, your questions and the "
@@ -178,7 +185,17 @@ def where_text_goes() -> str:
 @app.get("/", include_in_schema=False)
 def index() -> HTMLResponse:
     page = (STATIC / "index.html").read_text(encoding="utf-8")
-    return HTMLResponse(page.replace("{{where}}", where_text_goes()))
+    values = {
+        "where": where_text_goes(),
+        "where-claude": where_text_goes(claude=True),
+        "switch": "" if can_switch() else "hidden",
+        "claude": '<option value="claude">Claude, faster</option>'
+        if os.environ.get("ANTHROPIC_API_KEY")
+        else '<option value="claude" disabled>Claude, needs a key in .env</option>',
+    }
+    for name, value in values.items():
+        page = page.replace("{{" + name + "}}", value)
+    return HTMLResponse(page)
 
 
 @app.get("/api/collections")
@@ -270,6 +287,9 @@ def ask_question(body: Question) -> dict:
     if not question:
         raise HTTPException(422, "Type a question first.")
 
+    if body.claude and not os.environ.get("ANTHROPIC_API_KEY"):
+        raise HTTPException(409, "To use Claude, add ANTHROPIC_API_KEY to .env.")
+
     library.collection(body.collection)
     rows = library.query(library.SQL_DOCUMENTS, {"collection": body.collection})
     ids = [d["id"] for d in rows]
@@ -283,7 +303,8 @@ def ask_question(body: Question) -> dict:
 
     question = stand_alone(question, body.earlier)
     with _ASKING:
-        answer = ask(question, retrieve(question, k=TOP_K, doc_ids=ids))
+        hits = retrieve(question, k=TOP_K, doc_ids=ids)
+        answer = ask(question, hits, claude=body.claude)
     return {"question": question} | to_json(answer)
 
 

@@ -335,3 +335,18 @@ def test_local_figure_elsewhere_in_the_passage_goes_to_the_checker(local):
     )
     assert ask("How much leave?", hits=[hit]).text.endswith("[unverified]")
     assert len(prompts) == 2
+
+
+def test_switching_to_claude_covers_the_answer_and_the_check(claude, monkeypatch):
+    monkeypatch.setattr(ask_module, "ANSWER_MODEL", "qwen3.5:9b")
+    monkeypatch.setattr(verify_module, "CHECK_MODEL", "qwen3.5:9b")
+    sent = claude(
+        [text("Leave is twenty days.", (0, "Leave is twenty days."))],
+        [verdicts("supported")],
+    )
+    answer = ask("How much leave?", hits=[HIT], claude=True)
+    assert answer.text == "Leave is twenty days.[1]"
+    assert [s["model"] for s in sent] == [
+        ask_module.CLAUDE_ANSWER_MODEL,
+        ask_module.CLAUDE_CHECK_MODEL,
+    ]

@@ -9,6 +9,7 @@ from zoned_chatbot.grounding.cite import Citation
 from zoned_chatbot.pipelines.ask import Answer, Segment
 from zoned_chatbot.web import app as web
 from zoned_chatbot.web import library
+from zoned_chatbot.web.errors import explain
 from zoned_chatbot.web.library import Uploads, safe_name
 from zoned_chatbot.web.pages import locate
 
@@ -72,7 +73,8 @@ def send(client, content: bytes, name="report.pdf", place=2, kind="application/p
 def test_page_and_its_files_load(client):
     page = client.get("/").text
     assert "Ask a question" in page
-    assert "OpenAI" in page and "Anthropic" in page  # who the text is sent to
+    assert "Nothing is sent anywhere" in page and "OpenAI" not in page
+    assert "{{" not in page
     assert client.get("/static/app.js").status_code == 200
     assert client.get("/static/style.css").status_code == 200
 
@@ -93,7 +95,9 @@ def test_answer_links_each_part_to_its_source(client, monkeypatch):
         Segment("You get 20 days.", [cite], "supported"),
         Segment(" Everyone loves it.", [], "unsupported", "No source says so."),
     ]
-    monkeypatch.setattr(web, "ask", lambda q, hits: Answer(hits, segments))
+    monkeypatch.setattr(
+        web, "ask", lambda q, hits, claude=False: Answer(hits, segments)
+    )
 
     result = client.post(
         "/api/ask", json={"question": "How much leave?", "collection": 1}
@@ -108,7 +112,9 @@ def test_answer_links_each_part_to_its_source(client, monkeypatch):
 
 
 def test_refusal_offers_the_closest_pages(client, monkeypatch):
-    monkeypatch.setattr(web, "ask", lambda q, hits: Answer(hits, refused=True))
+    monkeypatch.setattr(
+        web, "ask", lambda q, hits, claude=False: Answer(hits, refused=True)
+    )
     body = {"question": "Capital of France?", "collection": 1}
     result = client.post("/api/ask", json=body).json()
     assert result["refused"]
@@ -119,7 +125,9 @@ def test_refusal_offers_the_closest_pages(client, monkeypatch):
 
 def test_search_stays_inside_the_collection(client, monkeypatch):
     seen = []
-    monkeypatch.setattr(web, "ask", lambda q, hits: Answer([], refused=True))
+    monkeypatch.setattr(
+        web, "ask", lambda q, hits, claude=False: Answer([], refused=True)
+    )
     monkeypatch.setattr(web, "retrieve", lambda q, k, doc_ids: seen.append(doc_ids))
 
     def ask(collection, documents=()):
@@ -143,7 +151,9 @@ def test_follow_up_is_searched_and_answered_in_full(client, monkeypatch):
     )
     monkeypatch.setattr(web, "retrieve", lambda q, k, doc_ids: seen.append(q) or [HIT])
     monkeypatch.setattr(
-        web, "ask", lambda q, hits: seen.append(q) or Answer(hits, refused=True)
+        web,
+        "ask",
+        lambda q, hits, claude=False: seen.append(q) or Answer(hits, refused=True),
     )
     body = {"question": "And part-time?", "collection": 1, "earlier": ["Leave?"]}
     assert client.post("/api/ask", json=body).json()["question"] == full
@@ -312,24 +322,60 @@ def test_unfinished_uploads_are_picked_up_again(client, monkeypatch, tmp_path):
     assert web.uploads.list(9) == []
 
 
-def test_page_says_nothing_is_sent_only_when_every_model_is_local(client, monkeypatch):
-    monkeypatch.setattr(web.config, "EMBED_LOCAL", True)
-    for name in ("ANSWER_MODEL", "REWRITE_MODEL"):
-        monkeypatch.setattr(web.config, name, "qwen3.5:9b")
-    page = client.get("/").text
-    assert "Anthropic" in page and "OpenAI" not in page  # Claude still checks
+def test_note_follows_the_models_that_are_set(client, monkeypatch):
+    assert "Nothing is sent anywhere" in web.where_text_goes()
+    monkeypatch.setattr(web.config, "CHECK_MODEL", "claude-test")
+    assert "Anthropic" in web.where_text_goes()  # Claude still checks
+    monkeypatch.setattr(web.config, "EMBED_LOCAL", False)
+    assert "OpenAI" in web.where_text_goes()
 
-    monkeypatch.setattr(web.config, "CHECK_MODEL", "qwen3.5:9b")
-    page = client.get("/").text
-    assert "Nothing is sent anywhere" in page
-    assert "Anthropic" not in page and "OpenAI" not in page
+
+def test_claude_answers_only_when_it_is_picked(client, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "key")
+    used = []
+
+    def ask(question, hits, claude):
+        used.append(claude)
+        return Answer(hits, refused=True)
+
+    monkeypatch.setattr(web, "ask", ask)
+    body = {"question": "How many?", "collection": 1}
+    client.post("/api/ask", json=body)
+    client.post("/api/ask", json=body | {"claude": True})
+    assert used == [False, True]
+    assert "Anthropic" in web.where_text_goes(claude=True)
+
+
+def test_claude_needs_a_key(client, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
+    assert 'value="claude" disabled' in client.get("/").text
+    body = {"question": "How many?", "collection": 1, "claude": True}
+    reply = client.post("/api/ask", json=body)
+    assert reply.status_code == 409
+    assert "ANTHROPIC_API_KEY" in reply.json()["detail"]
+
+
+def test_no_switch_when_the_settings_already_use_claude(client, monkeypatch):
+    assert 'class="writer" hidden' not in client.get("/").text
+    monkeypatch.setattr(web.config, "ANSWER_MODEL", "claude-test")
+    assert 'class="writer" hidden' in client.get("/").text
+
+
+def test_wrong_database_is_explained():
+    error = psycopg.errors.DataException("different vector dimensions 1536 and 1024")
+    status, text = explain(error)
+    assert status == 503 and "different search model" in text
 
 
 def test_a_chart_description_is_never_presented_as_a_quote(client, monkeypatch):
     text = "United States: about 40 models in 2024."
     cite = Citation(0, HANDBOOK.name, "handbook", 1, 1, text, chart=True)
     monkeypatch.setattr(
-        web, "ask", lambda q, hits: Answer(hits, [Segment("40.", [cite], "supported")])
+        web,
+        "ask",
+        lambda q, hits, claude=False: Answer(
+            hits, [Segment("40.", [cite], "supported")]
+        ),
     )
     body = {"question": "How many?", "collection": 1}
     [source] = client.post("/api/ask", json=body).json()["sources"]

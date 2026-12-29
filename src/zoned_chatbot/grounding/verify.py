@@ -118,9 +118,9 @@ def _prompt(
     return json.dumps(data, ensure_ascii=False)
 
 
-def _ask_claude(client, prompt: str) -> dict:
+def _ask_claude(client, model: str, prompt: str) -> dict:
     msg = client.messages.create(
-        model=CHECK_MODEL,
+        model=model,
         max_tokens=4096,
         system=SYSTEM,
         messages=[{"role": "user", "content": prompt}],
@@ -132,19 +132,24 @@ def _ask_claude(client, prompt: str) -> dict:
 
 
 def verify(
-    client, question: str, segments: list[tuple[str, list[Citation]]], hits: list[dict]
+    client,
+    question: str,
+    segments: list[tuple[str, list[Citation]]],
+    hits: list[dict],
+    model: str | None = None,
 ) -> list[tuple[str, str]]:
     """A (verdict, reason) for each segment. Anything unclear counts as unsupported."""
+    model = model or CHECK_MODEL
     cited = [bool(cites) for _, cites in segments]
     segments = _share_citations(segments)
-    if CHECK_MODEL.startswith("claude-"):
-        reply = _ask_claude(client, _prompt(question, segments, cited, hits))
+    if model.startswith("claude-"):
+        reply = _ask_claude(client, model, _prompt(question, segments, cited, hits))
     else:
         # Reading is slow on a local model, so leave out passages nothing cites
         used = {c.hit for _, cites in segments for c in cites}
         prompt = _prompt(question, segments, cited, hits, used)
         messages = [{"role": "user", "content": prompt}]
-        reply = json.loads(chat(CHECK_MODEL, SYSTEM, messages, SCHEMA))
+        reply = json.loads(chat(model, SYSTEM, messages, SCHEMA))
 
     found = {s["segment"]: (s["verdict"], s["reason"]) for s in reply["segments"]}
 

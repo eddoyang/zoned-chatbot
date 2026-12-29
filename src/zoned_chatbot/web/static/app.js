@@ -272,7 +272,7 @@ function renderUploads(uploads) {
     const row = make("div", u.state === "failed" ? "upload failed" : "upload", u.name);
     const states = {
       waiting: "Waiting to be read",
-      reading: "Being read. Long documents take several minutes.",
+      reading: "Being read. Long documents, or many charts, can take a while.",
       failed: u.message,
     };
     row.append(make("small", "", states[u.state]));
@@ -615,6 +615,7 @@ async function askQuestion(event) {
   $("welcome").hidden = true;
   const entry = make("article", "entry");
   const waiting = make("p", "quiet", "Finding and checking the answer...");
+  const claude = $("writer").value === "claude";
   entry.append(make("p", "question", question), waiting);
   $("log").append(entry);
   entry.scrollIntoView({ block: "start" });
@@ -630,6 +631,7 @@ async function askQuestion(event) {
         collection: current()?.id,
         documents: chosen(),
         earlier: topic.slice(-10),
+        claude,
       }),
     });
     waiting.remove();
@@ -639,6 +641,7 @@ async function askQuestion(event) {
       entry.append(make("p", "quiet full", `Searched for: ${result.question}`));
     }
     renderAnswer(entry, result);
+    if (claude) entry.append(make("p", "quiet by", "Written and checked by Claude."));
   } catch (error) {
     waiting.textContent = error.message;
     // Give the question back, unless another one has been started
@@ -648,6 +651,16 @@ async function askQuestion(event) {
     entry.scrollIntoView({ block: "start" });
   }
 }
+
+// Who writes the answer decides where the question and its passages go. It's back to
+// the local model after a reload, so nothing is sent because of an old choice.
+function showWriter() {
+  const claude = $("writer").value === "claude";
+  $("where").hidden = claude;
+  $("where-claude").hidden = !claude;
+}
+$("writer").value = "local"; // some browsers put back the last choice
+$("writer").addEventListener("change", showWriter);
 
 $("form").addEventListener("submit", askQuestion);
 $("question").addEventListener("keydown", (event) => {
