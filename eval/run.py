@@ -99,7 +99,8 @@ def summarize(path: Path) -> None:
     claims = [
         (r["id"], s) for r in rows for s in r["segments"] if s["verdict"] != "no_claim"
     ]
-    cited = sum(bool(s["citations"]) for _, s in claims)
+    # A claim can also rest on a citation elsewhere in its sentence
+    cited = sum(bool(s["citations"]) or s["verdict"] == "supported" for _, s in claims)
     print(f"  {'claims cited':<22} {cited}/{len(claims)}")
     doubts = [(i, s) for i, s in claims if s["verdict"] == "unsupported"]
     print(f"  {'claims supported':<22} {len(claims) - len(doubts)}/{len(claims)}")

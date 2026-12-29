@@ -82,9 +82,50 @@ def test_unsupported_claim_is_marked_with_the_reason(claude):
     assert "because unsupported" in show(answer)
 
 
-def test_uncited_fact_is_unverified_even_if_the_checker_agrees(claude):
-    claude([text("Leave is twenty days.")], [verdicts("supported")])
-    assert ask("How much leave?", hits=[HIT]).text.endswith("[unverified]")
+def test_uncited_sentence_is_unverified_even_if_the_checker_agrees(claude):
+    claude(
+        [
+            text("Leave is twenty days.", (0, "Leave is twenty days.")),
+            text(" The office shuts in July."),
+        ],
+        [verdicts("supported", "supported")],
+    )
+    answer = ask("How much leave?", hits=[HIT])
+    assert answer.text == (
+        "Leave is twenty days.[1] The office shuts in July. [unverified]"
+    )
+
+
+def test_a_citation_counts_for_the_rest_of_its_sentence(claude):
+    claude(
+        [
+            text("Leave is twenty days", (0, "Leave is twenty days.")),
+            text(", or 4.0 weeks."),
+        ],
+        [verdicts("supported", "supported")],
+    )
+    assert "unverified" not in ask("How much leave?", hits=[HIT]).text
+
+
+def test_answer_with_no_citations_is_never_shown(claude):
+    sent = claude([text("Paris is the capital of France.")])
+    answer = ask("What is the capital of France?", hits=[HIT])
+    assert answer.refused
+    assert "Paris" not in show(answer)
+    assert len(sent) == 1
+
+
+def test_refusal_marker_is_removed_from_a_partial_answer(claude):
+    claude(
+        [
+            text("Leave is twenty days.", (0, "Leave is twenty days.")),
+            text(f"\n\nPay isn't covered.\n\n{REFUSAL} (for pay)"),
+        ],
+        [verdicts("supported", "no_claim")],
+    )
+    answer = ask("How much leave and pay?", hits=[HIT])
+    assert not answer.refused
+    assert answer.text == "Leave is twenty days.[1]\n\nPay isn't covered."
 
 
 def test_segment_the_checker_skipped_is_unverified(claude):

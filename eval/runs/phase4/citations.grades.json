@@ -1,0 +1,167 @@
+{
+  "real-F01": {
+    "graded_by": "claude",
+    "note": "Unverified clause is true: both prior-year figures are in the table row it cites.",
+    "verdict": "correct"
+  },
+  "real-F02": {
+    "graded_by": "claude",
+    "note": "Both unverified segments are true. They repeat what the cited table row and p.62 say.",
+    "verdict": "correct"
+  },
+  "real-F03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F05": {
+    "graded_by": "claude",
+    "note": "Unverified first sentence is true and repeated, with a citation, in the next one.",
+    "verdict": "correct"
+  },
+  "real-F06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F07": {
+    "graded_by": "claude",
+    "note": "Unverified part names the right auditor. The FY2025 p.51 citation covers the start year.",
+    "verdict": "correct"
+  },
+  "real-F08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F09": {
+    "graded_by": "claude",
+    "note": "Gives 406M (p.18). The paper also says 400M (p.3); either is accepted.",
+    "verdict": "correct"
+  },
+  "real-F10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F11": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F12": {
+    "graded_by": "claude",
+    "note": "Unverified first sentence is true and repeated with a citation straight after.",
+    "verdict": "correct"
+  },
+  "real-F13": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F14": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F15": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F16": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F17": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R07": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R09": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-W01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  }
+}

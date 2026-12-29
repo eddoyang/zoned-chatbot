@@ -64,7 +64,23 @@ Golden set contains 4 different question types
 
 `eval/run.py` now also counts refusals, cited claims and supported claims. `eval/golden_tricky.jsonl` adds false premises, a calculation and questions that need outside knowledge.
 
-Not scored yet.
+### First results
+33 golden-set questions, with the four citation errors from Phase 3 in mind.
+
+| Metric | Phase 3 | Phase 4 |
+| --- | --- | --- |
+| answered correctly | 23/23 | **23/23** |
+| correct refusals | 10/10 | **10/10** |
+| wrongly refused | 0/23 | **0/23** |
+| answers with a wrong citation | 4 | **0** |
+| claims marked supported | - | **34/40** |
+
+Graded by Claude against the PDFs. Notes are in `eval/runs/phase4/citations.grades.json`.
+
+- The six unverified claims are all true. Five repeat something the answer also cites; F01 adds figures from the same table row it cites.
+- On the tricky set, all four outside-knowledge questions were declined and two of three false premises were corrected. The third was refused instead (F03).
+- The employee comparison (F04) found only one of the two years, and said so. Questions that need two separate facts are a known gap.
+- Fixes for the unverified repeats and the F03 refusal are in, but not scored yet.
 
 ## Phase 3
 
