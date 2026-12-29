@@ -12,12 +12,12 @@ SCALE = 2  # 144 dots per inch: sharp on most screens without huge files
 MIN_MATCH = 20  # letters and digits; anything shorter could match by chance
 
 # PDFium must not be used from two threads at once, and FastAPI uses several.
-_LOCK = threading.Lock()
+PDFIUM = threading.Lock()
 
 
 def render(path: Path, page: int) -> bytes:
     """One page as a PNG. Pages count from 1. Raises IndexError if it doesn't exist."""
-    with _LOCK, pdfium.PdfDocument(path) as pdf:
+    with PDFIUM, pdfium.PdfDocument(path) as pdf:
         if not 1 <= page <= len(pdf):
             raise IndexError(page)
         image = pdf[page - 1].render(scale=SCALE).to_pil()
@@ -40,7 +40,7 @@ def locate(path: Path, page: int, quote: str) -> list[list[float]]:
     boxes for the part on this one.
     """
     wanted = _letters(quote)
-    with _LOCK, pdfium.PdfDocument(path) as pdf:
+    with PDFIUM, pdfium.PdfDocument(path) as pdf:
         if not 1 <= page <= len(pdf):
             return []
         sheet = pdf[page - 1]

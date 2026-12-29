@@ -12,15 +12,49 @@
     <header class="top">
       <h1>Zoned</h1>
       <button id="toggle-documents" type="button" aria-expanded="false" aria-controls="documents">
-        Documents: all
+        Documents
       </button>
     </header>
 
     <main class="columns">
       <section id="documents" class="documents" aria-labelledby="documents-heading">
+        <label for="collection" class="label">Collection</label>
+        <div class="pick">
+          <select id="collection"></select>
+          <button id="new-collection" type="button">New</button>
+        </div>
+        <form id="new-form" hidden>
+          <label for="new-name" class="label">Name</label>
+          <input id="new-name" type="text" maxlength="60" autocomplete="off">
+          <div class="pair">
+            <button id="new-save" type="submit" class="primary">Create</button>
+            <button id="new-cancel" type="button">Cancel</button>
+          </div>
+        </form>
+
         <h2 id="documents-heading">Documents</h2>
         <div id="document-list"></div>
+        <div id="upload-list" aria-live="polite"></div>
+        <p id="library-note" role="status"></p>
+
+        <h2>Where your text goes</h2>
+        <p>
+          PDF files stay on this computer, but their text is sent to OpenAI when you
+          add them. Your questions are sent to OpenAI and Anthropic, and the passages
+          found for each question are sent to Anthropic.
+        </p>
+
+        <div id="editing" hidden>
+          <input id="files" type="file" accept="application/pdf,.pdf" multiple hidden>
+          <button id="add" type="button">Add PDFs</button>
+          <div class="manage">
+            <button id="rename" type="button" class="link">Rename collection</button>
+            <div id="delete-collection"></div>
+          </div>
+        </div>
       </section>
+
+      <div id="documents-divider" class="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="documents" aria-label="Resize the documents panel" title="Drag to resize, double-click to reset"></div>
 
       <section class="conversation" aria-label="Questions and answers">
         <div class="scroll" id="scroll">
@@ -38,11 +72,14 @@
           <label for="question" class="hidden">Your question</label>
           <textarea id="question" rows="2" maxlength="2000" placeholder="Type your question"></textarea>
           <div class="ask-row">
-            <span>Each question is answered on its own.</span>
+            <span id="topic-note" role="status">Answers come only from your documents.</span>
+            <button id="new-topic" type="button" class="link" hidden>New topic</button>
             <button id="ask" type="submit" class="primary">Ask</button>
           </div>
         </form>
       </section>
+
+      <div id="viewer-divider" class="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="viewer" aria-label="Resize the source panel" title="Drag to resize, double-click to reset"></div>
 
       <section id="viewer" class="viewer" aria-labelledby="viewer-name">
         <div id="viewer-empty">

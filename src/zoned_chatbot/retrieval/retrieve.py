@@ -19,7 +19,7 @@ WITH q AS (
 pool AS (
     SELECT c.id, c.embedding <=> %(qvec)s AS distance
     FROM chunks c
-    WHERE %(doc_ids)s::bigint[] IS NULL OR c.doc_id = ANY(%(doc_ids)s)
+    WHERE c.doc_id = ANY(%(doc_ids)s)
     ORDER BY c.embedding <=> %(qvec)s
     LIMIT %(pool)s
 ),
@@ -31,7 +31,7 @@ hits AS (
     FROM chunks c CROSS JOIN q
     WHERE %(use_sparse)s
       AND c.tsv @@ q.tsq
-      AND (%(doc_ids)s::bigint[] IS NULL OR c.doc_id = ANY(%(doc_ids)s))
+      AND c.doc_id = ANY(%(doc_ids)s)
     ORDER BY score DESC, c.id
     LIMIT %(pool)s
 ),
@@ -59,6 +59,12 @@ ORDER BY rrf DESC, c.id
 LIMIT %(k)s;
 """
 
+SQL_EVALUATION = """
+    SELECT d.id FROM documents d
+    JOIN collections k ON k.id = d.collection_id
+    WHERE k.locked
+"""
+
 
 def retrieve(
     question: str,
@@ -66,19 +72,28 @@ def retrieve(
     doc_ids: list[int] | None = None,
     mode: str = "rerank",
 ) -> list[dict]:
-    """The k best chunks. Lower modes switch steps off, to measure what each adds."""
+    """The k best chunks. Lower modes switch steps off, to measure what each adds.
+
+    Searches only the documents given. Without any, that's the evaluation set and
+    never what someone uploaded, so scores can't change by accident.
+    """
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}, not {mode!r}")
 
-    qvec = Vector(embed_query(question))
     with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
         register_vector(conn)
         with conn.cursor() as cur:
+            if doc_ids is None:
+                doc_ids = [r["id"] for r in cur.execute(SQL_EVALUATION)]
+            if not doc_ids:
+                return []
+
+            qvec = Vector(embed_query(question))
             cur.execute(f"SET hnsw.ef_search = {EF_SEARCH}")
-            if doc_ids is not None:
-                # HNSW filters after searching, so it can miss a chosen document
-                # entirely. Scan exactly instead; it's quick at this size.
-                cur.execute("SET enable_indexscan = off")
+            # HNSW filters after searching, so other collections could fill the
+            # results. This makes it keep looking until the pool is full.
+            cur.execute("SET hnsw.iterative_scan = strict_order")
+            cur.execute("SET hnsw.max_scan_tuples = 100000")
             cur.execute(
                 SQL,
                 {

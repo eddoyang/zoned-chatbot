@@ -20,17 +20,19 @@ SQL_FIND_BY_HASH = """
     SELECT d.id, d.filename,
             EXISTS (SELECT 1 FROM pages p WHERE p.doc_id = d.id) AS has_pages
     FROM documents d
-    WHERE d.content_hash = %(content_hash)s
+    WHERE d.content_hash = %(content_hash)s AND d.collection_id = %(collection_id)s
 """
 
 SQL_FIND_BY_FILENAME = """
-    SELECT id, content_hash FROM documents WHERE filename = %(filename)s
+    SELECT id, content_hash FROM documents
+    WHERE filename = %(filename)s AND collection_id = %(collection_id)s
 """
 
 SQL_INSERT_DOC = """
-    INSERT INTO documents (title, filename, content_hash, page_count)
-    VALUES (%(title)s, %(filename)s, %(content_hash)s, %(page_count)s)
-    ON CONFLICT (content_hash) DO NOTHING
+    INSERT INTO documents (collection_id, title, filename, content_hash, page_count)
+    VALUES (%(collection_id)s, %(title)s, %(filename)s, %(content_hash)s,
+            %(page_count)s)
+    ON CONFLICT (collection_id, content_hash) DO NOTHING
     RETURNING id
 """
 
@@ -52,12 +54,18 @@ SQL_DELETE_DOC = """
 """
 
 SQL_LIST = """
-    SELECT d.id, d.filename, d.page_count, count(c.id) AS chunks,
-            min(c.page) AS lo, max(c.page) AS hi, d.ingested_at
+    SELECT d.id, k.name AS collection, d.filename, d.page_count,
+            count(c.id) AS chunks, min(c.page) AS lo, max(c.page) AS hi
     FROM documents d
+    JOIN collections k ON k.id = d.collection_id
     LEFT JOIN chunks c ON c.doc_id = d.id
-    GROUP BY d.id
-    ORDER BY d.filename
+    GROUP BY d.id, k.id
+    ORDER BY k.id, d.filename
+"""
+
+# corpus/ is ingested into the locked collection that evaluation uses
+SQL_LOCKED = """
+    SELECT id FROM collections WHERE locked ORDER BY id LIMIT 1
 """
 
 SQL_UPDATE_FILENAME = """
@@ -79,14 +87,24 @@ def readable_title(stem: str) -> str:
 
 
 def ingest_one(
-    conn: psycopg.Connection, path: Path, root: Path, replace: bool = False
+    conn: psycopg.Connection,
+    path: Path,
+    root: Path,
+    replace: bool = False,
+    collection_id: int | None = None,
 ) -> Result:
+    """Add one PDF to a collection. Without one, it goes in the evaluation set."""
     rel = str(path.resolve().relative_to(root.resolve()))
     content_hash = hashlib.sha256(path.read_bytes()).hexdigest()
     stale_id: int | None = None
 
     with conn.cursor() as cur:
-        cur.execute(SQL_FIND_BY_HASH, {"content_hash": content_hash})
+        if collection_id is None:
+            cur.execute(SQL_LOCKED)
+            collection_id = cur.fetchone()["id"]
+
+        place = {"collection_id": collection_id}
+        cur.execute(SQL_FIND_BY_HASH, place | {"content_hash": content_hash})
         row = cur.fetchone()
 
         if row is not None:
@@ -108,7 +126,7 @@ def ingest_one(
 
         rows = []
         if stale_id is None:
-            cur.execute(SQL_FIND_BY_FILENAME, {"filename": rel})
+            cur.execute(SQL_FIND_BY_FILENAME, place | {"filename": rel})
             rows = cur.fetchall()
 
         if len(rows) > 1:
@@ -138,7 +156,8 @@ def ingest_one(
 
         cur.execute(
             SQL_INSERT_DOC,
-            {
+            place
+            | {
                 "title": title,
                 "filename": rel,
                 "content_hash": content_hash,
@@ -202,7 +221,10 @@ def ingest_dir(root: Path, replace: bool = False, force: bool = False) -> list[R
 
         if force:
             with conn.cursor() as cur:
-                cur.execute("TRUNCATE documents CASCADE")
+                # Only the evaluation set. Documents added in the app stay.
+                cur.execute(
+                    f"DELETE FROM documents WHERE collection_id = ({SQL_LOCKED})"
+                )
 
         for path in paths:
             rel = path.resolve().relative_to(root)
@@ -244,10 +266,14 @@ def list_docs() -> None:
         print("No documents ingested")
         return
 
-    print(f"{'id':>4}  {'filename':<32} {'pages':>6} {'chunks':>7} {'lo':>4} {'hi':>5}")
+    print(
+        f"{'id':>4}  {'collection':<16} {'filename':<32} "
+        f"{'pages':>6} {'chunks':>7} {'lo':>4} {'hi':>5}"
+    )
     for r in rows:
         print(
-            f"{r['id']:>4}  {r['filename']:<32} {r['page_count'] or 0:>6} "
+            f"{r['id']:>4}  {r['collection']:<16} {r['filename']:<32} "
+            f"{r['page_count'] or 0:>6} "
             f"{r['chunks']:>7} {r['lo'] or 0:>4} {r['hi'] or 0:>5}"
         )
 
@@ -263,7 +289,7 @@ def main() -> None:
     ap.add_argument(
         "--force",
         action="store_true",
-        help="drop everything and re-ingest from scratch",
+        help="drop the evaluation set and re-ingest it from scratch",
     )
     ap.add_argument("--list", action="store_true", help="show what's ingested")
     args = ap.parse_args()

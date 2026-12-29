@@ -1,36 +1,32 @@
 """The web app: one page, and the three requests it makes."""
 
 import logging
+import tempfile
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Annotated
 
-import anthropic
-import openai
-import psycopg
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from psycopg.rows import dict_row
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from ..config import CORPUS_ROOT, DATABASE_URL, TOP_K
+from ..config import TOP_K, UPLOADS
 from ..pipelines.ask import Answer, ask
+from ..pipelines.followup import stand_alone
 from ..retrieval.retrieve import retrieve
+from . import library
+from .errors import KNOWN, explain
+from .library import Refused, uploads
 from .pages import locate, render
 
 log = logging.getLogger("uvicorn.error")
 STATIC = Path(__file__).parent / "static"
-
-SQL_DOCUMENTS = """
-    SELECT id, filename, page_count FROM documents ORDER BY filename
-"""
-
-SQL_FILENAME = """
-    SELECT filename FROM documents WHERE id = %(id)s
-"""
+MAX_UPLOAD = 200 * 1024 * 1024
 
 # The reranker is one model in memory, so answer one question at a time.
 _ASKING = threading.Lock()
@@ -48,7 +44,13 @@ def _warm_up() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     threading.Thread(target=_warm_up, daemon=True).start()
+    uploads.start()
+    try:
+        uploads.resume()
+    except KNOWN as exc:
+        log.error("Could not check for unfinished uploads: %s", explain(exc)[1])
     yield
+    uploads.stop()
 
 
 app = FastAPI(title="Zoned", lifespan=lifespan)
@@ -61,45 +63,30 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 class Question(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
-    documents: list[int] = []  # ids to search; empty means all
+    collection: int
+    documents: list[int] = []  # ids to search; empty means the whole collection
+    # Earlier questions in full, oldest first, to make sense of a follow-up. Answers
+    # are never sent back, so they can't become a source.
+    earlier: list[Annotated[str, Field(max_length=10_000)]] = Field([], max_length=50)
+
+
+class CollectionName(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
 
 
 def _problem(request: Request, exc: Exception) -> JSONResponse:
-    """Say what went wrong in words that help. The details go to the terminal."""
     log.error("%s failed", request.url.path, exc_info=exc)
-    if isinstance(exc, psycopg.OperationalError):
-        status, text = 503, "The database is not running. Start it, then try again."
-    elif isinstance(exc, (anthropic.AuthenticationError, openai.AuthenticationError)):
-        status, text = 502, "An API key was rejected. Check the keys in your .env file."
-    elif isinstance(exc, (anthropic.APIConnectionError, openai.APIConnectionError)):
-        status, text = 502, "Could not reach the AI service. Check your connection."
-    elif isinstance(exc, (anthropic.APIError, openai.APIError)):
-        status, text = 502, "The AI service returned an error. Try again in a minute."
-    else:
-        status, text = 500, "Something went wrong. The terminal shows the details."
+    status, text = explain(exc)
     return JSONResponse({"detail": text}, status)
 
 
-for kind in (
-    psycopg.OperationalError,
-    anthropic.APIError,
-    openai.APIError,
-    RuntimeError,
-    ValueError,
-):
+for kind in KNOWN:
     app.add_exception_handler(kind, _problem)
 
 
-def _query(sql: str, params: dict | None = None) -> list[dict]:
-    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
-        return conn.execute(sql, params).fetchall()
-
-
-def _pdf(filename: str) -> Path | None:
-    """The PDF on disk, if it's still there and inside the corpus folder."""
-    path = (CORPUS_ROOT / filename).resolve()
-    inside = path.is_relative_to(CORPUS_ROOT.resolve())
-    return path if inside and path.is_file() else None
+@app.exception_handler(Refused)
+def _refused(request: Request, exc: Refused) -> JSONResponse:
+    return JSONResponse({"detail": exc.message}, exc.status)
 
 
 def _readable(quote: str) -> str:
@@ -115,14 +102,25 @@ def _readable(quote: str) -> str:
 
 
 def to_json(answer: Answer) -> dict:
+    docs = library.find(list({h["doc_id"] for h in answer.hits}))
+
+    def place(hit: dict, page: int) -> dict:
+        doc = docs.get(hit["doc_id"], {})
+        return {
+            "document": hit["doc_id"],
+            "name": Path(hit["filename"]).stem,
+            "page": page,
+            "last": doc.get("page_count") or page,
+        }
+
     sources = []
     for c in answer.sources:
-        path = _pdf(c.filename)
+        hit = answer.hits[c.hit]
+        doc = docs.get(hit["doc_id"])
+        path = library.pdf_path(doc) if doc else None
         sources.append(
-            {
-                "document": answer.hits[c.hit]["doc_id"],
-                "name": Path(c.filename).stem,
-                "page": c.page,
+            place(hit, c.page)
+            | {
                 "pages": c.pages,
                 "quote": _readable(c.quote),
                 "boxes": locate(path, c.page, c.quote) if path else [],
@@ -141,11 +139,8 @@ def to_json(answer: Answer) -> dict:
 
     closest = []
     if answer.refused:
-        seen = {(h["doc_id"], h["filename"], h["page"]): None for h in answer.hits}
-        closest = [
-            {"document": doc_id, "name": Path(filename).stem, "page": page}
-            for doc_id, filename, page in list(seen)[:3]
-        ]
+        pages = {(h["doc_id"], h["page"]): h for h in reversed(answer.hits)}
+        closest = [place(h, h["page"]) for h in reversed(pages.values())][:3]
 
     return {
         "refused": answer.refused,
@@ -160,24 +155,82 @@ def index() -> FileResponse:
     return FileResponse(STATIC / "index.html")
 
 
-@app.get("/api/documents")
-def documents() -> list[dict]:
-    return [
-        {
-            "id": d["id"],
-            "name": Path(d["filename"]).stem,
-            "pages": d["page_count"],
-        }
-        for d in _query(SQL_DOCUMENTS)
+@app.get("/api/collections")
+def list_collections() -> list[dict]:
+    return library.query(library.SQL_COLLECTIONS)
+
+
+@app.post("/api/collections", status_code=201)
+def create_collection(body: CollectionName) -> dict:
+    return library.create_collection(body.name)
+
+
+@app.patch("/api/collections/{collection_id}")
+def rename_collection(collection_id: int, body: CollectionName) -> dict:
+    return library.rename_collection(collection_id, body.name)
+
+
+@app.delete("/api/collections/{collection_id}", status_code=204)
+def delete_collection(collection_id: int) -> None:
+    library.delete_collection(collection_id)
+
+
+@app.get("/api/collections/{collection_id}/documents")
+def list_documents(collection_id: int) -> dict:
+    library.collection(collection_id)
+    # Uploads first, so one that finishes in between is in at least one list
+    waiting = uploads.list(collection_id)
+    rows = library.query(library.SQL_DOCUMENTS, {"collection": collection_id})
+    documents = [
+        {"id": d["id"], "name": Path(d["filename"]).stem, "pages": d["page_count"]}
+        for d in rows
     ]
+    done = {d["name"] for d in documents}
+    waiting = [u for u in waiting if u["name"] not in done]
+    return {"documents": documents, "uploads": waiting}
+
+
+@app.post("/api/collections/{collection_id}/documents", status_code=202)
+async def upload_document(collection_id: int, name: str, request: Request) -> dict:
+    """The body is the PDF itself. Reading it happens later, in the background."""
+    # Browsers let any website send plain bodies here, but not this type
+    if request.headers.get("content-type") != "application/pdf":
+        raise Refused(415, "Only PDF files can be added.")
+    await run_in_threadpool(library.editable, collection_id)
+
+    # Write to a temporary file first, so a broken upload never looks finished
+    UPLOADS.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=UPLOADS, suffix=".part", delete=False) as f:
+        received = Path(f.name)
+        try:
+            size = 0
+            async for block in request.stream():
+                size += len(block)
+                if size > MAX_UPLOAD:
+                    raise Refused(413, "This file is larger than 200 MB.")
+                f.write(block)
+            f.flush()
+            return await run_in_threadpool(uploads.add, collection_id, name, received)
+        finally:
+            received.unlink(missing_ok=True)
+
+
+@app.delete("/api/uploads/{upload_id}", status_code=204)
+def dismiss_upload(upload_id: int) -> None:
+    uploads.dismiss(upload_id)
+
+
+@app.delete("/api/documents/{doc_id}", status_code=204)
+def delete_document(doc_id: int) -> None:
+    library.delete_document(doc_id)
 
 
 @app.get("/api/documents/{doc_id}/pages/{page}")
 def page_image(doc_id: int, page: int) -> Response:
-    found = _query(SQL_FILENAME, {"id": doc_id})
-    path = _pdf(found[0]["filename"]) if found else None
+    doc = library.find([doc_id]).get(doc_id)
+    path = library.pdf_path(doc) if doc else None
     if path is None:
-        raise HTTPException(404, "This PDF is no longer in the corpus folder.")
+        raise HTTPException(404, "This PDF is no longer available.")
     try:
         image = render(path, page)
     except IndexError:
@@ -190,10 +243,22 @@ def ask_question(body: Question) -> dict:
     question = body.question.strip()
     if not question:
         raise HTTPException(422, "Type a question first.")
+
+    library.collection(body.collection)
+    rows = library.query(library.SQL_DOCUMENTS, {"collection": body.collection})
+    ids = [d["id"] for d in rows]
+    if not ids:
+        raise HTTPException(409, "Add a document to this collection first.")
+    if body.documents:
+        # Only ever this collection's documents, whatever the request says
+        ids = [i for i in ids if i in body.documents]
+        if not ids:
+            raise HTTPException(409, "Those documents are no longer here.")
+
+    question = stand_alone(question, body.earlier)
     with _ASKING:
-        hits = retrieve(question, k=TOP_K, doc_ids=body.documents or None)
-        answer = ask(question, hits)
-    return to_json(answer)
+        answer = ask(question, retrieve(question, k=TOP_K, doc_ids=ids))
+    return {"question": question} | to_json(answer)
 
 
 def main() -> None:
