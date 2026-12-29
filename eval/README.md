@@ -56,6 +56,26 @@ Golden set contains 4 different question types
 ## Final evaluation
 22/23 answered correctly and 10/10 declined, in one run of 33 questions. Claude wrote the questions, a second Claude agent checked them against the PDFs, and Claude graded the answers. The [main README](../README.md#evaluation) has the details.
 
+### With local models
+The same questions and PDFs, run once with search, answers, checks and charts all local. The code was frozen at the `final-eval-local` tag, and the PDFs went into their own new database.
+
+| Metric | Claude and OpenAI | All local |
+| --- | --- | --- |
+| answered correctly | 22/23 | **22/23** |
+| unanswerable questions declined | 10/10 | **9/10** |
+| wrong citations not flagged by the app | 0 | **0** |
+| claims marked supported | not comparable | **38/40** |
+| median seconds to answer and check | not recorded | 49 |
+
+- **F05, partly right:** it named the benchmark but left out the two scores. Its first reply had them. The PDF's text has "32 . 1" with spaces, so the code didn't find 32.1 in the quote and asked again, and the second reply dropped the scores.
+- **R07, not declined:** asked how many public comments NIST received, it said there were comments on two drafts. That is true, but it doesn't answer the question or say the number isn't given.
+- **P02, right this time:** it said the NIST framework is voluntary. Claude refused this one.
+- **Marked not verified:** F04's runner-up and one extra remark in F06 are both true, but the answers cited passages that don't show them, or none.
+- F05 hasn't been fixed. These questions are only for scoring, so a fix would need new ones to test it.
+- This is the second run of these questions, and the first run's results were known while the local version was built. Nothing was tuned on them. Claude graded both runs.
+- With 33 questions, a difference of one is too small to say which is better.
+- Reading the seven PDFs, with charts, took 32 minutes.
+
 ## Phase 6
 
 ### Local embeddings

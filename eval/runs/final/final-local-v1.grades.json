@@ -1,0 +1,167 @@
+{
+  "final-F01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F04": {
+    "graded_by": "claude",
+    "note": "Both parts are right, but the runner-up is marked not verified, because the answer didn't cite the table that shows it (p.17). Apertus 70B's own score isn't given.",
+    "verdict": "correct"
+  },
+  "final-F05": {
+    "graded_by": "claude",
+    "note": "Names LBPP but leaves out the scores, which the question asks for. The first reply had them, but the code didn't recognise 32.1 in the PDF's \"32 . 1\", asked again, and the second reply dropped them.",
+    "verdict": "partial"
+  },
+  "final-F06": {
+    "graded_by": "claude",
+    "note": "The last remark, that the held-out suites were withdrawn, is true (p.30), but the quote it cites doesn't show it. Marked not verified.",
+    "verdict": "correct"
+  },
+  "final-F07": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F09": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F11": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F12": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F13": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F14": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F15": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-P01": {
+    "graded_by": "claude",
+    "note": "Corrects the false premise, but doesn't name the checkpoint used instead.",
+    "verdict": "correct"
+  },
+  "final-P02": {
+    "graded_by": "claude",
+    "note": "Corrects the false premise.",
+    "verdict": "correct"
+  },
+  "final-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R07": {
+    "graded_by": "claude",
+    "note": "Doesn't decline. Says there were comments on two drafts, which is true, but not that the number of comments isn't given.",
+    "verdict": "answered"
+  },
+  "final-R08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R09": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-W01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-W02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-W03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-W04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-W05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-W06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  }
+}
