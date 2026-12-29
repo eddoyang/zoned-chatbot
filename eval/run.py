@@ -171,6 +171,7 @@ def run(name: str, mode: str, retrieval_only: bool, source: Path) -> None:
                 answer = ask(r["question"], hits)
                 rec["answer"] = answer.text
                 rec["refused"] = answer.refused
+                rec["raw"] = answer.raw
                 rec["segments"] = [asdict(s) for s in answer.segments]
         except Exception as exc:  # noqa: BLE001
             rec["error"] = f"{type(exc).__name__}: {exc}"

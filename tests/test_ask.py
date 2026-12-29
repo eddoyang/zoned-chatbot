@@ -86,14 +86,36 @@ def test_uncited_sentence_is_unverified_even_if_the_checker_agrees(claude):
     claude(
         [
             text("Leave is twenty days.", (0, "Leave is twenty days.")),
+            text(" That is four weeks."),
             text(" The office shuts in July."),
         ],
-        [verdicts("supported", "supported")],
+        [verdicts("supported", "supported", "supported")],
     )
     answer = ask("How much leave?", hits=[HIT])
+    # The second sentence can lean on the citation beside it. The third can't.
     assert answer.text == (
-        "Leave is twenty days.[1] The office shuts in July. [unverified]"
+        "Leave is twenty days.[1] That is four weeks."
+        " The office shuts in July. [unverified]"
     )
+
+
+def test_cited_claim_the_checker_waves_through_is_unverified(claude):
+    claude(
+        [text("Leave is thirty days.", (0, "Leave is twenty days."))],
+        [verdicts("no_claim")],
+    )
+    assert ask("How much leave?", hits=[HIT]).text.endswith("[unverified]")
+
+
+def test_uncited_answer_gets_one_more_try(claude):
+    sent = claude(
+        [text("Leave is twenty days.")],
+        [text("Leave is twenty days.", (0, "Leave is twenty days."))],
+        [verdicts("supported")],
+    )
+    answer = ask("How much leave?", hits=[HIT])
+    assert answer.text == "Leave is twenty days.[1]"
+    assert [m["role"] for m in sent[1]["messages"]] == ["user", "assistant", "user"]
 
 
 def test_a_citation_counts_for_the_rest_of_its_sentence(claude):
@@ -108,11 +130,12 @@ def test_a_citation_counts_for_the_rest_of_its_sentence(claude):
 
 
 def test_answer_with_no_citations_is_never_shown(claude):
-    sent = claude([text("Paris is the capital of France.")])
+    sent = claude([text("Paris is the capital.")], [text("It's Paris.")])
     answer = ask("What is the capital of France?", hits=[HIT])
     assert answer.refused
     assert "Paris" not in show(answer)
-    assert len(sent) == 1
+    assert "Paris" in answer.raw
+    assert len(sent) == 2
 
 
 def test_refusal_marker_is_removed_from_a_partial_answer(claude):
