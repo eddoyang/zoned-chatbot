@@ -30,6 +30,8 @@ against its source
 
 **Schema** — Alembic migrations, raw DDL, reversible
 
+**App** — FastAPI · plain HTML, CSS and JavaScript · pypdfium2 for page images
+
 **Tooling** — uv · ruff · pytest · GitHub Actions
 
 ## Phases
@@ -41,7 +43,7 @@ against its source
 | 2 | Multi-document retrieval, idempotent ingestion, attribution | Done |
 | 3 | Table-aware ingestion, hybrid search, reranking, chunk context | Done |
 | 4 | Verified citations and reliable refusal | Done |
-| 5 | App: upload PDFs, chat, click a citation to see its source | Next |
+| 5 | App: upload PDFs, chat, click a citation to see its source | In progress |
 
 
 ## Corpora
@@ -84,12 +86,22 @@ uv run python -m zoned_chatbot.pipelines.ingest corpus
 uv run zoned-chatbot "What generator model does RAG use?"
 ```
 
+### The app
+```bash
+uv run zoned-app
+```
+Then open http://127.0.0.1:8000. Ask about all your documents or just the ones you tick, then select a numbered source to see its page with the passage highlighted.
+
+There are no accounts, so the app only accepts connections from your own computer. Your PDFs stay there too, but the passages found for each question are sent to Anthropic, and the text you ingest and the questions you ask are sent to OpenAI for search.
+
+Not built yet: uploading PDFs, follow-up questions and saved conversations.
+
 ### Tests
 ```bash
 uv run pytest
 uv run ruff check .
 ```
-The unit tests cover parsing, chunking, ingestion helpers, retrieval modes, citations and refusals. They don't connect to the database or any API, so placeholder values in `.env` are enough. Database queries and answer quality are not unit tested; `eval/run.py` checks those against the golden set.
+The unit tests cover parsing, chunking, ingestion helpers, retrieval modes, citations, refusals and the app. They don't connect to the database or any API, so placeholder values in `.env` are enough. Database queries and answer quality are not unit tested; `eval/run.py` checks those against the golden set.
 
 CI runs the tests, ruff and a lockfile check on every pull request and every push to `main`.
 

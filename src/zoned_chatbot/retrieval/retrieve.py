@@ -38,7 +38,7 @@ hits AS (
 sparse AS (
     SELECT id, ROW_NUMBER() OVER (ORDER BY score DESC, id) AS rank FROM hits
 )
-SELECT c.id, c.content, c.context, c.page, d.title, d.filename,
+SELECT c.id, c.doc_id, c.content, c.context, c.page, d.title, d.filename,
        c.embedding <=> %(qvec)s AS distance,
        dense.rank AS dense_rank, sparse.rank AS sparse_rank,
        COALESCE(1.0 / (60 + dense.rank), 0)
