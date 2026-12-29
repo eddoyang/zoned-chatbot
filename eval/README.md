@@ -5,6 +5,7 @@ How Zoned is scored, and what each phase's results showed. For what Zoned is and
 - [Running it](#running-it)
 - [Golden set](#golden-set)
 - [Final evaluation](#final-evaluation): new PDFs, run once
+- [Phase 6](#phase-6): local models
 - [Phase 5](#phase-5): follow-up questions
 - [Phase 4](#phase-4): verified citations and refusals
 - [Phase 3](#phase-3): tables, hybrid search and reranking
@@ -50,6 +51,22 @@ Golden set contains 4 different question types
 
 ## Final evaluation
 22/23 answered correctly and 10/10 declined, in one run of 33 questions. Claude wrote the questions, a second Claude agent checked them against the PDFs, and Claude graded the answers. The [main README](../README.md#evaluation) has the details.
+
+## Phase 6
+
+### Local embeddings
+`qwen3-embedding:0.6b` in Ollama against OpenAI's `text-embedding-3-small`, over the same chunks and the 23 answerable golden-set questions. OpenAI's scores are the saved Phase 3 runs.
+
+| Metric | Dense: OpenAI | Dense: local | + Hybrid: OpenAI | + Hybrid: local | + Rerank: OpenAI | + Rerank: local |
+| --- | --- | --- | --- | --- | --- | --- |
+| attribution@1 | 22/23 | 22/23 | 21/23 | 20/23 | 21/23 | **21/23** |
+| attribution@k | 23/23 | 23/23 | 23/23 | 23/23 | 23/23 | **23/23** |
+| expected_page in hits | 18/23 | 19/23 | 20/23 | 20/23 | 20/23 | **20/23** |
+
+- With reranking, which is what the app uses, the scores are the same.
+- Differences of one question are too small to mean anything on a set this size.
+- Embedding the six PDFs (1,699 chunks) took 8.5 minutes on an M4 with 24 GB.
+- Runs are in `eval/runs/phase6/`. The README explains how to set up the separate database.
 
 ## Phase 5
 
