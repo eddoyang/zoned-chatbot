@@ -47,186 +47,22 @@ against its source
 ## Corpora
 `corpus_gen/` and `eval_gen/` contain synthetic documents about a fictional company and matching test questions. They are for testing and debugging only, not evaluation. The real corpus isn't included in this repo.
 
-## Golden Set Evaluation
-Golden set contains 4 different question types
-- **factual**: Questions that can be answered from sources in the corpora.
-- **which_document**: Questions that test the retrievals ability to select the correct source document before the correct passage
-- **refusal**: Questions that currently can _not_ be answered from sources in the corpora, and should be refused.
-- **expected_fail**: Questions that the RAG system is currently unable to answer due to current limited parsing capabilities; Currently excluded in evaluations.
-
-## Phase 4
-
-### How an answer is checked
+## How an answer is checked
 1. **Refuse early.** If even the best chunk scores near zero with the reranker, Zoned refuses without asking Claude.
 2. **Cite real text.** Claude points at a passage instead of typing a file and page. The quote and page are then looked up in the stored text, so they can't be made up. An answer with no citations gets one more try, then is never shown.
 3. **Check each claim.** A second model judges whether the cited source supports the claim. Anything unsupported or uncited is marked `[unverified]`, with the reason.
 4. **Refuse clearly.** If the documents don't answer the question, Zoned says so and shows the closest passages it found.
 
-`eval/run.py` now also counts refusals, cited claims and supported claims. `eval/golden_tricky.jsonl` adds false premises, a calculation and questions that need outside knowledge.
+## Evaluation
+Scored on 33 questions over six real PDFs: 23 the documents answer and 10 they don't.
 
-### Results
-33 golden-set questions. v1 is the first version, v3 the final one.
-
-| Metric | Phase 3 | v1 | v3 |
+| Metric | Phase 2 | Phase 3 | Phase 4 |
 | --- | --- | --- | --- |
-| answered correctly | 23/23 | 23/23 | **23/23** |
-| correct refusals | 10/10 | 10/10 | **10/10**\* |
-| wrongly refused | 0/23 | 0/23 | **0/23** |
-| answers with a wrong citation | 4 | 0 | **0** |
-| claims marked supported | - | 34/40 | **41/41** |
+| Answered correctly | 17/23 | 23/23 | **23/23** |
+| Unanswerable questions declined | 10/10 | 10/10 | **10/10** |
+| Answers with a wrong citation | not checked | 4 | **0** |
 
-\* 9 are clear refusals. R05 says there is no 2025 figure, then gives the 2024 one.<br>
-Graded by Claude against the PDFs. Notes are in `eval/runs/phase4/citations-v3.grades.json`.
-
-### Diagnosis
-- v1 marked six true claims as unverified, mostly because Claude stated a fact before citing it. A citation now counts for its whole sentence, and for an uncited sentence beside it if the checker finds the support there.
-- v2 hid a correct answer (F15) because Claude forgot to cite it. Asking once more fixed that, and rescued F15 and F17 in v3.
-- v2 also offered related figures instead of refusing on four questions. Putting the refusal rule first fixed three of them.
-- Tricky set, v3: all four outside-knowledge questions refused, and all three false premises corrected.
-- F04 in the tricky set compares two years, but search only finds one, so Zoned refuses. Questions that need two separate facts are a known gap.
-- A supported verdict comes from a model, so it can be wrong. It is a second check, not proof.
-- These questions guided the changes above. The final evaluation will use a new corpus.
-
-## Phase 3
-
-### What changed
-- **Tables** are now read. Phase 2 never saw the tables Docling detected.
-- **Chunks** follow headings, paragraphs and tables instead of a fixed token count, and running headers and footers are left out.
-- **Pages** are tracked through each chunk, so a fact can be cited on its real page.
-- **Context** (document, year, section) is searched along with each chunk, but is never part of the quoted text.
-- **Hybrid search** merges dense and keyword rankings. The keyword half matches *any* question word; requiring every word matched nothing for most questions.
-- **Reranking** scores the top 30 candidates with a cross-encoder and keeps 5.
-
-### Results
-23 answerable and 10 refusal questions, top 5 chunks. Retrieval is scored against the current golden set.
-
-| Metric | Phase 2 | Dense only | + Hybrid | + Rerank |
-| --- | --- | --- | --- | --- |
-| attribution@1 | 19/23 | 22/23 | 21/23 | **21/23** |
-| attribution@k | 23/23 | 23/23 | 23/23 | **23/23** |
-| expected_page in hits | 8/23* | 18/23 | 20/23 | **20/23** |
-| answered correctly | 17/23 | - | - | **23/23**† |
-| wrongly refused | 2/23 | - | - | **0/23**† |
-| correct refusals | 10/10 | - | - | **10/10**† |
-
-\* Phase 2 only recorded the page a chunk started on, so its score is understated.<br>
-† Graded by Claude against the golden set and the source PDFs. Verdicts and notes are in `eval/runs/phase3/p3-rerank.grades.json`.
-
-### Diagnosis
-- "Dense only" uses Phase 2's search over the new chunks, so its gain comes mostly from ingestion.
-- F04: Dense search ranked the right document first but missed the page with the answer. Keyword search found it, and reranking lifted it into the top 5.
-- F06: Phase 2 estimated R&D spend at $18.6 billion. The table is now read, and the answer is the exact $18,497 million.
-- F03, F06, W05: Counted as expected_page misses, but answered correctly from other pages that state the same figure.
-- F17: The 2025 AI Index still ranks just above the correct 2026 one. Answered correctly.
-- F02, F03, F08, W02: Right answers, but each has one citation that doesn't support its claim, such as the wrong page or the same document cited twice. This is what Phase 4's citation checking is for.
-- Golden set updates: F07 accepts either 10-K, since both name the auditor and the year; F09 accepts 400M or 406M, since the paper gives both.
-- These questions guided the changes above, so 23/23 likely overstates performance on new ones. The final evaluation will use a new corpus, once all phases are done.
-
-## Phase 2
-
-### Legend
-**attribution**:
-- @1 represents the top hit containing the correct document
-- @k represents the top k hits containing the correct document
-- Only evaluated on answerable questions
-  
-**which_document**: 
-- top hit contains the correct document for which_document questions
-
-**factual**:
-- correct - questions were answered correctly
-- partial - questions were answered partly, but stated that the remainder was not in the excerpts
-- wrong refusal - questions that are answerable but were refused
-
-**prose-sourced**: 
-- golden-set answers appear in running text.
-
-**table/chart sourced**: 
-- golden-set answers appear in tables/charts.
-
-
-### 
-  **Mechanical Evaluation**
-| Metric                          | Result    |
-| ------------------------------- | --------- |
-| attribution@1 (answerable)      | **19/23** |
-| attribution@k (answerable)      | **23/23** |
-| which_document: correct top hit | **6/6**   |
-| expected_page in hits           | **8/23**  |
-| factual: correct                | **11/17** |
-| factual: partial                | **4/17**  |
-| factual: wrongly refused        | **2/17**  |
-| correct refusals                | **10/10** |
-
-**Source Type Evaluation**
-|                              | attribution@1 | expected_page | answered correctly |
-| -----------------------------| ------------- | ------------- | ------------------ |
-|**prose-sourced (13)**        |    11/13      |     7/13      |       9/13         |
-| **table/chart-sourced (10)** |    8/10       |     1/10      |       8/10         |
-
-**Top-1 distance distribution**
-|                | min   | median | max   |
-| -------------- | ----- | ------ | ----- |
-| **answerable** | 0.219 | 0.331  | 0.486 |
-| **refusal**    | 0.270 | 0.414  | 0.540 |
-
-
-### Diagnosis:
-- expected_page in hits is an unreliable metric. Page records where a chunk starts, so any fact in the back half of a chunk is filed under the previous page.
-- attribution@k is perfect and attribution@1 is 83%; Retrieval is able to find the right documents.
-- attribution@1 misses are all within an overlapping pair of documents. Lexically near-identical documents are harder to distinguish.
-- expected_pages drops heavily for tables/charts/figures. Given the metric's unreliability, gap is not evidence that parsing is blocking answers.
-- There are zero fabricated answers across the 23 answerable questions. There was one hallucination that inferred a relationship between two real figures, which would pass with span verification.
-- There is no document bias. NVDA FY2026 contributed 36 retrieved chunks against NVDA FY2025's 34. Ranked first six times against eight, respectively.
-- For all hit sets, there were one distinct document 10 times and two distinct documents 23 times, never more. Retrieval was able to find the relevant document(s) for this corpus.
-- PER_DOC_CAP = 3 caused false refusals by neglecting depth in single documents. Increasing the cap to 5 and TOP_K = 5 turned off the cap, fixing the problem for a corpus of 6 documents due to the lower diversity. Likely need to lower the cap when more documents are added to the corpus.
-- Top 1 distance distributions for answerable and refusal questions overlap badly. At this stage, a retrieval-floor threshold won't work.
-- Corpus has lots of boilerplate. About 56% - 96% of chunks in every long document, which caused chunk dilution.
-- Correct refusals stayed at 10/10, and did not drop as predicted after multi-document ingestion was introduced.
-- At least one two-column page was extracted interleaved, so chunks contain broken sentences interleaved with an unrelated one. 
-
-#### Question Diagnosis
-- F03: FY2024 graphics revenue also appears in FY2026 p.77. Golden set was updated to include the document.
-- F04: Correct chunk was not in hit set, but recovered at k=10. Chunk sat below both copies of the wrong year's rankings.
-- F08: Fact was buried in a generally unrelated chunk, and chunk was never retrieved at any k.
-- F16: Answered correctly from a chunk spanning pages 160-161; scored as an expected_page miss because page records the chunk's start.
-- R06: Correctly declined to give a 2025 frontier-model training cost, but then offered the 2024 Llama figure with the year clearly stated. Graded as correct refusal.
-- W02: Gave the right answer, and then made an incorrect relationship between two figures from different years in the same document.
-- F05, F06, F07, F14: Partials; Each answered the retrieved part and explicitly stated the rest wasn't in the excerpts.
-
-## Phase 1
-### Baseline
-```
-2026-08-20, git 145eecd
-- config: text-embedding-3-small/1536, 800-token chunks, 100 overlap, dense top-5, no rerank
-- corpus: rag_lewis.pdf only
-- factual (3):   2/3 correct
-- refusal (10):  10/10 correctly refused
-```
-### Diagnosis: 
-- The missed factual question was a precision problem; Correct chunks were retrieved, but all answers were ranked outside the top 5 window.
-- All cosine distances were relatively high, with every answer greater than 0.40.
-- The spread of the top 5 hits across all three factual questions were 0.42-0.55.
-- Every refusal answer started with a variation of "I cannot answer" or "The excerpt does not contain...", and then a short explanation of what the excerpt actually contains.
-- Refusal answers gives us page numbers, however generally being random and within the document size.
-- Refusal score is not yet a meaningful number. Expected to drop once given more documents.
-
-
-### Factual Results
-```
-F09: FAIL at k=5. Answer chunks rank 6, 8, 12, 15 of 25.
-Top-5 distances 0.42-0.49, no separation — chunk dilution at 800 tokens.
-Recall is fine, ranking is the problem.
-Passes at k=10.
-
-F10: PASS at k=5. Answer chunks rank 3, 4, 10, 15 of 25.
-Top-5 distances 0.47-0.55, no separation — chunk dilution at 800 tokens.
-Precision is okay, however distances are still far and relatively inconclusive.
-
-F11: PASS at k=5. Answer chunks rank 3, 4, 5, 17 of 25.
-Top-5 distances 0.42-0.49, no separation — chunk dilution at 800 tokens.
-Precision is great, distances are still far — generally inconclusive.
-```
+Phases 3 and 4 were graded by Claude against the source PDFs. These questions also guided development, so the final evaluation will use a new corpus. Full results, diagnoses and how to run it are in the **[evaluation README](eval/README.md)**.
 
 ## Getting started
 ```bash
@@ -246,10 +82,6 @@ uv run python -m zoned_chatbot.pipelines.ingest corpus
 
 # 5. Ask a question (the first one downloads the reranker, about 2 GB)
 uv run zoned-chatbot "What generator model does RAG use?"
-
-# 6. Score a run, then compare it with an earlier one
-uv run python eval/run.py phase4/my-run
-uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/phase4/my-run.json
 ```
 
 ### Tests
@@ -271,9 +103,3 @@ uv run python -m zoned_chatbot.pipelines.ingest corpus_gen
 uv run python eval/run.py debug/gen --golden eval_gen/golden_set.jsonl
 unset DATABASE_URL        # back to the real corpus
 ```
-
-
-
-
-
-
