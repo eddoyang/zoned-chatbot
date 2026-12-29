@@ -70,7 +70,7 @@ class Question(BaseModel):
     earlier: list[Annotated[str, Field(max_length=10_000)]] = Field([], max_length=50)
 
 
-class NewCollection(BaseModel):
+class CollectionName(BaseModel):
     name: str = Field(min_length=1, max_length=60)
 
 
@@ -161,8 +161,13 @@ def list_collections() -> list[dict]:
 
 
 @app.post("/api/collections", status_code=201)
-def create_collection(body: NewCollection) -> dict:
+def create_collection(body: CollectionName) -> dict:
     return library.create_collection(body.name)
+
+
+@app.patch("/api/collections/{collection_id}")
+def rename_collection(collection_id: int, body: CollectionName) -> dict:
+    return library.rename_collection(collection_id, body.name)
 
 
 @app.delete("/api/collections/{collection_id}", status_code=204)

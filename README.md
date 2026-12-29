@@ -92,7 +92,7 @@ uv run zoned-app
 ```
 Then open http://127.0.0.1:8000.
 
-1. Create a collection and add PDFs to it. They are read in the background, which can take several minutes for a long one.
+1. Create a collection and add PDFs to it. You can rename or delete it later. They are read in the background, which can take several minutes for a long one.
 2. Ask about the whole collection, or just the documents you tick.
 3. Select a numbered source to see its page with the passage highlighted.
 4. Ask a follow-up such as "what about 2025?". Zoned turns it into a full question, shows you what it searched for, and answers that. **New topic** makes it forget the earlier questions, and so does opening another collection.

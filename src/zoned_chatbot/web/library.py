@@ -81,18 +81,32 @@ def editable(collection_id: int) -> dict:
     return found
 
 
-def create_collection(name: str) -> dict:
+def _save_name(sql: str, name: str, **params) -> dict:
     name = " ".join(name.split())
     if not name:
         raise Refused(422, "Give the collection a name.")
     try:
-        [row] = query(
-            "INSERT INTO collections (name) VALUES (%(name)s) RETURNING id, name",
-            {"name": name},
-        )
+        rows = query(sql, params | {"name": name})
     except psycopg.errors.UniqueViolation:
         raise Refused(409, f"There is already a collection called {name}.") from None
-    return row
+    if not rows:
+        raise Refused(404, "This collection no longer exists.")
+    return rows[0]
+
+
+def create_collection(name: str) -> dict:
+    return _save_name(
+        "INSERT INTO collections (name) VALUES (%(name)s) RETURNING id, name", name
+    )
+
+
+def rename_collection(collection_id: int, name: str) -> dict:
+    editable(collection_id)
+    return _save_name(
+        "UPDATE collections SET name = %(name)s WHERE id = %(id)s RETURNING id, name",
+        name,
+        id=collection_id,
+    )
 
 
 def delete_collection(collection_id: int) -> None:

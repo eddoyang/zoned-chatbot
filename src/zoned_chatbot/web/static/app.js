@@ -3,6 +3,7 @@ const $ = (id) => document.getElementById(id);
 let collections = [];
 let documents = [];
 let asking = null; // the collection the current topic is about
+let renaming = null; // the collection being renamed, if any
 let polling = null; // the timer that checks on uploads
 let shown = null; // the page in the viewer: {document, name, page, last, source}
 let pressed = null; // the source number that opened it
@@ -124,6 +125,12 @@ async function openCollection() {
   $("document-list").replaceChildren(make("p", "", "Loading..."));
   $("upload-list").replaceChildren();
   $("editing").hidden = collection.locked;
+  if (renaming && renaming !== collection) toggleNew(false);
+  showDelete(collection);
+  await loadDocuments();
+}
+
+function showDelete(collection) {
   $("delete-collection").replaceChildren(
     removal(
       "link",
@@ -135,21 +142,45 @@ async function openCollection() {
       }
     )
   );
-  await loadDocuments();
 }
 
-async function createCollection(event) {
+async function saveCollection(event) {
   event.preventDefault();
   const name = $("new-name").value.trim();
   if (!name) return;
+  if (renaming) await renameCollection(renaming, name);
+  else await createCollection(name);
+}
+
+const sendName = (url, method, name) =>
+  request(url, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name }),
+  });
+
+// Only the name changes, so ticked documents and the topic stay as they are
+async function renameCollection(collection, name) {
+  try {
+    const saved = await sendName(`/api/collections/${collection.id}`, "PATCH", name);
+    collection.name = saved.name;
+    for (const option of $("collection").options) {
+      if (Number(option.value) === collection.id) option.textContent = saved.name;
+    }
+    if (current() !== collection) return;
+    showDelete(collection);
+    toggleNew(false);
+    $("rename").focus();
+  } catch (error) {
+    note(error.message);
+  }
+}
+
+async function createCollection(name) {
   const editing = !$("editing").hidden;
   $("editing").hidden = true; // or files could go to the collection still open
   try {
-    const made = await request("/api/collections", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name }),
-    });
+    const made = await sendName("/api/collections", "POST", name);
     toggleNew(false);
     await loadCollections(made.id);
     $("add").focus();
@@ -159,11 +190,14 @@ async function createCollection(event) {
   }
 }
 
-function toggleNew(open) {
+// The same small form names a new collection or renames the open one
+function toggleNew(open, collection = null) {
+  renaming = collection;
   $("new-form").hidden = !open;
-  $("new-collection").disabled = open;
-  $("new-name").value = "";
-  if (open) $("new-name").focus();
+  $("new-collection").disabled = $("rename").disabled = open;
+  $("new-name").value = collection?.name ?? "";
+  $("new-save").textContent = collection ? "Rename" : "Create";
+  if (open) $("new-name").select();
   else note("");
 }
 
@@ -636,10 +670,12 @@ $("new-topic").addEventListener("click", () => {
 $("collection").addEventListener("change", openCollection);
 $("new-collection").addEventListener("click", () => toggleNew(true));
 $("new-cancel").addEventListener("click", () => {
+  const back = renaming ? "rename" : "new-collection";
   toggleNew(false);
-  $("new-collection").focus();
+  $(back).focus();
 });
-$("new-form").addEventListener("submit", createCollection);
+$("rename").addEventListener("click", () => toggleNew(true, current()));
+$("new-form").addEventListener("submit", saveCollection);
 $("add").addEventListener("click", () => $("files").click());
 $("files").addEventListener("change", addFiles);
 

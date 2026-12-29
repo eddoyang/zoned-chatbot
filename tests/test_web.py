@@ -226,10 +226,33 @@ def test_huge_uploads_are_refused(client, monkeypatch, tmp_path):
     assert not [p for p in tmp_path.rglob("*") if p.is_file()]
 
 
+def test_collections_can_be_renamed(client, monkeypatch):
+    fake = library.query
+
+    def query(sql, params=None):
+        if not sql.startswith("UPDATE collections"):
+            return fake(sql, params)
+        if params["name"] == "Taken":
+            raise psycopg.errors.UniqueViolation
+        return [params]
+
+    monkeypatch.setattr(library, "query", query)
+
+    def rename(name, place=2):
+        return client.patch(f"/api/collections/{place}", json={"name": name})
+
+    assert rename("  Case   notes ").json() == {"id": 2, "name": "Case notes"}
+    assert "already a collection" in rename("Taken").json()["detail"]
+    assert rename("   ").status_code == 422
+    assert rename("Anything", place=99).status_code == 404
+
+
 def test_evaluation_set_cannot_be_changed_from_the_app(client):
     assert send(client, HANDBOOK.read_bytes(), place=1).status_code == 403
     assert client.delete("/api/documents/5").status_code == 403
     assert client.delete("/api/collections/1").status_code == 403
+    renamed = client.patch("/api/collections/1", json={"name": "Mine"})
+    assert renamed.status_code == 403
     assert HANDBOOK.exists()
 
 
