@@ -36,8 +36,10 @@ RERANK_POOL = 30  # fused candidates handed to the reranker
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
 # A Claude model, or one in Ollama such as qwen3.5:9b
 ANSWER_MODEL = os.environ.get("ANSWER_MODEL", "claude-sonnet-5")
-CHECK_MODEL = "claude-haiku-5-5"  # judges whether each citation supports its claim
-REWRITE_MODEL = "claude-haiku-5-5"  # turns follow-ups into full questions
+# Judges whether each citation supports its claim
+CHECK_MODEL = os.environ.get("CHECK_MODEL", "claude-haiku-5-5")
+# Turns follow-ups into full questions
+REWRITE_MODEL = os.environ.get("REWRITE_MODEL", "claude-haiku-5-5")
 EARLIER_QUESTIONS = 5  # how far back a follow-up can refer
 
 # Refuse without asking Claude when even the best chunk scores below this. Kept low

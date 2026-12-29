@@ -5,10 +5,12 @@ reach the search or the next answer, so every answer still comes from the docume
 """
 
 import json
+import re
 
 from anthropic import Anthropic
 
 from ..config import EARLIER_QUESTIONS, REWRITE_MODEL
+from ..local import chat
 
 client = Anthropic()
 
@@ -41,17 +43,41 @@ SCHEMA = {
 }
 
 
+def _names(text: str, all_words: bool = False) -> set[str]:
+    """Words with a capital or a digit, leaving out the first word of a sentence."""
+    found = set()
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        for i, word in enumerate(re.findall(r"\w+", sentence)):
+            named = any(c.isdigit() for c in word) or (i and word != word.lower())
+            if all_words or named:
+                found.add(word.lower())
+    return found
+
+
 def stand_alone(question: str, earlier: list[str]) -> str:
     """The question in full. Without earlier questions, it's returned untouched."""
     if not earlier:
         return question
 
     data = {"earlier_questions": earlier[-EARLIER_QUESTIONS:], "new_question": question}
+    prompt = json.dumps(data, ensure_ascii=False)
+    if not REWRITE_MODEL.startswith("claude-"):
+        messages = [{"role": "user", "content": prompt}]
+        reply = json.loads(chat(REWRITE_MODEL, SYSTEM, messages, SCHEMA))
+        full = reply["question"].strip()
+        # A small model may swap in a name from an earlier question. What the new
+        # question names always wins, so then it's better left as it was.
+        return (
+            full
+            if full and _names(question) <= _names(full, all_words=True)
+            else question
+        )
+
     msg = client.messages.create(
         model=REWRITE_MODEL,
         max_tokens=2048,
         system=SYSTEM,
-        messages=[{"role": "user", "content": json.dumps(data, ensure_ascii=False)}],
+        messages=[{"role": "user", "content": prompt}],
         output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
     )
     if msg.stop_reason != "end_turn":

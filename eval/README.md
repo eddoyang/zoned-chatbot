@@ -103,6 +103,23 @@ Graded by Claude against the golden set. Notes are in the `.grades.json` files.
 - Three passages instead of five saved about a quarter of the time but lost F06 and half of F07, so it stays at five.
 - These questions guided the fixes, so 23/23 likely overstates how it does on new ones.
 
+### Local claim checking and follow-ups
+`eval/check.py` tests a checker on saved answers. It checks each supported claim from the v2 run above as it was, then again with one figure changed.
+
+| Metric | Claude Haiku | `qwen3.5:9b` |
+| --- | --- | --- |
+| true claims kept | 37/37 | **36/37** |
+| claims with a changed figure caught | 30/30 | **30/30** |
+| median seconds for each check | 1 | 17 |
+
+- The one true claim it turned down is F02, where one of the four sources really doesn't show the figure.
+- A changed figure is an easy mistake to catch, because the quote no longer matches. This doesn't show how it does on subtler ones, such as a wrong cause.
+- Claude supplied the "true" labels, which favours Claude.
+
+With every model local, 4 of 7 answerable follow-ups were correct and nothing was made up for the other 3. Claude got 5 of 7.
+- F03 and F06 failed with Claude too.
+- F05 failed because the rewrite swapped the OctoTools paper for the RAG paper from an earlier question. The code now keeps the question as typed when a rewrite loses a name or number from it. F05 hasn't been run again since.
+
 ## Phase 5
 
 ### Follow-up questions

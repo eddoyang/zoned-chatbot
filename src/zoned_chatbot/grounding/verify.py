@@ -2,6 +2,7 @@ import json
 import re
 
 from ..config import CHECK_MODEL
+from ..local import chat
 from .cite import Citation
 
 SYSTEM = """You check whether an answer is supported by its sources. You are given \
@@ -92,6 +93,7 @@ def _prompt(
     segments: list[tuple[str, list[Citation]]],
     cited: list[bool],
     hits: list[dict],
+    used: set[int] | None = None,
 ) -> str:
     sources = [
         {
@@ -101,6 +103,7 @@ def _prompt(
             "text": h["content"],
         }
         for i, h in enumerate(hits)
+        if used is None or i in used
     ]
     answer = [
         {
@@ -115,25 +118,34 @@ def _prompt(
     return json.dumps(data, ensure_ascii=False)
 
 
+def _ask_claude(client, prompt: str) -> dict:
+    msg = client.messages.create(
+        model=CHECK_MODEL,
+        max_tokens=4096,
+        system=SYSTEM,
+        messages=[{"role": "user", "content": prompt}],
+        output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
+    )
+    if msg.stop_reason != "end_turn":
+        raise RuntimeError(f"the checker stopped early: {msg.stop_reason}")
+    return json.loads("".join(b.text for b in msg.content if b.type == "text"))
+
+
 def verify(
     client, question: str, segments: list[tuple[str, list[Citation]]], hits: list[dict]
 ) -> list[tuple[str, str]]:
     """A (verdict, reason) for each segment. Anything unclear counts as unsupported."""
     cited = [bool(cites) for _, cites in segments]
     segments = _share_citations(segments)
-    msg = client.messages.create(
-        model=CHECK_MODEL,
-        max_tokens=4096,
-        system=SYSTEM,
-        messages=[
-            {"role": "user", "content": _prompt(question, segments, cited, hits)}
-        ],
-        output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
-    )
-    if msg.stop_reason != "end_turn":
-        raise RuntimeError(f"the checker stopped early: {msg.stop_reason}")
+    if CHECK_MODEL.startswith("claude-"):
+        reply = _ask_claude(client, _prompt(question, segments, cited, hits))
+    else:
+        # Reading is slow on a local model, so leave out passages nothing cites
+        used = {c.hit for _, cites in segments for c in cites}
+        prompt = _prompt(question, segments, cited, hits, used)
+        messages = [{"role": "user", "content": prompt}]
+        reply = json.loads(chat(CHECK_MODEL, SYSTEM, messages, SCHEMA))
 
-    reply = json.loads("".join(b.text for b in msg.content if b.type == "text"))
     found = {s["segment"]: (s["verdict"], s["reason"]) for s in reply["segments"]}
 
     out = []

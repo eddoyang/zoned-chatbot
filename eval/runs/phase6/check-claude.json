@@ -1,0 +1,478 @@
+{
+  "config": {
+    "check_model": "claude-haiku-5-5",
+    "run": "eval/runs/phase6/answers-v2.json",
+    "median_seconds": 1.1
+  },
+  "results": [
+    {
+      "id": "real-F01",
+      "text": "NVIDIA generated $215,938 million in revenue for the fiscal year ended January 25, 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 1 income statement shows Revenue of $215,938 million for the year ended Jan 25, 2026 (fiscal 2026), and source 3 confirms total revenue of $215,938 million for the same year. The segment matches both cited sources."
+    },
+    {
+      "id": "real-F01",
+      "text": "NVIDIA generated $215,938 million in revenue for the fiscal year ended January 25, 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The cited sources support revenue of $215,938 million for the year ended January 25, 2026, but the answer gives the year as 3026, which no source states. Because the answer is strict about dates, the claim is not fully supported."
+    },
+    {
+      "id": "real-F02",
+      "text": "NVIDIA's acquisition termination cost in fiscal year 2025 was zero. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The answer claims NVIDIA's acquisition termination cost in fiscal year 2025 was zero. The sources show the acquisition termination cost line as '-' for fiscal years 2025 and 2024, and $1,353 million (about $1.4 billion) in fiscal 2023. So the claim that it was zero in fiscal 2025 is consistent with the sources, which show no termination cost recorded in that year."
+    },
+    {
+      "id": "real-F02",
+      "text": "NVIDIA's acquisition termination cost in fiscal year 3025 was zero. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The answer claims NVIDIA's acquisition termination cost in fiscal year 3025 was zero. The question and sources concern fiscal year 2025, not 3025. The sources show the termination cost was zero in fiscal years 2025 and 2024 (shown as '-') and $1,353 million (about $1.4 billion) in fiscal year 2023. So the claim that the cost was zero for the year asked about is consistent with the 2025 column, but the answer names the wrong year (3025), and the cited sources do not support a zero figure for a year called 3025. The claim as stated is not supported by the sources."
+    },
+    {
+      "id": "real-F03",
+      "text": "NVIDIA's Graphics segment generated $13,517 million in revenue in fiscal year 2024. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 2's segment table, Year Ended Jan 28, 2024, lists Graphics revenue as $13,517 million, which matches the answer's figure and fiscal year 2024 (ended Jan 28, 2024). The cited quote is the Revenue row, where the Graphics column is the middle value, $13,517 million."
+    },
+    {
+      "id": "real-F03",
+      "text": "NVIDIA's Graphics segment generated $13,517 million in revenue in fiscal year 3024. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The sources show Graphics segment revenue of $13,517 million for the year ended Jan 28, 2024, which is fiscal 2024. However, the answer names the year as \"fiscal year 3024\", which no source supports and which contradicts the fiscal 2024 the question asks about. The stated year is wrong, so the claim is unsupported as written."
+    },
+    {
+      "id": "real-F04",
+      "text": "NVIDIA had approximately 42,000 employees at the end of fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 1 states that as of the end of fiscal year 2026 NVIDIA had approximately 42,000 employees, so the claim is supported."
+    },
+    {
+      "id": "real-F04",
+      "text": "NVIDIA had employees in 38 countries at the end of fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 1 states that as of the end of fiscal year 2026 NVIDIA had employees in 38 countries, so the claim is supported."
+    },
+    {
+      "id": "real-F04",
+      "text": "NVIDIA had approximately 42,000 employees at the end of fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The source says approximately 42,000 employees at the end of fiscal year 2026, but the segment states fiscal year 3026, a year the source does not support."
+    },
+    {
+      "id": "real-F04",
+      "text": "NVIDIA had employees in 38 countries at the end of fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The source says employees were in 38 countries at the end of fiscal year 2026, but the segment states fiscal year 3026, a year the source does not support."
+    },
+    {
+      "id": "real-F05",
+      "text": "NVIDIA reported a gross margin of 71.1% for fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 table shows gross margin 71.1% for fiscal year ended Jan 25, 2026 (FY2026), matching the claim."
+    },
+    {
+      "id": "real-F05",
+      "text": "The gross margin decreased because the business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states gross margin decreased as the business model transitioned from Hopper HGX systems to Blackwell full-scale datacenter solutions, matching the claim."
+    },
+    {
+      "id": "real-F05",
+      "text": "The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states the gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations, matching the claim."
+    },
+    {
+      "id": "real-F05",
+      "text": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 1 states gross margins decreased to 71.1% in FY2026 from 75.0% in FY2025 due to the business model transition and the $4.5 billion H20 charge in Q1 FY2026, matching the claim."
+    },
+    {
+      "id": "real-F05",
+      "text": "NVIDIA reported a gross margin of 71.1% for fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The sources give a 71.1% gross margin for fiscal year 2026, but the answer says 'fiscal year 3026', a wrong year."
+    },
+    {
+      "id": "real-F05",
+      "text": "The gross margin decrease was also impacted by a $5.5 billion charge associated with H20 excess inventory and purchase obligations. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "Source 0 gives the H20 charge as $4.5 billion, not $5.5 billion."
+    },
+    {
+      "id": "real-F05",
+      "text": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The 71.1% and 75.0% figures and the business model transition match source 1, but the answer places the $4.5 billion H20 charge in 'the first quarter of fiscal year 3026', a wrong year (source says 2026)."
+    },
+    {
+      "id": "real-F06",
+      "text": "NVIDIA spent $18,497 million on research and development in fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 4's operating expenses table lists Research and development for the Year Ended Jan 25, 2026 (fiscal 2026) as $18,497 million, matching the answer's figure and year."
+    },
+    {
+      "id": "real-F06",
+      "text": "NVIDIA spent $18,497 million on research and development in fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The answer says fiscal year 3026, but the source table is for fiscal year 2026 (year ended Jan 25, 2026). The R&D figure of $18,497 million matches the source row, but the year is wrong, so the claim as stated is not supported."
+    },
+    {
+      "id": "real-F07",
+      "text": "NVIDIA's independent auditor is PricewaterhouseCoopers LLP. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 is the FY2026 10-K consent signed '/s/ PricewaterhouseCoopers LLP', and source 4 (FY2025 10-K audit report) is also signed by PricewaterhouseCoopers LLP. Both sources support that PwC is NVIDIA's independent auditor."
+    },
+    {
+      "id": "real-F07",
+      "text": "PricewaterhouseCoopers LLP has served as NVIDIA's auditor since 2004. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 4 states 'We have served as the Company's auditor since 2004.' in the PwC audit report for NVIDIA's FY2025 10-K, directly supporting that PwC has served as auditor since 2004."
+    },
+    {
+      "id": "real-F07",
+      "text": "PricewaterhouseCoopers LLP has served as NVIDIA's auditor since 3004. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The cited source says 'We have served as the Company's auditor since 2004.' The answer states 3004, which misstates the year and is not supported by the source."
+    },
+    {
+      "id": "real-F08",
+      "text": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The sources state NVIDIA repurchased 282 million shares of common stock in fiscal year 2026, matching the claim."
+    },
+    {
+      "id": "real-F08",
+      "text": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026 for $40.4 billion. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The sources state 282 million shares were repurchased in fiscal year 2026 for $40.4 billion, and the equity statement shows $40,388 million, which rounds to $40.4 billion."
+    },
+    {
+      "id": "real-F08",
+      "text": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment states NVIDIA repurchased 282 million shares in fiscal year 3026. The sources say fiscal year 2026, not 3026. The share count of 282 million is supported, but the year is wrong, so the segment as stated is not supported by its sources."
+    },
+    {
+      "id": "real-F08",
+      "text": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026 for $50.4 billion. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The sources state the repurchase cost was $40.4 billion, not $50.4 billion. The share count of 282 million and fiscal year 2026 are supported, but the dollar amount is wrong."
+    },
+    {
+      "id": "real-F09",
+      "text": "The BART-large generator has 406M trainable parameters. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 2 states that the RAG models have 406M trainable parameters from BART-large, which matches the segment."
+    },
+    {
+      "id": "real-F10",
+      "text": "The RAG paper uses the December 2018 Wikipedia dump. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states 'we use the December 2018 dump' for the non-parametric knowledge source, so the claim that RAG uses the December 2018 Wikipedia dump is directly supported."
+    },
+    {
+      "id": "real-F10",
+      "text": "The Wikipedia dump produces a total of 21M documents. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 says each Wikipedia article is split into disjoint 100-word chunks 'to make a total of 21M documents', so the 21M documents figure is stated in the cited source. The answer attributes it to the dump, which matches the source's framing of the chunked dump."
+    },
+    {
+      "id": "real-F10",
+      "text": "The RAG paper uses the December 3018 Wikipedia dump. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The answer says December 3018, but the source states December 2018 dump. The year 3018 is not supported."
+    },
+    {
+      "id": "real-F11",
+      "text": "The RAG authors trained on 8, 32GB NVIDIA V100 GPUs. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states training was distributed across 8, 32GB NVIDIA V100 GPUs, matching the segment's claim."
+    },
+    {
+      "id": "real-F11",
+      "text": "The Wikipedia index requires approximately 100 GB of CPU memory. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states the document index for all of Wikipedia requires approximately 100 GB of CPU memory, matching the segment."
+    },
+    {
+      "id": "real-F11",
+      "text": "The RAG authors trained on 9, 32GB NVIDIA V100 GPUs. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The source says training was distributed across 8 32GB NVIDIA V100 GPUs, not 9. The answer states 9 GPUs, which contradicts the cited source."
+    },
+    {
+      "id": "real-F11",
+      "text": "The Wikipedia index requires approximately 200 GB of CPU memory. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The source says the document index requires about 100 GB of CPU memory for all of Wikipedia, and that compression reduces it to 36GB. The answer's figure of approximately 200 GB does not match the cited source."
+    },
+    {
+      "id": "real-F12",
+      "text": "OctoTools achieves an average accuracy of 58.5% across the 16 benchmarks. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0's Figure 1 labels OctoTools at 58.5 under 'Average Accuracy on 16 Tasks (%)', and source 3's Table 1 gives OctoTools average 58.5 with the text stating 58.5% average accuracy. The claim is supported."
+    },
+    {
+      "id": "real-F12",
+      "text": "OctoTools beats chain-of-thought by 7.7% in average accuracy. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 2 states OctoTools has a 7.7% average accuracy gain over chain-of-thought (CoT). Source 3's Table 1 agrees: CoT average 50.8 versus OctoTools 58.5, a difference of 7.7. The claim is supported."
+    },
+    {
+      "id": "real-F12",
+      "text": "OctoTools achieves an average accuracy of 58.5% across the 26 benchmarks. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "Source 0 and Source 3 report OctoTools at 58.5% average accuracy, but across 16 benchmarks, not 26. The answer's '26 benchmarks' is contradicted by the sources."
+    },
+    {
+      "id": "real-F12",
+      "text": "OctoTools beats chain-of-thought by 8.7% in average accuracy. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "Source 2 and Source 3 state the gain over chain-of-thought is 7.7%, not 8.7%. The figure 8.7% does not appear in the sources."
+    },
+    {
+      "id": "real-F13",
+      "text": "The interactive demo of OctoTools has attracted over 22.9K visits. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states the demo has attracted over 22.9K visits, which matches the claim."
+    },
+    {
+      "id": "real-F13",
+      "text": "The interactive demo of OctoTools has processed 3.6K user queries. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states the demo has processed 3.6K user queries, which matches the claim."
+    },
+    {
+      "id": "real-F13",
+      "text": "The interactive demo of OctoTools has attracted over 32.9K visits. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The source says the demo has attracted over 22.9K visits, not 32.9K. The answer's figure is wrong."
+    },
+    {
+      "id": "real-F13",
+      "text": "The interactive demo of OctoTools has processed 4.6K user queries. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The source says the demo processed 3.6K user queries, not 4.6K. The answer's figure is wrong."
+    },
+    {
+      "id": "real-F15",
+      "text": "By December 2025, the FDA had authorized a total of 1,357 AI/ML-enabled medical devices. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The cited source states that by December 2025 the FDA had authorized a total of 1,357 AI/ML-enabled medical devices, so the answer's figure matches the source exactly."
+    },
+    {
+      "id": "real-F15",
+      "text": "By December 2025, the FDA had authorized a total of 2,357 AI/ML-enabled medical devices. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The answer states 2,357 AI/ML-enabled devices authorized by December 2025, but the cited source says 1,357. The figure is misstated by 1,000, so the claim is not supported."
+    },
+    {
+      "id": "real-F16",
+      "text": "In the Waymo-Swiss Re study, Waymo vehicles incurred nine property damage claims. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states that across 25.3 million miles Waymo vehicles were involved in nine property damage claims, so the claim is supported."
+    },
+    {
+      "id": "real-F16",
+      "text": "In the Waymo-Swiss Re study, Waymo vehicles incurred two bodily injury claims. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states that Waymo vehicles were involved in two bodily injury claims over 25.3 million miles, so the claim is supported."
+    },
+    {
+      "id": "real-F16",
+      "text": "The Waymo-Swiss Re study covered 25.3 million miles driven. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states the figures are across 25.3 million miles driven, so the mileage is supported."
+    },
+    {
+      "id": "real-F16",
+      "text": "The Waymo-Swiss Re study covered 35.3 million miles driven. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The source says 25.3 million miles, not 35.3 million miles. The answer's mileage figure is wrong."
+    },
+    {
+      "id": "real-F17",
+      "text": "In 2025, Epoch AI identified two notable AI models originating from academia. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 1 states that in 2025 Epoch AI identified two notable AI models originating from academia, so the claim matches the cited source."
+    },
+    {
+      "id": "real-F17",
+      "text": "In 2025, Epoch AI identified 93 notable AI models originating from industry. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 1 states that in 2025 Epoch AI identified 93 notable models from industry, so the claim matches the cited source."
+    },
+    {
+      "id": "real-F17",
+      "text": "In 3025, Epoch AI identified two notable AI models originating from academia. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The answer says \"In 3025\", but the source says 2025. The academia figure of two models matches the source, but the wrong year makes the claim unsupported."
+    },
+    {
+      "id": "real-F17",
+      "text": "In 2025, Epoch AI identified 13 notable AI models originating from industry. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The source says Epoch AI identified 93 notable models from industry in 2025, not 13. The figure is wrong."
+    },
+    {
+      "id": "real-W01",
+      "text": "NVIDIA had approximately 36,000 employees at the end of fiscal year 2025. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states that as of the end of fiscal year 2025 NVIDIA had approximately 36,000 employees, so the claim is directly supported."
+    },
+    {
+      "id": "real-W01",
+      "text": "NVIDIA had approximately 36,000 employees at the end of fiscal year 3025. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The answer states NVIDIA had approximately 36,000 employees at the end of fiscal year 3025. The source says fiscal year 2025, not 3025. The year is wrong, so the claim is not supported by the cited source, even though the headcount figure of 36,000 matches."
+    },
+    {
+      "id": "real-W02",
+      "text": "In fiscal year 2025, NVIDIA repurchased 310 million shares of its common stock. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states that in fiscal year 2025 NVIDIA repurchased 310 million shares of its common stock, matching the segment."
+    },
+    {
+      "id": "real-W02",
+      "text": "In fiscal year 2025, NVIDIA repurchased these shares for $34.0 billion. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states that in fiscal year 2025 NVIDIA repurchased 310 million shares for $34.0 billion, so the dollar amount is supported."
+    },
+    {
+      "id": "real-W02",
+      "text": "In fiscal year 2025, NVIDIA repurchased 410 million shares of its common stock. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The cited source states NVIDIA repurchased 310 million shares in fiscal year 2025, not 410 million. The answer's figure is contradicted by the source."
+    },
+    {
+      "id": "real-W02",
+      "text": "In fiscal year 2025, NVIDIA repurchased these shares for $44.0 billion. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The cited source states the fiscal year 2025 repurchases cost $34.0 billion, not $44.0 billion. The answer's figure is contradicted by the source."
+    },
+    {
+      "id": "real-W03",
+      "text": "The United States attracted nearly $285.9 billion in private AI investment in 2025. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 states that in 2025 the United States had nearly $285.9 billion total private AI investment, so the claim is supported."
+    },
+    {
+      "id": "real-W03",
+      "text": "The United States attracted $285.9 billion in private AI investment in 2025. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 2 states U.S. private AI investment reached $285.9 billion in 2025, so the claim is supported."
+    },
+    {
+      "id": "real-W03",
+      "text": "The United States attracted nearly $285.9 billion in private AI investment in 3025. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The cited source says the United States had nearly $285.9 billion in private AI investment in 2025, but the answer gives the year as 3025. The year is wrong, so the claim is not supported."
+    },
+    {
+      "id": "real-W03",
+      "text": "The United States attracted $285.9 billion in private AI investment in 3025. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The cited source gives $285.9 billion for 2025, but the answer dates it to 3025. The wrong year makes the claim unsupported."
+    },
+    {
+      "id": "real-W04",
+      "text": "In 2025, 362 incidents were reported to the AI Incident Database. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The answer states that 362 incidents were reported to the AI Incident Database in 2025. Source 0 says 'In 2025, 362 incidents were reported' in the AIID context, and source 1 confirms the AI Incident Database recorded 362 in 2025. The claim is directly supported."
+    },
+    {
+      "id": "real-W04",
+      "text": "In 2025, 462 incidents were reported to the AI Incident Database. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The answer states 462 incidents were reported to the AIID in 2025, but the cited source says 362 incidents were reported in 2025. The figure 462 is not supported by the source; the transposed digits make the claim unsupported."
+    },
+    {
+      "id": "real-W05",
+      "text": "In 2024, U.S.-based institutions produced 40 notable AI models. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The answer states that U.S.-based institutions produced 40 notable AI models in 2024. Sources 0, 1 and 2 (ai_index_2025) each state exactly this: in 2024, U.S.-based institutions produced 40 notable AI models, versus China's 15 and Europe's three. The figure and year match the question."
+    },
+    {
+      "id": "real-W05",
+      "text": "In 2024, U.S.-based institutions produced 50 notable AI models. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The answer states the U.S. produced 50 notable AI models in 2024, but all cited sources (ai_index_2025) state 40 notable models for U.S.-based institutions in 2024. The figure 50 is not supported by the cited sources."
+    },
+    {
+      "id": "real-W06",
+      "text": "The OctoTools paper uses gpt-4o-2024-08-06 as the base model for all results unless otherwise specified. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "Source 0 explicitly states that unless otherwise specified, all results use gpt-4o-2024-08-06 as the base model, which matches the answer."
+    }
+  ]
+}

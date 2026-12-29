@@ -3,6 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from zoned_chatbot.grounding import verify as verify_module
 from zoned_chatbot.pipelines import ask as ask_module
 from zoned_chatbot.pipelines.ask import REFUSAL, ask, show
 
@@ -39,6 +40,7 @@ def claude(monkeypatch):
     """Queue up replies; returns the requests that were sent."""
 
     monkeypatch.setattr(ask_module, "ANSWER_MODEL", "claude-test")
+    monkeypatch.setattr(verify_module, "CHECK_MODEL", "claude-test")
 
     def queue(*replies, stop="end_turn"):
         sent = []
@@ -297,6 +299,24 @@ def test_a_figure_can_be_spelled_out_in_the_quote(local):
     )
     assert ask("How many claims?", hits=[hit]).text == "There were 9 claims.[1]"
     assert len(prompts) == 1
+
+
+def test_local_checker_sees_only_the_cited_passages(claude, monkeypatch):
+    sent = claude([text("Leave is twenty days.", (0, "Leave is twenty days."))])
+    prompts = []
+
+    def chat(model, system, messages, schema):
+        prompts.append(json.loads(messages[0]["content"]))
+        found = [{"segment": 0, "reason": "no", "verdict": "unsupported"}]
+        return json.dumps({"segments": found})
+
+    monkeypatch.setattr(verify_module, "CHECK_MODEL", "qwen3.5:9b")
+    monkeypatch.setattr(verify_module, "chat", chat)
+    other = HIT | {"filename": "other.pdf"}
+    answer = ask("How much leave?", hits=[HIT, other])
+    assert answer.text.endswith("[unverified]")
+    assert [s["file"] for s in prompts[0]["sources"]] == ["handbook.pdf"]
+    assert len(sent) == 1
 
 
 def test_a_date_from_a_table_header_needs_no_quote(local):
