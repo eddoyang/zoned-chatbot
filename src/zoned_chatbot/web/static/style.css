@@ -507,15 +507,18 @@ button.primary:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
   margin-top: 8px;
   font-size: 13px;
   color: var(--quiet);
 }
 
-.ask-row .link {
+#topic-note {
   margin-right: auto;
-  font-size: 13px;
+}
+
+#new-topic {
+  padding-inline: 10px;
   white-space: nowrap;
 }
 
