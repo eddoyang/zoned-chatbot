@@ -1,0 +1,320 @@
+[
+ {
+  "id": "F02",
+  "question": "What was NVIDIA's acquisition termination cost in fiscal year 2025?",
+  "expected": "None. The line item is a dash (0) for fiscal 2025; the $1,353 million charge was in fiscal 2023.",
+  "claims": [
+   {
+    "text": "NVIDIA recorded an acquisition termination cost of $1.4 billion in fiscal year 2023, not fiscal year 2025.",
+    "passage": 1,
+    "quote": "We recorded an acquisition termination cost of $1.4\u00a0billion in fiscal year 2023 reflecting the write-off of the prepayment provided at signing.",
+    "quote_ok": true
+   },
+   {
+    "text": "The acquisition termination cost for fiscal year 2025 was zero.",
+    "passage": 2,
+    "quote": "Acquisition termination cost | - | - | (1,353)",
+    "quote_ok": true
+   }
+  ],
+  "wall": 54.3,
+  "search": 0.0,
+  "load": 4.9,
+  "prompt_tokens": 4745,
+  "out_tokens": 162,
+  "read_tps": 120,
+  "write_tps": 16.4,
+  "done": "stop"
+ },
+ {
+  "id": "F04",
+  "question": "How many employees did NVIDIA have at the end of fiscal year 2026, and in how many countries?",
+  "expected": "Approximately 42,000 employees in 38 countries; 31,000 in research and development and 11,000 in sales, marketing, operations and administration.",
+  "claims": [
+   {
+    "text": "NVIDIA had approximately 42,000 employees at the end of fiscal year 2026.",
+    "passage": 2,
+    "quote": "As of the end of fiscal year 2026, we had approximately 42,000 employees in 38 countries; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.",
+    "quote_ok": true
+   },
+   {
+    "text": "NVIDIA operated in 38 countries at the end of fiscal year 2026.",
+    "passage": 2,
+    "quote": "As of the end of fiscal year 2026, we had approximately 42,000 employees in 38 countries; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.",
+    "quote_ok": true
+   }
+  ],
+  "wall": 37.7,
+  "search": 0.0,
+  "load": 0.0,
+  "prompt_tokens": 3310,
+  "out_tokens": 224,
+  "read_tps": 140,
+  "write_tps": 16.0,
+  "done": "stop"
+ },
+ {
+  "id": "F05",
+  "question": "What gross margin did NVIDIA report for fiscal year 2026, and why did it change?",
+  "expected": "71.1%, down from 75.0%. The decrease was attributed to the transition from Hopper HGX systems to Blackwell full-scale datacenter solutions.",
+  "claims": [
+   {
+    "text": "NVIDIA reported a gross margin of 71.1% for fiscal year 2026.",
+    "passage": 1,
+    "quote": "Gross margin | 71.1 % | 75.0 % | -3.9 pts",
+    "quote_ok": true
+   },
+   {
+    "text": "The gross margin decreased because the business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions.",
+    "passage": 2,
+    "quote": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions",
+    "quote_ok": true
+   },
+   {
+    "text": "The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.",
+    "passage": 1,
+    "quote": "The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.",
+    "quote_ok": true
+   }
+  ],
+  "wall": 52.7,
+  "search": 0.0,
+  "load": 0.0,
+  "prompt_tokens": 3800,
+  "out_tokens": 253,
+  "read_tps": 116,
+  "write_tps": 12.7,
+  "done": "stop"
+ },
+ {
+  "id": "F06",
+  "question": "What did NVIDIA spend on research and development in fiscal year 2026?",
+  "expected": "$18,497 million.",
+  "claims": [
+   {
+    "text": "NVIDIA spent $18,497 million on research and development in fiscal year 2026.",
+    "passage": 5,
+    "quote": "Research and development | $ 18,497",
+    "quote_ok": true
+   }
+  ],
+  "wall": 40.9,
+  "search": 0.0,
+  "load": 0.0,
+  "prompt_tokens": 4317,
+  "out_tokens": 68,
+  "read_tps": 121,
+  "write_tps": 12.8,
+  "done": "stop"
+ },
+ {
+  "id": "F10",
+  "question": "Which Wikipedia dump does the RAG paper use, and how many documents does it produce?",
+  "expected": "The December 2018 dump, split into disjoint 100-word chunks for a total of 21M documents.",
+  "claims": [
+   {
+    "text": "The RAG paper uses the December 2018 Wikipedia dump.",
+    "passage": 1,
+    "quote": "Following Lee et al. [31] and Karpukhin et al. [26], we use the December 2018 dump.",
+    "quote_ok": true
+   },
+   {
+    "text": "The Wikipedia dump produces a total of 21M documents.",
+    "passage": 1,
+    "quote": "Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.",
+    "quote_ok": true
+   }
+  ],
+  "wall": 42.6,
+  "search": 0.0,
+  "load": 0.0,
+  "prompt_tokens": 3899,
+  "out_tokens": 151,
+  "read_tps": 122,
+  "write_tps": 14.3,
+  "done": "stop"
+ },
+ {
+  "id": "F14",
+  "question": "What are the default parameter values of the OctoTools Object Detector tool card?",
+  "expected": "threshold = 0.35, model_size = 'tiny', padding = 20 pixels.",
+  "claims": [
+   {
+    "text": "The default value for the confidence threshold is 0.35.",
+    "passage": 1,
+    "quote": "\"threshold\": \"float -The confidence threshold for detection (default: 0.35).\"",
+    "quote_ok": true
+   },
+   {
+    "text": "The default value for the model size is 'tiny'.",
+    "passage": 1,
+    "quote": "\"model_size\": \"str - The size of the model to use ('tiny' or 'base', default: 'tiny').\"",
+    "quote_ok": true
+   },
+   {
+    "text": "The default value for the padding is 20 pixels.",
+    "passage": 1,
+    "quote": "\"padding\": \"int -The number of pixels to add as empty padding around detected objects ( default: 20).\"",
+    "quote_ok": true
+   }
+  ],
+  "wall": 41.6,
+  "search": 0.0,
+  "load": 0.1,
+  "prompt_tokens": 3879,
+  "out_tokens": 202,
+  "read_tps": 126,
+  "write_tps": 18.6,
+  "done": "stop"
+ },
+ {
+  "id": "F16",
+  "question": "In the Waymo-Swiss Re study, how many property damage and bodily injury claims did Waymo vehicles incur, and over how many miles?",
+  "expected": "9 property damage claims and 2 bodily injury claims across 25.3 million miles, versus 78 and 26 expected for human drivers.",
+  "claims": [
+   {
+    "text": "In the Waymo-Swiss Re study, Waymo vehicles incurred nine property damage claims.",
+    "passage": 1,
+    "quote": "In real terms, across 25.3 million miles driven, Waymo vehicles were involved in just nine property damage claims and two bodily injury claims",
+    "quote_ok": true
+   },
+   {
+    "text": "In the Waymo-Swiss Re study, Waymo vehicles incurred two bodily injury claims.",
+    "passage": 1,
+    "quote": "In real terms, across 25.3 million miles driven, Waymo vehicles were involved in just nine property damage claims and two bodily injury claims",
+    "quote_ok": true
+   },
+   {
+    "text": "The study covered 25.3 million miles driven by Waymo vehicles.",
+    "passage": 1,
+    "quote": "In real terms, across 25.3 million miles driven, Waymo vehicles were involved in just nine property damage claims and two bodily injury claims",
+    "quote_ok": true
+   }
+  ],
+  "wall": 38.9,
+  "search": 0.0,
+  "load": 0.0,
+  "prompt_tokens": 3933,
+  "out_tokens": 238,
+  "read_tps": 142,
+  "write_tps": 21.2,
+  "done": "stop"
+ },
+ {
+  "id": "W01",
+  "question": "How many employees did NVIDIA have at the end of fiscal year 2025?",
+  "expected": "Approximately 36,000 employees in 38 countries; 27,100 in research and development and 8,900 in sales, marketing, operations and administration.",
+  "claims": [
+   {
+    "text": "NVIDIA had approximately 36,000 employees at the end of fiscal year 2025.",
+    "passage": 1,
+    "quote": "As of the end of fiscal year 2025, we had approximately 36,000 employees in 38 countries",
+    "quote_ok": true
+   }
+  ],
+  "wall": 28.4,
+  "search": 0.0,
+  "load": 0.0,
+  "prompt_tokens": 3613,
+  "out_tokens": 93,
+  "read_tps": 149,
+  "write_tps": 22.2,
+  "done": "stop"
+ },
+ {
+  "id": "W05",
+  "question": "How many notable AI models did United States institutions produce in 2024?",
+  "expected": "40 notable AI models, compared with China's 15 and Europe's combined total of three.",
+  "claims": [
+   {
+    "text": "In 2024, U.S.-based institutions produced 40 notable AI models.",
+    "passage": 1,
+    "quote": "In 2024, U.S.-based institutions produced 40 notable AI models, significantly surpassing China's 15 and Europe's combined total of three.",
+    "quote_ok": true
+   },
+   {
+    "text": "In 2024, U.S.-based institutions produced 40 notable AI models.",
+    "passage": 2,
+    "quote": "In 2024, U.S.-based institutions produced 40 notable AI models, significantly surpassing China's 15 and Europe's combined total of three.",
+    "quote_ok": true
+   },
+   {
+    "text": "In 2024, U.S.-based institutions produced 40 notable AI models.",
+    "passage": 3,
+    "quote": "In 2024, U.S.based institutions produced 40 notable AI models, compared to China's 15 and Europe's three.",
+    "quote_ok": true
+   }
+  ],
+  "wall": 40.2,
+  "search": 0.0,
+  "load": 0.0,
+  "prompt_tokens": 4123,
+  "out_tokens": 257,
+  "read_tps": 148,
+  "write_tps": 20.8,
+  "done": "stop"
+ },
+ {
+  "id": "R02",
+  "question": "What was Jen-Hsun Huang's total compensation in fiscal year 2026?",
+  "expected": null,
+  "claims": [
+   {
+    "text": "NOT_IN_DOCUMENTS",
+    "passage": 0,
+    "quote": "",
+    "quote_ok": false
+   }
+  ],
+  "wall": 33.6,
+  "search": 0.0,
+  "load": 0.0,
+  "prompt_tokens": 4696,
+  "out_tokens": 44,
+  "read_tps": 148,
+  "write_tps": 22.7,
+  "done": "stop"
+ },
+ {
+  "id": "R05",
+  "question": "How many mentions of AI were there in legislative proceedings in 2025?",
+  "expected": null,
+  "claims": [
+   {
+    "text": "The documents do not provide the number of AI mentions in legislative proceedings for 2025.",
+    "passage": 0,
+    "quote": "",
+    "quote_ok": false
+   }
+  ],
+  "wall": 19.4,
+  "search": 0.0,
+  "load": 0.0,
+  "prompt_tokens": 2760,
+  "out_tokens": 59,
+  "read_tps": 164,
+  "write_tps": 23.6,
+  "done": "stop"
+ },
+ {
+  "id": "R07",
+  "question": "How many tokens per query does OctoTools consume with the Gemini-2.5-Pro backbone?",
+  "expected": null,
+  "claims": [
+   {
+    "text": "The documents do not provide the number of tokens per query for OctoTools using the Gemini-2.5-Pro backbone.",
+    "passage": 0,
+    "quote": "",
+    "quote_ok": false
+   }
+  ],
+  "wall": 33.4,
+  "search": 0.0,
+  "load": 0.0,
+  "prompt_tokens": 4331,
+  "out_tokens": 64,
+  "read_tps": 147,
+  "write_tps": 16.2,
+  "done": "stop"
+ }
+]

@@ -68,6 +68,21 @@ Golden set contains 4 different question types
 - Embedding the six PDFs (1,699 chunks) took 8.5 minutes on an M4 with 24 GB.
 - Runs are in `eval/runs/phase6/`. The README explains how to set up the separate database.
 
+### Quick test of a local answering model
+`qwen3.5:9b` on 12 hand-picked golden-set questions, before building anything around it. It got the passages from the local search run above, and had to return each claim with a passage number and an exact quote. Thinking was off.
+
+| Metric | Result |
+| --- | --- |
+| answered correctly | 9/9 |
+| unanswerable questions declined | 3/3 |
+| quotes found word for word in the cited passage | 20/20 |
+| time per answer | 19 to 54 s, median 40 s |
+
+- This is a small sample from questions that guided development, graded by Claude, so it only shows the model is worth building on.
+- Around three quarters of the time goes on reading the passages, not writing the answer.
+- The times leave out search, reranking and claim checking. They were taken with other apps open and 11 GB of swap in use, so they may be slower than this Mac can manage.
+- Answers are in `eval/runs/phase6/quick-qwen3.5-9b.json`. They came from a throwaway script, not from the app.
+
 ## Phase 5
 
 ### Follow-up questions
