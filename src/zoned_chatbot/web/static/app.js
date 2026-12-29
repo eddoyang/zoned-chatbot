@@ -2,10 +2,12 @@ const $ = (id) => document.getElementById(id);
 
 let collections = [];
 let documents = [];
+let asking = null; // the collection the current topic is about
 let polling = null; // the timer that checks on uploads
 let shown = null; // the page in the viewer: {document, name, page, last, source}
 let pressed = null; // the source number that opened it
 let opener = null; // where focus returns when the viewer closes
+let earlier = []; // questions a follow-up can refer to, in full. Never answers.
 
 function make(tag, className, text) {
   const el = document.createElement(tag);
@@ -116,6 +118,8 @@ async function openCollection() {
   note("");
   if (!collection) return;
   remember(collection.id);
+  if (collection.id !== asking) newTopic(`Now asking ${collection.name}`);
+  asking = collection.id;
   documents = [];
   $("document-list").replaceChildren(make("p", "", "Loading..."));
   $("upload-list").replaceChildren();
@@ -470,10 +474,25 @@ function pageText(source) {
 
 /* Asking */
 
+function showTopic() {
+  $("topic-note").textContent = earlier.length
+    ? "You can ask a follow-up, such as \u201cwhat about 2025?\u201d"
+    : "Answers come only from your documents.";
+  $("new-topic").hidden = !earlier.length;
+}
+
+// Later questions stop referring to the ones above
+function newTopic(text) {
+  if (earlier.length) $("log").append(make("p", "topic", text));
+  earlier = [];
+  showTopic();
+}
+
 async function askQuestion(event) {
   event.preventDefault();
   const box = $("question");
   const question = box.value.trim();
+  const topic = earlier; // a new topic may start while this one is being answered
   if (!question || $("ask").disabled || !current()) return;
 
   $("welcome").hidden = true;
@@ -493,9 +512,15 @@ async function askQuestion(event) {
         question,
         collection: current()?.id,
         documents: chosen(),
+        earlier: topic.slice(-10),
       }),
     });
     waiting.remove();
+    topic.push(result.question);
+    showTopic();
+    if (result.question !== question) {
+      entry.append(make("p", "quiet full", `Searched for: ${result.question}`));
+    }
     renderAnswer(entry, result);
   } catch (error) {
     waiting.textContent = error.message;
@@ -523,6 +548,11 @@ document.addEventListener("keydown", (event) => {
 $("toggle-documents").addEventListener("click", () => {
   const open = $("documents").classList.toggle("open");
   $("toggle-documents").setAttribute("aria-expanded", open);
+});
+
+$("new-topic").addEventListener("click", () => {
+  newTopic("New topic");
+  $("question").focus();
 });
 
 $("collection").addEventListener("change", openCollection);

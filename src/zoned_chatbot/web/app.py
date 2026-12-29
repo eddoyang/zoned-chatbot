@@ -5,6 +5,7 @@ import tempfile
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Annotated
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
@@ -16,6 +17,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ..config import TOP_K, UPLOADS
 from ..pipelines.ask import Answer, ask
+from ..pipelines.followup import stand_alone
 from ..retrieval.retrieve import retrieve
 from . import library
 from .errors import KNOWN, explain
@@ -63,6 +65,9 @@ class Question(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     collection: int
     documents: list[int] = []  # ids to search; empty means the whole collection
+    # Earlier questions in full, oldest first, to make sense of a follow-up. Answers
+    # are never sent back, so they can't become a source.
+    earlier: list[Annotated[str, Field(max_length=10_000)]] = Field([], max_length=50)
 
 
 class NewCollection(BaseModel):
@@ -245,9 +250,10 @@ def ask_question(body: Question) -> dict:
         if not ids:
             raise HTTPException(409, "Those documents are no longer here.")
 
+    question = stand_alone(question, body.earlier)
     with _ASKING:
         answer = ask(question, retrieve(question, k=TOP_K, doc_ids=ids))
-    return to_json(answer)
+    return {"question": question} | to_json(answer)
 
 
 def main() -> None:

@@ -95,21 +95,24 @@ Then open http://127.0.0.1:8000.
 1. Create a collection and add PDFs to it. They are read in the background, which can take several minutes for a long one.
 2. Ask about the whole collection, or just the documents you tick.
 3. Select a numbered source to see its page with the passage highlighted.
+4. Ask a follow-up such as "what about 2025?". Zoned turns it into a full question, shows you what it searched for, and answers that. **New topic** makes it forget the earlier questions, and so does opening another collection.
+
+Follow-ups only ever use your earlier *questions*. Earlier answers are never sent back, so they can't become a source.
 
 Each collection is searched on its own. The Evaluation collection holds the PDFs ingested from `corpus/`. It can't be changed from the app, so uploads never affect evaluation scores.
 
 If the app stops while a PDF is being read, it starts that one again next time. Uploaded PDFs are kept in `data/uploads/` until you remove them.
 
-There are no accounts, so the app only accepts connections from your own computer. The PDF files stay there too, but their text and your questions are sent to OpenAI for search, and the passages found for each question are sent to Anthropic.
+There are no accounts, so the app only accepts connections from your own computer. The PDF files stay there too, but their text and your questions are sent to OpenAI for search, and your questions and the passages found for them are sent to Anthropic.
 
-Not built yet: scanned PDFs, follow-up questions and saved conversations.
+Not built yet: scanned PDFs and saved conversations.
 
 ### Tests
 ```bash
 uv run pytest
 uv run ruff check .
 ```
-The unit tests cover parsing, chunking, ingestion helpers, retrieval modes, citations, refusals and the app. They don't connect to the database or any API, so placeholder values in `.env` are enough. Database queries and answer quality are not unit tested; `eval/run.py` checks those against the golden set.
+The unit tests cover parsing, chunking, ingestion helpers, retrieval modes, citations, refusals, follow-ups and the app. They don't connect to the database or any API, so placeholder values in `.env` are enough. Database queries and answer quality are not unit tested; `eval/run.py` checks those against the golden set.
 
 CI runs the tests, ruff and a lockfile check on every pull request and every push to `main`.
 

@@ -21,6 +21,9 @@ uv run python eval/run.py phase4/my-run --retrieval-only
 # Use the tricky questions instead
 uv run python eval/run.py phase4/my-tricky-run --golden eval/golden_tricky.jsonl
 
+# Follow-up questions, each with the questions asked before it
+uv run python eval/run.py phase5/my-followups --golden eval/golden_followups.jsonl
+
 # Compare two runs
 uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/phase4/citations-v3.json
 ```

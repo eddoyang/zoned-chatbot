@@ -302,6 +302,25 @@ button.primary:disabled {
   overflow-wrap: anywhere;
 }
 
+.entry .full {
+  margin: -12px 0 16px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.topic {
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+.topic + .entry {
+  padding-top: 32px;
+}
+
 .answer {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -435,6 +454,12 @@ button.primary:disabled {
   margin-top: 8px;
   font-size: 13px;
   color: var(--quiet);
+}
+
+.ask-row .link {
+  margin-right: auto;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 /* Source page */

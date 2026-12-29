@@ -3,7 +3,7 @@
 uv run python eval/run.py NAME                       # full run, saved to eval/runs/
 uv run python eval/run.py phase4/NAME                # the same, in a phase's folder
 uv run python eval/run.py NAME --mode hybrid         # switch off later steps
-uv run python eval/run.py NAME --retrieval-only      # skip Claude: quick and nearly free
+uv run python eval/run.py NAME --retrieval-only      # skip answers: quick, nearly free
 uv run python eval/run.py NAME --golden FILE         # use another golden set
 uv run python eval/run.py --compare OLD.json NEW.json
 
@@ -19,6 +19,7 @@ from pathlib import Path
 
 from zoned_chatbot import config
 from zoned_chatbot.pipelines.ask import ask
+from zoned_chatbot.pipelines.followup import stand_alone
 from zoned_chatbot.retrieval.retrieve import MODES, retrieve
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +29,7 @@ SETTINGS = (
     "EMBED_MODEL",
     "ANSWER_MODEL",
     "CHECK_MODEL",
+    "REWRITE_MODEL",
     "MIN_RERANK",
     "RERANK_MODEL",
     "CHUNK_TOKENS",
@@ -88,6 +90,9 @@ def summarize(path: Path) -> None:
             print(f"  {name:<22} {sum(found)}/{len(found)}")
 
     rows = json.loads(path.read_text())["results"]
+    for r in rows:
+        if "searched_for" in r:
+            print(f"  {r['id']}: {r['question']!r} -> {r['searched_for']!r}")
     if "refused" not in rows[0]:
         return
 
@@ -153,7 +158,10 @@ def run(name: str, mode: str, retrieval_only: bool, source: Path) -> None:
         }
 
         try:
-            hits = retrieve(r["question"], mode=mode)
+            question = stand_alone(r["question"], r.get("earlier", []))
+            if r.get("earlier"):
+                rec["earlier"], rec["searched_for"] = r["earlier"], question
+            hits = retrieve(question, mode=mode)
             rec["hits"] = [
                 {
                     "doc": h["filename"],
@@ -168,7 +176,7 @@ def run(name: str, mode: str, retrieval_only: bool, source: Path) -> None:
                 for h in hits
             ]
             if not retrieval_only:
-                answer = ask(r["question"], hits)
+                answer = ask(question, hits)
                 rec["answer"] = answer.text
                 rec["refused"] = answer.refused
                 rec["raw"] = answer.raw

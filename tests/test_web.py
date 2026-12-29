@@ -133,6 +133,21 @@ def test_search_stays_inside_the_collection(client, monkeypatch):
     assert len(seen) == 2
 
 
+def test_follow_up_is_searched_and_answered_in_full(client, monkeypatch):
+    full = "How much leave do part-time staff get?"
+    seen = []
+    monkeypatch.setattr(
+        web, "stand_alone", lambda q, earlier: seen.append(earlier) or full
+    )
+    monkeypatch.setattr(web, "retrieve", lambda q, k, doc_ids: seen.append(q) or [HIT])
+    monkeypatch.setattr(
+        web, "ask", lambda q, hits: seen.append(q) or Answer(hits, refused=True)
+    )
+    body = {"question": "And part-time?", "collection": 1, "earlier": ["Leave?"]}
+    assert client.post("/api/ask", json=body).json()["question"] == full
+    assert seen == [["Leave?"], full, full]
+
+
 @pytest.mark.parametrize("question", ["", "   ", "x" * 2001])
 def test_empty_or_huge_questions_are_rejected(client, question):
     body = {"question": question, "collection": 1}

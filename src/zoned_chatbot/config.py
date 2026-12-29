@@ -23,6 +23,8 @@ RERANK_POOL = 30  # fused candidates handed to the reranker
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
 ANSWER_MODEL = "claude-sonnet-5"
 CHECK_MODEL = "claude-haiku-5-5"  # judges whether each citation supports its claim
+REWRITE_MODEL = "claude-haiku-5-5"  # turns follow-ups into full questions
+EARLIER_QUESTIONS = 5  # how far back a follow-up can refer
 
 # Refuse without asking Claude when even the best chunk scores below this. Kept low
 # on purpose: the weakest answerable question in Phase 3 scored 0.36, and refusal
