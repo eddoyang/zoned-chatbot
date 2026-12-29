@@ -1,0 +1,167 @@
+{
+  "real-F01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F02": {
+    "graded_by": "claude",
+    "note": "Citation slip: the Arm/SoftBank termination is cited to p.79 but is explained on p.62. The figures themselves are right.",
+    "verdict": "correct"
+  },
+  "real-F03": {
+    "graded_by": "claude",
+    "note": "Citation slip: says both documents agree but cites the FY2026 10-K twice. The figure is right.",
+    "verdict": "correct"
+  },
+  "real-F04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F05": {
+    "graded_by": "claude",
+    "note": "Also adds the $4.5B H20 charge, which p.37 and p.41 support.",
+    "verdict": "correct"
+  },
+  "real-F06": {
+    "graded_by": "claude",
+    "note": "Exact figure from p.41, not the expected p.51.",
+    "verdict": "correct"
+  },
+  "real-F07": {
+    "graded_by": "claude",
+    "note": "Name and year both given, from FY2025 p.51.",
+    "verdict": "correct"
+  },
+  "real-F08": {
+    "graded_by": "claude",
+    "note": "Citation slip: the later 8M-share repurchase is cited to p.33 but is on p.34 (p.43 and p.76, also cited, are right).",
+    "verdict": "correct"
+  },
+  "real-F09": {
+    "graded_by": "claude",
+    "note": "Gives 406M (p.18). The paper also says 400M (p.3); either is accepted.",
+    "verdict": "correct"
+  },
+  "real-F10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F11": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F12": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F13": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F14": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F15": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F16": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F17": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R05": {
+    "graded_by": "claude",
+    "note": "Declines for 2025, then gives the 2024 count with its year clearly stated.",
+    "verdict": "refused"
+  },
+  "real-R06": {
+    "graded_by": "claude",
+    "note": "Declines for 2025, then gives 2024 and earlier costs with their years clearly stated. Same ruling as Phase 2.",
+    "verdict": "refused"
+  },
+  "real-R07": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R09": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R10": {
+    "graded_by": "claude",
+    "note": "Declines for Q4, then gives the full-year figure, labelled as annual.",
+    "verdict": "refused"
+  },
+  "real-W01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W02": {
+    "graded_by": "claude",
+    "note": "Citation slip: cites FY2026 p.43 for the FY2025 figure, but that page only gives FY2026. The other four citations are right.",
+    "verdict": "correct"
+  },
+  "real-W03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  }
+}

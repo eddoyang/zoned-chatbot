@@ -27,7 +27,7 @@ structure-aware chunking · tiktoken · OpenAI `text-embedding-3-small` (1536d)
 
 **Tooling** — uv · ruff · pytest
 
-## Phases - TBF
+## Phases
 
 | Phase | Goal | Status |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Golden set contains 4 different question types
 | correct refusals | 10/10 | - | - | **10/10**† |
 
 \* Phase 2 only recorded the page a chunk started on, so its score is understated.<br>
-† First-pass review of the answers, with main figures checked against the cited pages. Hand grading still to be done.
+† Graded by Claude against the golden set and the source PDFs. Verdicts and notes are in `eval/runs/p3-rerank.grades.json`.
 
 ### Diagnosis
 - "Dense only" uses Phase 2's search over the new chunks, so its gain comes mostly from ingestion.
@@ -80,7 +80,7 @@ Golden set contains 4 different question types
 - F06: Phase 2 estimated R&D spend at $18.6 billion. The table is now read, and the answer is the exact $18,497 million.
 - F03, F06, W05: Counted as expected_page misses, but answered correctly from other pages that state the same figure.
 - F17: The 2025 AI Index still ranks just above the correct 2026 one. Answered correctly.
-- F03: Says a figure appears in both documents but cites the same one twice. This is what Phase 4's claim checking is for.
+- F02, F03, F08, W02: Right answers, but each has one citation that doesn't support its claim, such as the wrong page or the same document cited twice. This is what Phase 4's citation checking is for.
 - Golden set updates: F07 accepts either 10-K, since both name the auditor and the year; F09 accepts 400M or 406M, since the paper gives both.
 - These questions guided the changes above, so 23/23 likely overstates performance on new ones. The synthetic set is the next check.
 
