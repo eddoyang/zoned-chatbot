@@ -40,8 +40,8 @@ against its source
 | 1 | Skeleton: input one PDF, output one answer, a real schema | Done |
 | 2 | Multi-document retrieval, idempotent ingestion, attribution | Done |
 | 3 | Table-aware ingestion, hybrid search, reranking, chunk context | Done |
-| 4 | Verified citations and reliable refusal | In progress |
-| 5 | App: upload PDFs, chat, click a citation to see its source | Planned |
+| 4 | Verified citations and reliable refusal | Done |
+| 5 | App: upload PDFs, chat, click a citation to see its source | Next |
 
 
 ## Corpora
@@ -54,33 +54,38 @@ Golden set contains 4 different question types
 - **refusal**: Questions that currently can _not_ be answered from sources in the corpora, and should be refused.
 - **expected_fail**: Questions that the RAG system is currently unable to answer due to current limited parsing capabilities; Currently excluded in evaluations.
 
-## Phase 4 (in progress)
+## Phase 4
 
 ### How an answer is checked
 1. **Refuse early.** If even the best chunk scores near zero with the reranker, Zoned refuses without asking Claude.
-2. **Cite real text.** Claude points at a passage instead of typing a file and page. The quote and page are then looked up in the stored text, so they can't be made up.
+2. **Cite real text.** Claude points at a passage instead of typing a file and page. The quote and page are then looked up in the stored text, so they can't be made up. An answer with no citations gets one more try, then is never shown.
 3. **Check each claim.** A second model judges whether the cited source supports the claim. Anything unsupported or uncited is marked `[unverified]`, with the reason.
 4. **Refuse clearly.** If the documents don't answer the question, Zoned says so and shows the closest passages it found.
 
 `eval/run.py` now also counts refusals, cited claims and supported claims. `eval/golden_tricky.jsonl` adds false premises, a calculation and questions that need outside knowledge.
 
-### First results
-33 golden-set questions, with the four citation errors from Phase 3 in mind.
+### Results
+33 golden-set questions. v1 is the first version, v3 the final one.
 
-| Metric | Phase 3 | Phase 4 |
-| --- | --- | --- |
-| answered correctly | 23/23 | **23/23** |
-| correct refusals | 10/10 | **10/10** |
-| wrongly refused | 0/23 | **0/23** |
-| answers with a wrong citation | 4 | **0** |
-| claims marked supported | - | **34/40** |
+| Metric | Phase 3 | v1 | v3 |
+| --- | --- | --- | --- |
+| answered correctly | 23/23 | 23/23 | **23/23** |
+| correct refusals | 10/10 | 10/10 | **10/10**\* |
+| wrongly refused | 0/23 | 0/23 | **0/23** |
+| answers with a wrong citation | 4 | 0 | **0** |
+| claims marked supported | - | 34/40 | **41/41** |
 
-Graded by Claude against the PDFs. Notes are in `eval/runs/phase4/citations.grades.json`.
+\* 9 are clear refusals. R05 says there is no 2025 figure, then gives the 2024 one.<br>
+Graded by Claude against the PDFs. Notes are in `eval/runs/phase4/citations-v3.grades.json`.
 
-- The six unverified claims are all true. Five repeat something the answer also cites; F01 adds figures from the same table row it cites.
-- On the tricky set, all four outside-knowledge questions were declined and two of three false premises were corrected. The third was refused instead (F03).
-- The employee comparison (F04) found only one of the two years, and said so. Questions that need two separate facts are a known gap.
-- Fixes for the unverified repeats and the F03 refusal are in, but not scored yet.
+### Diagnosis
+- v1 marked six true claims as unverified, mostly because Claude stated a fact before citing it. A citation now counts for its whole sentence, and for an uncited sentence beside it if the checker finds the support there.
+- v2 hid a correct answer (F15) because Claude forgot to cite it. Asking once more fixed that, and rescued F15 and F17 in v3.
+- v2 also offered related figures instead of refusing on four questions. Putting the refusal rule first fixed three of them.
+- Tricky set, v3: all four outside-knowledge questions refused, and all three false premises corrected.
+- F04 in the tricky set compares two years, but search only finds one, so Zoned refuses. Questions that need two separate facts are a known gap.
+- A supported verdict comes from a model, so it can be wrong. It is a second check, not proof.
+- These questions guided the changes above. The final evaluation will use a new corpus.
 
 ## Phase 3
 

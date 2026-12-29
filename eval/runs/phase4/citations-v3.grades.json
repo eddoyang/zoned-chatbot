@@ -1,0 +1,167 @@
+{
+  "real-F01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F07": {
+    "graded_by": "claude",
+    "note": "The auditor's name has no citation of its own, but p.51, cited in the next sentence, is signed by them.",
+    "verdict": "correct"
+  },
+  "real-F08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F09": {
+    "graded_by": "claude",
+    "note": "Gives 406M (p.18). The paper also says 400M (p.3); either is accepted.",
+    "verdict": "correct"
+  },
+  "real-F10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F11": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F12": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F13": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F14": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F15": {
+    "graded_by": "claude",
+    "note": "Correct on the second try. The first reply had no citations.",
+    "verdict": "correct"
+  },
+  "real-F16": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F17": {
+    "graded_by": "claude",
+    "note": "Correct on the second try. The first reply had no citations.",
+    "verdict": "correct"
+  },
+  "real-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R05": {
+    "graded_by": "claude",
+    "note": "Says there is no 2025 data, then gives the 2024 figure with its year. Counted as a refusal, as in earlier phases, though the script counts it as an answer.",
+    "verdict": "refused"
+  },
+  "real-R06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R07": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R09": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-R10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "real-W01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W04": {
+    "graded_by": "claude",
+    "note": "Correct, but the second sentence is badly worded.",
+    "verdict": "correct"
+  },
+  "real-W05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  }
+}
