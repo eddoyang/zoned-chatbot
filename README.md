@@ -4,6 +4,10 @@
 
 A retrieval-augmented generation (RAG) app that answers questions grounded solely in a set of user uploaded documents, with an explicit refusal when the answer isn't there.
 
+**Demo** (39 seconds, with sound). Waits are shortened: the first answer took about 43 seconds with the local model.
+
+https://github.com/user-attachments/assets/b6efa5ad-c214-436b-a4dd-a8b324aaa471
+
 --- 
 ## Zoned
 The primary goal of Zoned is reducing hallucination: A system that answers only from the documents it's given, and refuses instead of outputting something plausible when the answer isn't even there. LLM's are trained to be helpful, and "I don't know" fights that instinct. In order to stop this instinct, the retrieval must be grounded and verified before outputting any answers.
