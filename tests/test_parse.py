@@ -1,6 +1,6 @@
 from docling_core.types.doc import DoclingDocument, TableCell, TableData
 
-from zoned_chatbot.parse import ParsedDoc, from_docling, page_at
+from zoned_chatbot.ingestion.parse import ParsedDoc, from_docling, page_at
 
 
 def test_paragraph_across_a_page_break_maps_to_both_pages(parsed):

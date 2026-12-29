@@ -1,6 +1,6 @@
 import pytest
 
-from zoned_chatbot.ingest import Result, readable_title, summarize
+from zoned_chatbot.pipelines.ingest import Result, readable_title, summarize
 
 
 @pytest.mark.parametrize(

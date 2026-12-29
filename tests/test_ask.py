@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 
-from zoned_chatbot import ask as ask_module
-from zoned_chatbot.ask import ask, mark_pages
+from zoned_chatbot.pipelines import ask as ask_module
+from zoned_chatbot.pipelines.ask import ask, mark_pages
 
 
 def test_page_markers_go_where_the_page_begins():

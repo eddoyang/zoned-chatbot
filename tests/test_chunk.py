@@ -1,6 +1,6 @@
-from zoned_chatbot.chunk import _tokens, chunk
 from zoned_chatbot.config import CHUNK_OVERLAP, CHUNK_TOKENS
-from zoned_chatbot.parse import Block, ParsedDoc, page_at
+from zoned_chatbot.ingestion.chunk import _tokens, chunk
+from zoned_chatbot.ingestion.parse import Block, ParsedDoc, page_at
 
 
 def make_doc(*parts: tuple[str, str]) -> ParsedDoc:

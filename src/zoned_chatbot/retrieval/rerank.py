@@ -3,7 +3,7 @@ from functools import lru_cache
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from .config import RERANK_MODEL
+from ..config import RERANK_MODEL
 
 MAX_TOKENS = 1536  # question + context + an 800-token chunk, with room to spare
 BATCH = 8

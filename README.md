@@ -203,7 +203,7 @@ uv sync
 uv run alembic upgrade head
 
 # 4. Ingest a folder of documents
-uv run python -m zoned_chatbot.ingest corpus
+uv run python -m zoned_chatbot.pipelines.ingest corpus
 
 # 5. Ask a question
 uv run zoned-chatbot "What generator model does RAG use?"
@@ -219,7 +219,7 @@ It gets its own database, so the two corpora never mix. Results here are not an 
 docker compose exec db createdb -U zoned zoned_gen
 export DATABASE_URL=postgresql://zoned:zoned@localhost:5433/zoned_gen
 uv run alembic upgrade head
-uv run python -m zoned_chatbot.ingest corpus_gen
+uv run python -m zoned_chatbot.pipelines.ingest corpus_gen
 uv run python eval/run.py debug/gen --golden eval_gen/golden_set.jsonl
 unset DATABASE_URL        # back to the real corpus
 ```

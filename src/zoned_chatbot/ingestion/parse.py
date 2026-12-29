@@ -9,7 +9,7 @@ from docling.document_converter import DocumentConverter, PdfFormatOption
 from docling_core.types.doc import DoclingDocument, SectionHeaderItem, TableItem
 from docling_core.types.doc.document import TextItem
 
-from .config import PARSE_CACHE
+from ..config import PARSE_CACHE
 
 
 @dataclass
