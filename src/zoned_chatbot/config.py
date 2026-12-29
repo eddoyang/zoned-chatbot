@@ -7,8 +7,21 @@ ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
 
 DATABASE_URL = os.environ["DATABASE_URL"]
-EMBED_MODEL = "text-embedding-3-small"
-EMBED_DIM = 1536
+
+# Vector size of each embedding model. Vectors from different models can't be compared,
+# so each model needs its own database: change EMBED_MODEL and DATABASE_URL together.
+EMBED_DIMS = {
+    "text-embedding-3-small": 1536,  # OpenAI
+    "qwen3-embedding:0.6b": 1024,  # the rest run on this computer, in Ollama
+    "embeddinggemma": 768,
+}
+EMBED_MODEL = os.environ.get("EMBED_MODEL", "text-embedding-3-small")
+if EMBED_MODEL not in EMBED_DIMS:
+    raise ValueError(f"EMBED_MODEL must be one of {', '.join(EMBED_DIMS)}")
+EMBED_DIM = EMBED_DIMS[EMBED_MODEL]
+EMBED_LOCAL = EMBED_MODEL != "text-embedding-3-small"
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434/v1")
+
 CORPUS_ROOT = ROOT / "corpus"
 PARSE_CACHE = ROOT / "data/parsed"
 UPLOADS = ROOT / "data/uploads"  # one folder per collection, named by its id

@@ -101,6 +101,18 @@ If the app stops while a PDF is being read, it starts that one again next time. 
 
 There are no accounts, so the app only accepts connections from your own computer. The PDF files stay there too, but their text and your questions are sent to OpenAI for search, and your questions and the passages found for them are sent to Anthropic.
 
+### Local search model (in progress)
+Search can use a model running on your computer in [Ollama](https://ollama.com) instead of OpenAI. Answers and claim checks still use Claude. Each search model needs its own database, because their vectors can't be compared.
+```bash
+ollama pull qwen3-embedding:0.6b
+docker compose exec db createdb -U zoned zoned_local
+export EMBED_MODEL=qwen3-embedding:0.6b
+export DATABASE_URL=postgresql://zoned:zoned@localhost:5433/zoned_local
+uv run alembic upgrade head
+uv run python -m zoned_chatbot.pipelines.ingest corpus
+unset EMBED_MODEL DATABASE_URL        # back to OpenAI
+```
+
 ### Known limits
 - Scanned PDFs are refused, because there is no text to read. In charts, only the text is read, not the lines or bars.
 - Questions that need two separate facts, such as comparing two years, can fail because one search may not find both.
