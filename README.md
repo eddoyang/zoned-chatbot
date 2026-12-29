@@ -35,9 +35,9 @@ against its source
 
 ## How it works
 
-![Adding a PDF: it is read, split into passages and stored. Asking a question: Zoned searches the stored passages, ranks them, answers and checks the answer, ending in either a cited answer or "Not in your documents".](images/workflow.svg)
+![Adding a PDF: read the text, split it into passages, store them. Asking a question: search the passages, rank them, write an answer, check its claims, show the cited answer.](images/workflow.svg)
 
-Reading and ranking happen on your computer. OpenAI's embeddings power the search, and Claude writes and checks the answers.
+Reading and ranking happen on your computer. OpenAI's embeddings power the search, and Claude writes and checks the answers. If your documents don't have the answer, Zoned says so instead.
 
 ### How an answer is checked
 1. **Complete the question.** A follow-up such as "what about 2025?" is rewritten in full, using only your earlier questions, and the app shows what it searched for.
