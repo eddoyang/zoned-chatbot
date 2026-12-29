@@ -1,3 +1,4 @@
+import time
 from pathlib import Path
 
 import psycopg
@@ -7,6 +8,8 @@ from fastapi.testclient import TestClient
 from zoned_chatbot.grounding.cite import Citation
 from zoned_chatbot.pipelines.ask import Answer, Segment
 from zoned_chatbot.web import app as web
+from zoned_chatbot.web import library
+from zoned_chatbot.web.library import Uploads, safe_name
 from zoned_chatbot.web.pages import locate
 
 PDFS = Path(__file__).resolve().parents[1] / "corpus_gen"
@@ -19,14 +22,51 @@ def page_with(quote: str) -> int:
     return next(n for n in range(1, 30) if locate(HANDBOOK, n, quote))
 
 
+DOC = {
+    "id": 5,
+    "filename": HANDBOOK.name,
+    "page_count": 9,
+    "content_hash": "abc",
+    "collection_id": 1,
+    "locked": True,
+}
+COLLECTIONS = {
+    1: {"id": 1, "name": "Evaluation", "locked": True},
+    2: {"id": 2, "name": "Work", "locked": False},
+}
+
+
 @pytest.fixture
-def client(monkeypatch):
+def client(monkeypatch, tmp_path):
     """The app without its database, reranker or Claude."""
-    row = {"id": 5, "filename": HANDBOOK.name, "page_count": 9}
-    monkeypatch.setattr(web, "CORPUS_ROOT", PDFS)
-    monkeypatch.setattr(web, "_query", lambda sql, params=None: [row])
+
+    def query(sql, params=None):
+        if "FROM collections WHERE id" in sql:
+            found = COLLECTIONS.get(params["id"])
+            return [found] if found else []
+        if sql == library.SQL_DOCUMENTS:
+            return [DOC] if params["collection"] == 1 else []
+        if sql == library.SQL_FIND:
+            return [DOC] if 5 in params["ids"] else []
+        return []
+
+    monkeypatch.setattr(library, "query", query)
+    monkeypatch.setattr(library, "CORPUS_ROOT", PDFS)
+    monkeypatch.setattr(library, "UPLOADS", tmp_path)
+    monkeypatch.setattr(web, "UPLOADS", tmp_path)
+    monkeypatch.setattr(web, "uploads", Uploads())
+    monkeypatch.setattr(library, "uploads", web.uploads)
     monkeypatch.setattr(web, "retrieve", lambda question, k, doc_ids: [HIT])
     return TestClient(web.app, base_url="http://localhost")
+
+
+def send(client, content: bytes, name="report.pdf", place=2, kind="application/pdf"):
+    return client.post(
+        f"/api/collections/{place}/documents",
+        params={"name": name},
+        content=content,
+        headers={"content-type": kind},
+    )
 
 
 def test_page_and_its_files_load(client):
@@ -36,8 +76,12 @@ def test_page_and_its_files_load(client):
 
 
 def test_documents_are_listed_by_name(client):
-    expected = [{"id": 5, "name": "01_employee_handbook", "pages": 9}]
-    assert client.get("/api/documents").json() == expected
+    result = client.get("/api/collections/1/documents").json()
+    assert result == {
+        "documents": [{"id": 5, "name": "01_employee_handbook", "pages": 9}],
+        "uploads": [],
+    }
+    assert client.get("/api/collections/99/documents").status_code == 404
 
 
 def test_answer_links_each_part_to_its_source(client, monkeypatch):
@@ -49,7 +93,9 @@ def test_answer_links_each_part_to_its_source(client, monkeypatch):
     ]
     monkeypatch.setattr(web, "ask", lambda q, hits: Answer(hits, segments))
 
-    result = client.post("/api/ask", json={"question": "How much leave?"}).json()
+    result = client.post(
+        "/api/ask", json={"question": "How much leave?", "collection": 1}
+    ).json()
 
     assert not result["refused"]
     assert [p["sources"] for p in result["parts"]] == [[1], []]
@@ -61,34 +107,44 @@ def test_answer_links_each_part_to_its_source(client, monkeypatch):
 
 def test_refusal_offers_the_closest_pages(client, monkeypatch):
     monkeypatch.setattr(web, "ask", lambda q, hits: Answer(hits, refused=True))
-    result = client.post("/api/ask", json={"question": "Capital of France?"}).json()
+    body = {"question": "Capital of France?", "collection": 1}
+    result = client.post("/api/ask", json=body).json()
     assert result["refused"]
     assert result["closest"] == [
-        {"document": 5, "name": "01_employee_handbook", "page": 1}
+        {"document": 5, "name": "01_employee_handbook", "page": 1, "last": 9}
     ]
 
 
-def test_chosen_documents_limit_the_search(client, monkeypatch):
+def test_search_stays_inside_the_collection(client, monkeypatch):
     seen = []
-    monkeypatch.setattr(web, "ask", lambda q, hits: Answer(hits, refused=True))
+    monkeypatch.setattr(web, "ask", lambda q, hits: Answer([], refused=True))
     monkeypatch.setattr(web, "retrieve", lambda q, k, doc_ids: seen.append(doc_ids))
-    monkeypatch.setattr(web, "to_json", lambda answer: {})
-    client.post("/api/ask", json={"question": "Leave?", "documents": [5]})
-    client.post("/api/ask", json={"question": "Leave?"})
-    assert seen == [[5], None]
+
+    def ask(collection, documents=()):
+        body = {"question": "Leave?", "collection": collection}
+        return client.post("/api/ask", json=body | {"documents": [*documents]})
+
+    assert ask(1).status_code == 200
+    assert ask(1, [5, 77]).status_code == 200
+    assert seen == [[5], [5]]
+    assert ask(1, [77]).status_code == 409  # someone else's document
+    assert ask(2).status_code == 409  # nothing in it yet
+    assert ask(99).status_code == 404
+    assert len(seen) == 2
 
 
 @pytest.mark.parametrize("question", ["", "   ", "x" * 2001])
 def test_empty_or_huge_questions_are_rejected(client, question):
-    assert client.post("/api/ask", json={"question": question}).status_code == 422
+    body = {"question": question, "collection": 1}
+    assert client.post("/api/ask", json=body).status_code == 422
 
 
 def test_stopped_database_gives_a_useful_message(client, monkeypatch):
     def stopped(*args, **kwargs):
         raise psycopg.OperationalError("connection refused")
 
-    monkeypatch.setattr(web, "_query", stopped)
-    response = client.get("/api/documents")
+    monkeypatch.setattr(library, "query", stopped)
+    response = client.get("/api/collections")
     assert response.status_code == 503
     assert "database is not running" in response.json()["detail"]
     assert "refused" not in response.text
@@ -102,9 +158,10 @@ def test_page_image(client):
     assert client.get("/api/documents/5/pages/0").status_code == 404
 
 
-def test_files_outside_the_corpus_are_never_served(client, monkeypatch):
-    row = {"filename": "../pyproject.toml"}
-    monkeypatch.setattr(web, "_query", lambda sql, params=None: [row])
+@pytest.mark.parametrize("locked", [True, False])
+def test_files_outside_their_folder_are_never_served(client, monkeypatch, locked):
+    doc = DOC | {"filename": "../pyproject.toml", "locked": locked}
+    monkeypatch.setattr(library, "query", lambda sql, params=None: [doc])
     assert client.get("/api/documents/5/pages/1").status_code == 404
 
 
@@ -127,3 +184,89 @@ def test_quotes_are_tidied_for_reading():
     assert web._readable("| Revenue | $ 215,938 |  | 65 % |") == (
         "Revenue   $ 215,938   65 %"
     )
+
+
+def test_upload_is_saved_and_queued(client, tmp_path):
+    response = send(client, HANDBOOK.read_bytes(), name="My report.pdf")
+    assert response.status_code == 202
+    assert (tmp_path / "2" / "My report.pdf").read_bytes() == HANDBOOK.read_bytes()
+    [waiting] = client.get("/api/collections/2/documents").json()["uploads"]
+    assert (waiting["name"], waiting["state"]) == ("My report", "waiting")
+    assert send(client, HANDBOOK.read_bytes(), "My report.pdf").status_code == 409
+
+
+def test_unusable_files_are_refused_and_leave_nothing_behind(client, tmp_path):
+    scan = PDFS / "deferred/09_scanned_calibration_certificates.pdf"
+    assert "no readable text" in send(client, scan.read_bytes()).json()["detail"]
+    assert "can't be opened" in send(client, b"not a pdf").json()["detail"]
+    assert send(client, b"", kind="text/plain").status_code == 415
+    assert not [p for p in tmp_path.rglob("*") if p.is_file()]
+
+
+def test_huge_uploads_are_refused(client, monkeypatch, tmp_path):
+    monkeypatch.setattr(web, "MAX_UPLOAD", 10)
+    assert send(client, HANDBOOK.read_bytes()).status_code == 413
+    assert not [p for p in tmp_path.rglob("*") if p.is_file()]
+
+
+def test_evaluation_set_cannot_be_changed_from_the_app(client):
+    assert send(client, HANDBOOK.read_bytes(), place=1).status_code == 403
+    assert client.delete("/api/documents/5").status_code == 403
+    assert client.delete("/api/collections/1").status_code == 403
+    assert HANDBOOK.exists()
+
+
+@pytest.mark.parametrize(
+    ("given", "saved"),
+    [
+        ("report.pdf", "report.pdf"),
+        ("../../etc/passwd", "passwd.pdf"),
+        ("C:\\files\\Plan (final).PDF", "Plan (final).pdf"),
+        ("..pdf", "document.pdf"),
+        (".hidden.pdf", "hidden.pdf"),
+        ("a:b*c?.pdf", "a_b_c_.pdf"),
+        ("r\u00e9sum\u00e9.pdf", "r\u00e9sum\u00e9.pdf"),
+    ],
+)
+def test_file_names_are_made_safe(given, saved):
+    assert safe_name(given) == saved
+
+
+def wait_until(done) -> None:
+    end = time.monotonic() + 5
+    while not done():
+        assert time.monotonic() < end, "timed out"
+        time.sleep(0.01)
+
+
+def test_failed_reads_are_reported_and_the_queue_carries_on(client, monkeypatch):
+    replies = {"bad": "This one failed.", "good": ""}
+    monkeypatch.setattr(web.uploads, "_read", lambda item: replies[item.path.stem])
+    send(client, HANDBOOK.read_bytes(), "bad.pdf")
+    send(client, HANDBOOK.read_bytes(), "good.pdf")
+    web.uploads.start()
+
+    def listed():
+        return client.get("/api/collections/2/documents").json()["uploads"]
+
+    wait_until(lambda: [u["state"] for u in listed()] == ["failed"])
+    [failed] = listed()
+    assert (failed["name"], failed["message"]) == ("bad", "This one failed.")
+    client.delete(f"/api/uploads/{failed['id']}")
+    assert listed() == []
+
+
+def test_unfinished_uploads_are_picked_up_again(client, monkeypatch, tmp_path):
+    for place, name in (("2", "waiting.pdf"), ("2", "done.pdf"), ("9", "orphan.pdf")):
+        (tmp_path / place).mkdir(exist_ok=True)
+        (tmp_path / place / name).write_bytes(b"")
+
+    def query(sql, params=None):
+        if "FROM documents" in sql:
+            return [{"collection_id": 2, "filename": "done.pdf"}]
+        return [{"id": 2}]
+
+    monkeypatch.setattr(library, "query", query)
+    web.uploads.resume()
+    assert [u["name"] for u in web.uploads.list(2)] == ["waiting"]
+    assert web.uploads.list(9) == []

@@ -123,6 +123,107 @@ button.primary:disabled {
   overflow-y: auto;
 }
 
+.documents h2 {
+  margin-top: 24px;
+}
+
+.label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pick {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pick select {
+  flex: 1;
+  min-width: 0;
+}
+
+.documents select,
+.documents input[type="text"] {
+  width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+}
+
+#new-form {
+  margin-top: 16px;
+}
+
+#new-form input {
+  margin-top: 8px;
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#library-note {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+#library-note:empty {
+  display: none;
+}
+
+#editing {
+  margin-top: 24px;
+}
+
+.danger-zone {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.row .link {
+  margin: 0 0 0 26px;
+  font-size: 13px;
+}
+
+.confirm p {
+  margin: 4px 0 0;
+  color: var(--ink);
+}
+
+.row .confirm {
+  margin-left: 26px;
+}
+
+.upload {
+  margin-top: 16px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.upload small {
+  display: block;
+  font-size: 13px;
+  color: var(--quiet);
+}
+
+.upload.failed small {
+  color: var(--doubt);
+}
+
+.upload .link {
+  font-size: 13px;
+}
+
 .document {
   display: grid;
   grid-template-columns: 16px 1fr;
@@ -432,7 +533,7 @@ button.primary:disabled {
     display: block;
   }
 
-  .documents h2 {
+  .documents .label:first-child {
     margin-top: 16px;
   }
 

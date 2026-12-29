@@ -9,7 +9,7 @@ from docling.document_converter import DocumentConverter, PdfFormatOption
 from docling_core.types.doc import DoclingDocument, SectionHeaderItem, TableItem
 from docling_core.types.doc.document import TextItem
 
-from ..config import PARSE_CACHE
+from .cache import cache_file
 
 
 @dataclass
@@ -42,8 +42,7 @@ def _converter() -> DocumentConverter:
 
 def _load(path: Path) -> DoclingDocument:
     """Docling is slow, so keep its output. Delete data/parsed to parse afresh."""
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    cached = PARSE_CACHE / f"{digest}.json"
+    cached = cache_file(hashlib.sha256(path.read_bytes()).hexdigest())
 
     if cached.exists():
         return DoclingDocument.load_from_json(cached)
@@ -51,7 +50,7 @@ def _load(path: Path) -> DoclingDocument:
     doc = _converter().convert(str(path)).document
 
     # Write then rename, so an interrupted save never looks like a good one.
-    PARSE_CACHE.mkdir(parents=True, exist_ok=True)
+    cached.parent.mkdir(parents=True, exist_ok=True)
     tmp = cached.with_suffix(".tmp")
     doc.save_as_json(tmp)
     tmp.replace(cached)

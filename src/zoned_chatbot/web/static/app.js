@@ -1,7 +1,9 @@
 const $ = (id) => document.getElementById(id);
 
+let collections = [];
 let documents = [];
-let shown = null; // the page in the viewer: {document, name, page, source}
+let polling = null; // the timer that checks on uploads
+let shown = null; // the page in the viewer: {document, name, page, last, source}
 let pressed = null; // the source number that opened it
 let opener = null; // where focus returns when the viewer closes
 
@@ -26,10 +28,139 @@ async function request(url, options) {
   } catch {
     throw new Error("The app is not running. Start it in the terminal, then try again.");
   }
+  if (response.status === 204) return null;
   if (response.ok) return response.json();
   const body = await response.json().catch(() => ({}));
   const known = typeof body.detail === "string";
   throw new Error(known ? body.detail : "That didn't work. Try again.");
+}
+
+// A button that asks "are you sure" in place before doing anything
+function removal(className, label, question, action) {
+  const holder = make("div");
+  const ask = button(className, label, () => {
+    const sure = button("", label, async () => {
+      sure.disabled = true;
+      try {
+        await action();
+      } catch (error) {
+        holder.replaceChildren(ask);
+        note(error.message);
+      }
+    });
+    const cancel = button("", "Cancel", () => {
+      holder.replaceChildren(ask);
+      ask.focus();
+    });
+    const pair = make("div", "pair");
+    pair.append(sure, cancel);
+    const box = make("div", "confirm");
+    box.append(make("p", "", question), pair);
+    holder.replaceChildren(box);
+    cancel.focus();
+  });
+  holder.append(ask);
+  return holder;
+}
+
+function note(text) {
+  $("library-note").textContent = text;
+}
+
+/* Collections */
+
+const current = () => collections.find((c) => c.id === Number($("collection").value));
+
+function remember(id) {
+  try {
+    localStorage.setItem("collection", id);
+  } catch {
+    // Private windows may not allow it. The app works without.
+  }
+}
+
+function remembered() {
+  try {
+    return Number(localStorage.getItem("collection"));
+  } catch {
+    return 0;
+  }
+}
+
+async function loadCollections(wanted) {
+  try {
+    collections = await request("/api/collections");
+  } catch (error) {
+    $("document-list").replaceChildren(
+      make("p", "", error.message),
+      button("link", "Try again", () => loadCollections(wanted))
+    );
+    return;
+  }
+  const options = collections.map((c) => {
+    const option = make("option", "", c.name);
+    option.value = c.id;
+    return option;
+  });
+  $("collection").replaceChildren(...options);
+
+  const pick = [wanted, remembered()].find((id) => collections.some((c) => c.id === id));
+  // With nothing remembered, open one that has something in it
+  const full = collections.find((c) => c.documents > 0) ?? collections[0];
+  $("collection").value = pick ?? full?.id;
+  await openCollection();
+}
+
+async function openCollection() {
+  const collection = current();
+  note("");
+  if (!collection) return;
+  remember(collection.id);
+  documents = [];
+  $("document-list").replaceChildren(make("p", "", "Loading..."));
+  $("upload-list").replaceChildren();
+  $("editing").hidden = collection.locked;
+  $("delete-collection").replaceChildren(
+    removal(
+      "link",
+      "Delete collection",
+      `Delete ${collection.name} and every document in it?`,
+      async () => {
+        await request(`/api/collections/${collection.id}`, { method: "DELETE" });
+        await loadCollections();
+      }
+    )
+  );
+  await loadDocuments();
+}
+
+async function createCollection(event) {
+  event.preventDefault();
+  const name = $("new-name").value.trim();
+  if (!name) return;
+  const editing = !$("editing").hidden;
+  $("editing").hidden = true; // or files could go to the collection still open
+  try {
+    const made = await request("/api/collections", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name }),
+    });
+    toggleNew(false);
+    await loadCollections(made.id);
+    $("add").focus();
+  } catch (error) {
+    $("editing").hidden = !editing;
+    note(error.message);
+  }
+}
+
+function toggleNew(open) {
+  $("new-form").hidden = !open;
+  $("new-collection").disabled = open;
+  $("new-name").value = "";
+  if (open) $("new-name").focus();
+  else note("");
 }
 
 /* Documents */
@@ -41,9 +172,8 @@ function chosen() {
 }
 
 function updateChoice() {
-  const count = chosen().length;
-  $("all-documents").checked = count === 0;
-  $("toggle-documents").textContent = `Documents: ${count || "all"}`;
+  const all = $("all-documents");
+  if (all) all.checked = chosen().length === 0;
 }
 
 function documentRow(name, detail, input) {
@@ -54,26 +184,17 @@ function documentRow(name, detail, input) {
   return row;
 }
 
-async function loadDocuments() {
+function renderDocuments(collection) {
   const list = $("document-list");
-  list.replaceChildren(make("p", "", "Loading..."));
-  try {
-    documents = await request("/api/documents");
-  } catch (error) {
-    list.replaceChildren(
-      make("p", "", error.message),
-      button("link", "Try again", loadDocuments)
-    );
-    return;
-  }
-
+  const ticked = new Set(chosen());
   if (!documents.length) {
     list.replaceChildren(
       make(
         "p",
         "",
-        "No documents yet. Put your PDFs in the corpus folder and run the ingest " +
-          "command, then reload this page."
+        collection.locked
+          ? "No documents yet. This collection is filled from the terminal."
+          : "No documents yet. Add a PDF to ask about it."
       )
     );
     return;
@@ -89,19 +210,109 @@ async function loadDocuments() {
   const rows = documents.map((d) => {
     const input = make("input");
     input.dataset.id = d.id;
+    input.checked = ticked.has(d.id);
     input.addEventListener("change", updateChoice);
-    return documentRow(d.name, d.pages ? `${d.pages} pages` : "", input);
+    const row = make("div", "row");
+    row.append(documentRow(d.name, d.pages ? `${d.pages} pages` : "", input));
+    if (!collection.locked) {
+      row.append(
+        removal("link", "Remove", "Remove this document?", async () => {
+          await request(`/api/documents/${d.id}`, { method: "DELETE" });
+          if (shown?.document === d.id) closeSource();
+          await loadDocuments();
+        })
+      );
+    }
+    return row;
   });
   list.replaceChildren(documentRow("All documents", "", all), ...rows);
   updateChoice();
 }
 
+function renderUploads(uploads) {
+  const rows = uploads.map((u) => {
+    const row = make("div", u.state === "failed" ? "upload failed" : "upload", u.name);
+    const states = {
+      waiting: "Waiting to be read",
+      reading: "Being read. Long documents take several minutes.",
+      failed: u.message,
+    };
+    row.append(make("small", "", states[u.state]));
+    if (u.state === "failed") {
+      row.append(
+        button("link", "Dismiss", async () => {
+          await request(`/api/uploads/${u.id}`, { method: "DELETE" }).catch(() => {});
+          await loadDocuments();
+        })
+      );
+    }
+    return row;
+  });
+  $("upload-list").replaceChildren(...rows);
+}
+
+async function loadDocuments() {
+  clearTimeout(polling);
+  const collection = current();
+  let result;
+  try {
+    result = await request(`/api/collections/${collection.id}/documents`);
+  } catch (error) {
+    if (current() !== collection) return;
+    $("document-list").replaceChildren(
+      make("p", "", error.message),
+      button("link", "Try again", loadDocuments)
+    );
+    return;
+  }
+  if (current() !== collection) return; // switched while waiting
+
+  // Only redraw what changed, so a half-made choice isn't lost every few seconds
+  if (
+    !$("all-documents") ||
+    JSON.stringify(result.documents) !== JSON.stringify(documents)
+  ) {
+    documents = result.documents;
+    renderDocuments(collection);
+  }
+  const uploads = JSON.stringify(result.uploads);
+  if ($("upload-list").dataset.shown !== uploads || !$("upload-list").children.length) {
+    $("upload-list").dataset.shown = uploads;
+    renderUploads(result.uploads);
+  }
+  if (result.uploads.some((u) => u.state !== "failed")) {
+    polling = setTimeout(loadDocuments, 3000);
+  }
+}
+
+async function addFiles() {
+  const collection = current();
+  const files = [...$("files").files];
+  $("files").value = "";
+  const problems = [];
+  $("add").disabled = true;
+  // Someone may open another collection while files are still being sent
+  const tell = (text) => current() === collection && note(text);
+  for (const [i, file] of files.entries()) {
+    tell(files.length > 1 ? `Adding ${i + 1} of ${files.length}...` : "Adding...");
+    try {
+      await request(
+        `/api/collections/${collection.id}/documents?name=${encodeURIComponent(file.name)}`,
+        { method: "POST", headers: { "Content-Type": "application/pdf" }, body: file }
+      );
+      if (current() === collection) await loadDocuments();
+    } catch (error) {
+      problems.push(`${file.name}: ${error.message}`);
+    }
+  }
+  $("add").disabled = false;
+  tell(problems.join("\n"));
+}
+
 /* Source page */
 
 function showPage(page) {
-  const doc = documents.find((d) => d.id === shown.document);
-  const last = doc?.pages ?? page;
-  const { source } = shown;
+  const { source, last } = shown;
   shown.page = page;
 
   $("viewer-name").textContent = shown.name;
@@ -119,7 +330,7 @@ function showPage(page) {
   image.onerror = () => {
     $("frame").hidden = true;
     $("viewer-note").textContent =
-      "This page can't be shown. Check that the PDF is still in the corpus folder.";
+      "This page can't be shown. The document may have been removed.";
   };
   image.onload = () => {
     if (!source || source.page !== page) return;
@@ -160,7 +371,7 @@ function openSource(target, from) {
   pressed?.setAttribute("aria-pressed", "true");
   opener = from;
 
-  shown = { document: target.document, name: target.name };
+  shown = { document: target.document, name: target.name, last: target.last };
   shown.source = target.quote ? target : null;
   $("viewer-empty").hidden = true;
   $("viewer-open").hidden = false;
@@ -263,7 +474,7 @@ async function askQuestion(event) {
   event.preventDefault();
   const box = $("question");
   const question = box.value.trim();
-  if (!question || $("ask").disabled) return;
+  if (!question || $("ask").disabled || !current()) return;
 
   $("welcome").hidden = true;
   const entry = make("article", "entry");
@@ -278,7 +489,11 @@ async function askQuestion(event) {
     const result = await request("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, documents: chosen() }),
+      body: JSON.stringify({
+        question,
+        collection: current()?.id,
+        documents: chosen(),
+      }),
     });
     waiting.remove();
     renderAnswer(entry, result);
@@ -310,4 +525,14 @@ $("toggle-documents").addEventListener("click", () => {
   $("toggle-documents").setAttribute("aria-expanded", open);
 });
 
-loadDocuments();
+$("collection").addEventListener("change", openCollection);
+$("new-collection").addEventListener("click", () => toggleNew(true));
+$("new-cancel").addEventListener("click", () => {
+  toggleNew(false);
+  $("new-collection").focus();
+});
+$("new-form").addEventListener("submit", createCollection);
+$("add").addEventListener("click", () => $("files").click());
+$("files").addEventListener("change", addFiles);
+
+loadCollections();

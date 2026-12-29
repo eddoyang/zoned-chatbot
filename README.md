@@ -14,7 +14,7 @@ Retrieval is implemented in raw SQL over PostgreSQL + pgvector, not hidden behin
 
 This is the *current* tech stack as of project state
 
-**Core** — Python 3.13 · PostgreSQL 16 + pgvector · Docker Compose
+**Core** — Python 3.13 · PostgreSQL 16 + pgvector 0.8 · Docker Compose
 
 **Retrieval** — raw SQL via psycopg 3 (no ORM) · hybrid search: HNSW cosine +
 `tsvector`/GIN full text, merged with reciprocal rank fusion · local
@@ -90,11 +90,19 @@ uv run zoned-chatbot "What generator model does RAG use?"
 ```bash
 uv run zoned-app
 ```
-Then open http://127.0.0.1:8000. Ask about all your documents or just the ones you tick, then select a numbered source to see its page with the passage highlighted.
+Then open http://127.0.0.1:8000.
 
-There are no accounts, so the app only accepts connections from your own computer. Your PDFs stay there too, but the passages found for each question are sent to Anthropic, and the text you ingest and the questions you ask are sent to OpenAI for search.
+1. Create a collection and add PDFs to it. They are read in the background, which can take several minutes for a long one.
+2. Ask about the whole collection, or just the documents you tick.
+3. Select a numbered source to see its page with the passage highlighted.
 
-Not built yet: uploading PDFs, follow-up questions and saved conversations.
+Each collection is searched on its own. The Evaluation collection holds the PDFs ingested from `corpus/`. It can't be changed from the app, so uploads never affect evaluation scores.
+
+If the app stops while a PDF is being read, it starts that one again next time. Uploaded PDFs are kept in `data/uploads/` until you remove them.
+
+There are no accounts, so the app only accepts connections from your own computer. The PDF files stay there too, but their text and your questions are sent to OpenAI for search, and the passages found for each question are sent to Anthropic.
+
+Not built yet: scanned PDFs, follow-up questions and saved conversations.
 
 ### Tests
 ```bash

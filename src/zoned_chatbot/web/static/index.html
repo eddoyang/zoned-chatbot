@@ -12,14 +12,36 @@
     <header class="top">
       <h1>Zoned</h1>
       <button id="toggle-documents" type="button" aria-expanded="false" aria-controls="documents">
-        Documents: all
+        Documents
       </button>
     </header>
 
     <main class="columns">
       <section id="documents" class="documents" aria-labelledby="documents-heading">
+        <label for="collection" class="label">Collection</label>
+        <div class="pick">
+          <select id="collection"></select>
+          <button id="new-collection" type="button">New</button>
+        </div>
+        <form id="new-form" hidden>
+          <label for="new-name" class="label">Name</label>
+          <input id="new-name" type="text" maxlength="60" autocomplete="off">
+          <div class="pair">
+            <button type="submit" class="primary">Create</button>
+            <button id="new-cancel" type="button">Cancel</button>
+          </div>
+        </form>
+
         <h2 id="documents-heading">Documents</h2>
         <div id="document-list"></div>
+        <div id="upload-list" aria-live="polite"></div>
+        <p id="library-note" role="status"></p>
+
+        <div id="editing" hidden>
+          <input id="files" type="file" accept="application/pdf,.pdf" multiple hidden>
+          <button id="add" type="button">Add PDFs</button>
+          <div id="delete-collection" class="danger-zone"></div>
+        </div>
       </section>
 
       <section class="conversation" aria-label="Questions and answers">

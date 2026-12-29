@@ -19,6 +19,7 @@ def cursor(monkeypatch):
     cur.fetchall.return_value = [
         {"id": i, "context": "Title", "content": f"text {i}"} for i in (1, 2, 3)
     ]
+    cur.execute.return_value = [{"id": 7}, {"id": 8}]  # the evaluation set
     monkeypatch.setattr(retrieve_module.psycopg, "connect", connect)
     monkeypatch.setattr(retrieve_module, "register_vector", lambda conn: None)
     monkeypatch.setattr(retrieve_module, "embed_query", lambda text: [0.0, 1.0])
@@ -56,3 +57,15 @@ def test_lower_modes_keep_the_database_order(cursor, mode, sparse):
     assert [h["id"] for h in hits] == [1, 2]
     assert query_params(cursor)["use_sparse"] is sparse
     assert query_params(cursor)["k"] == 2
+
+
+def test_searches_the_evaluation_set_unless_told_otherwise(cursor):
+    retrieve("question", mode="dense")
+    assert query_params(cursor)["doc_ids"] == [7, 8]
+    retrieve("question", mode="dense", doc_ids=[3])
+    assert query_params(cursor)["doc_ids"] == [3]
+
+
+def test_no_documents_means_no_hits_and_no_search(cursor):
+    assert retrieve("question", doc_ids=[]) == []
+    cursor.execute.assert_not_called()

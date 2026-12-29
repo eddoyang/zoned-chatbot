@@ -11,6 +11,7 @@ EMBED_MODEL = "text-embedding-3-small"
 EMBED_DIM = 1536
 CORPUS_ROOT = ROOT / "corpus"
 PARSE_CACHE = ROOT / "data/parsed"
+UPLOADS = ROOT / "data/uploads"  # one folder per collection, named by its id
 
 CHUNK_TOKENS = 800
 CHUNK_OVERLAP = 100
