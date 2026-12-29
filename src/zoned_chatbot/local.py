@@ -10,7 +10,7 @@ CONTEXT = 16384
 MAX_ANSWER = 2048
 
 
-def chat(model: str, system: str, prompt: str, schema: dict) -> str:
+def chat(model: str, system: str, messages: list[dict], schema: dict) -> str:
     """One reply, as JSON text that fits the schema."""
     reply = httpx.post(
         OLLAMA_URL.removesuffix("/v1") + "/api/chat",
@@ -20,14 +20,14 @@ def chat(model: str, system: str, prompt: str, schema: dict) -> str:
             "think": False,
             "format": schema,
             "keep_alive": "10m",
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": prompt},
-            ],
+            "messages": [{"role": "system", "content": system}, *messages],
             "options": {
                 "num_ctx": CONTEXT,
                 "num_predict": MAX_ANSWER,
                 "temperature": 0,
+                # Some models default to a penalty for repeating words, which would
+                # stop them copying a quote
+                "presence_penalty": 0,
             },
         },
         timeout=600,

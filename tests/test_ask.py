@@ -184,16 +184,17 @@ def test_cut_off_answer_is_an_error_not_an_answer(claude):
 def local(monkeypatch, claude):
     """Answer with a local model. Claude still checks the claims."""
 
-    def reply(*claims, verdict=()):
+    def reply(*claims, verdict=(), then=()):
         monkeypatch.setattr(ask_module, "ANSWER_MODEL", "qwen3.5:9b")
         found = [
             dict(zip(("text", "passage", "quote"), c, strict=True)) for c in claims
         ]
         prompts = []
+        replies = [found, *then]
 
-        def chat(model, system, prompt, schema):
-            prompts.append(prompt)
-            return json.dumps({"claims": found})
+        def chat(model, system, messages, schema):
+            prompts.append(messages[-1]["content"])
+            return json.dumps({"claims": replies.pop(0) if then else found})
 
         monkeypatch.setattr(ask_module, "chat", chat)
         return prompts, claude([verdicts(*verdict)])
@@ -237,3 +238,80 @@ def test_repeated_local_claim_is_shown_once_with_both_sources(local):
         verdict=["supported"],
     )
     assert ask("How much leave?", hits=[HIT]).text == "You get twenty days.[1][2]"
+
+
+def test_local_model_gets_one_more_try_at_a_quote(local):
+    good = {"text": "You get twenty days.", "passage": 1, "quote": "twenty days"}
+    prompts, _ = local(
+        ("You get twenty days.", 1, "Leave: 20 days"),
+        verdict=["supported"],
+        then=[[good]],
+    )
+    assert ask("How much leave?", hits=[HIT]).text == "You get twenty days.[1]"
+    assert "The quote is not in that passage" in prompts[1]
+
+
+def test_local_refusal_is_not_asked_again(local):
+    prompts, _ = local((REFUSAL, 0, ""))
+    assert ask("Who is the CEO?", hits=[HIT]).refused
+    assert len(prompts) == 1
+
+
+def test_local_figure_missing_from_its_quote_is_asked_about(local):
+    prompts, sent = local(
+        ("Leave is 800 hours.", 1, "Leave is twenty days."),
+        then=[[{"text": REFUSAL, "passage": 0, "quote": ""}]],
+    )
+    assert ask("How much leave?", hits=[HIT]).refused
+    assert "does not contain 800" in prompts[1]
+    assert sent == []
+
+
+def test_years_and_figures_from_the_question_need_no_quote(local):
+    prompts, _ = local(
+        ("In 2026, the 16 offices shut in May.", 1, "It resets in May."),
+        verdict=["unsupported"],
+    )
+    ask("When do the 16 offices shut?", hits=[HIT])
+    assert len(prompts) == 1
+
+
+def test_local_figure_that_no_quote_contains_is_never_shown(local):
+    _, sent = local(("Leave is 800 hours.", 1, "Leave is twenty days."))
+    assert ask("How much leave?", hits=[HIT]).refused
+    assert sent == []
+
+
+def test_local_calculation_is_left_to_the_checker(local):
+    local(
+        ("That is 160 hours, calculated from the days.", 1, "Leave is twenty days."),
+        verdict=["supported"],
+    )
+    assert not ask("How much leave?", hits=[HIT]).refused
+
+
+def test_a_figure_can_be_spelled_out_in_the_quote(local):
+    hit = HIT | {"content": "There were nine claims."}
+    prompts, _ = local(
+        ("There were 9 claims.", 1, "There were nine claims."), verdict=["supported"]
+    )
+    assert ask("How many claims?", hits=[hit]).text == "There were 9 claims.[1]"
+    assert len(prompts) == 1
+
+
+def test_a_date_from_a_table_header_needs_no_quote(local):
+    prompts, _ = local(
+        ("In the year ended January 25, 2026, it reset.", 1, "It resets in May."),
+        verdict=["supported"],
+    )
+    assert not ask("When does it reset?", hits=[HIT]).refused
+    assert len(prompts) == 1
+
+
+def test_local_figure_elsewhere_in_the_passage_goes_to_the_checker(local):
+    hit = HIT | {"content": "Leave is 20 days. It resets in May."}
+    prompts, _ = local(
+        ("Leave is 20 days.", 1, "It resets in May."), verdict=["unsupported"]
+    )
+    assert ask("How much leave?", hits=[hit]).text.endswith("[unverified]")
+    assert len(prompts) == 2

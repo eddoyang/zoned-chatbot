@@ -83,6 +83,26 @@ Golden set contains 4 different question types
 - The times leave out search, reranking and claim checking. They were taken with other apps open and 11 GB of swap in use, so they may be slower than this Mac can manage.
 - Answers are in `eval/runs/phase6/quick-qwen3.5-9b.json`. They came from a throwaway script, not from the app.
 
+### Local answers and citations
+`qwen3.5:9b` on all 33 golden-set questions, with the passages from the local search run above and Claude still checking the claims. Claude has built-in citations. A local model copies a quote for each claim instead, and code looks for that quote in the passage it names.
+
+| Metric | Claude (Phase 4) | v1 | v2 | v3 | v3, 3 passages |
+| --- | --- | --- | --- | --- | --- |
+| answered correctly | 23/23 | 22/23 | 22/23 | **23/23** | 21/23 |
+| correct refusals | 10/10 | 9/10 | 9/10 | **10/10** | 9/10 |
+| claims marked supported | 41/41 | 41/44 | 37/39 | **40/41** | 36/40 |
+| median seconds to answer | not recorded | 30 | 33 | \* | 24 |
+
+\* v3's own times are too low to use, because Ollama still had most of v2's prompts in memory. Expect about 30 seconds.<br>
+Graded by Claude against the golden set. Notes are in the `.grades.json` files.
+
+- v1 hid a right answer (F03) because the quote joined a table's header to one of its rows. It also guessed a figure from a chart's axis labels (R04), which the checker marked as not verified.
+- v2 asks once more when a quote isn't in the passage, or doesn't contain the claim's figures. That fixed F03 and F12's citation, but asking again about lost quotation marks turned F14 into a refusal.
+- v3 ignores quotation marks and table bars when it looks for a quote, and no longer accepts a bare number as a source. That fixed F14 and R04.
+- In v3, one of F02's four sources doesn't show the claim, which counts as a wrong citation. F09's first claim cites a passage that says BART and not BART-large, and is marked not verified.
+- Three passages instead of five saved about a quarter of the time but lost F06 and half of F07, so it stays at five.
+- These questions guided the fixes, so 23/23 likely overstates how it does on new ones.
+
 ## Phase 5
 
 ### Follow-up questions

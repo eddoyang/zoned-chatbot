@@ -86,3 +86,15 @@ def test_a_copied_quote_is_found_and_widened_to_whole_rows(hit):
 )
 def test_a_quote_that_isnt_in_the_passage_is_no_citation(hit, quote, index):
     assert find_quote(quote, index, [hit]) is None
+
+
+def test_a_quote_may_lose_its_quotation_marks_but_not_its_words(hit):
+    hit = hit | {"content": """"size": "str (default: 'tiny')." """, "page_breaks": []}
+    c = find_quote("size: str (default: \u2018tiny\u2019).", 0, [hit])
+    assert c.quote == """"size": "str (default: 'tiny').\""""
+    assert find_quote("size: str (default: small).", 0, [hit]) is None
+
+
+def test_a_bare_number_is_no_citation(hit):
+    hit = hit | {"content": "Electricity use\n\n1,000\n\n800", "page_breaks": []}
+    assert find_quote("1,000", 0, [hit]) is None

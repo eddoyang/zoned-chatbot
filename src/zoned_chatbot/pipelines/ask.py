@@ -54,8 +54,40 @@ LOCAL_SYSTEM = f"""{SYSTEM}
 
 The documents are numbered passages. Reply as JSON with a list of claims. Each claim is \
 one sentence of the answer, the number of the passage that supports it, and a quote \
-copied exactly, character for character, from that passage. To refuse, return one claim \
-whose text is exactly {REFUSAL}, with passage 0 and an empty quote."""
+copied exactly, character for character, from that passage. The quote is one whole \
+sentence or one whole table row, never pieces joined together, and it must contain the \
+figure or name that the claim gives. If a passage names a chart without \
+giving its values, don't guess them. To refuse, return one claim whose text is exactly {REFUSAL}, with passage 0 \
+and an empty quote."""
+
+QUOTE_AGAIN = f"""There are problems with these claims:
+{{problems}}
+
+Give the whole answer again. Copy each quote exactly, as one whole sentence or one whole \
+table row, including any | marks, and pick the one that gives the claim's figures. Leave \
+out any claim that no passage states. If nothing is left, refuse with {REFUSAL}."""
+
+_FIGURE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_YEAR = re.compile(r"(?:19|20)\d\d")
+_DAY = re.compile(
+    r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}\b",
+    re.IGNORECASE,
+)
+_WORDS = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+]
 
 LOCAL_SCHEMA = {
     "type": "object",
@@ -147,27 +179,80 @@ def _claude_answer(question: str, hits: list[dict]) -> tuple[list[Segment], str]
     return segments, raw
 
 
-def _local_answer(question: str, hits: list[dict]) -> tuple[list[Segment], str]:
-    passages = "\n\n".join(passage(n, h) for n, h in enumerate(hits, 1))
-    raw = chat(
-        ANSWER_MODEL,
-        LOCAL_SYSTEM,
-        f"{passages}\n\nQuestion: {question}",
-        LOCAL_SCHEMA,
-    )
+def _figures(text: str) -> set[str]:
+    """The numbers in a text. Not dates, which are often only in a table's header."""
+    text = _DAY.sub("", text)
+    found = {n.replace(",", "") for n in _FIGURE.findall(text)}
+    return {n for n in found if not _YEAR.fullmatch(n)}
 
-    # One sentence supported by two passages comes back as two claims
+
+def _spelled(text: str) -> set[str]:
+    """Small numbers written as words, as in "nine claims"."""
+    words = set(re.findall(r"[a-z]+", text.lower()))
+    return {str(n) for n, word in enumerate(_WORDS) if word in words}
+
+
+def _read_claims(
+    raw: str, question: str, hits: list[dict], strict: bool = False
+) -> tuple[list[Segment], list[str]]:
+    """The claims with their citations, and what is wrong with any of them.
+
+    When strict, citations are dropped if their passages lack the claim's figures.
+    """
     segments: dict[str, Segment] = {}
+    problems = []
     for claim in json.loads(raw)["claims"]:
         text = claim["text"].strip()
         if not text:
             continue
+        # One sentence supported by two passages comes back as two claims
         segment = segments.setdefault(text, Segment(f"{text} "))
-        # A quote that isn't in the passage is dropped, which leaves the claim uncited
         citation = find_quote(claim["quote"], claim["passage"] - 1, hits)
-        if citation and citation not in segment.citations:
+        if citation is None:
+            if claim["quote"].strip():
+                problems.append(f'- "{text}" The quote is not in that passage.')
+        elif citation not in segment.citations:
             segment.citations.append(citation)
-    return list(segments.values()), raw
+
+    for text, segment in segments.items():
+        quoted = "".join(c.quote for c in segment.citations)
+        given = _figures(quoted) | _spelled(quoted) | _figures(question)
+        absent = _figures(text) - given
+        if segment.citations and absent:
+            figures = ", ".join(sorted(absent))
+            problems.append(f'- "{text}" The quote does not contain {figures}.')
+            # A calculated figure is never in the source, so the checker judges those
+            passages = "".join(
+                f"{hits[c.hit]['context']}\n{hits[c.hit]['content']}\n"
+                for c in segment.citations
+            )
+            nowhere = absent - _figures(passages) - _spelled(passages)
+            if strict and nowhere and "calculat" not in text.lower():
+                segment.citations.clear()
+    return list(segments.values()), problems
+
+
+def _local_answer(question: str, hits: list[dict]) -> tuple[list[Segment], str]:
+    passages = "\n\n".join(passage(n, h) for n, h in enumerate(hits, 1))
+    messages = [{"role": "user", "content": f"{passages}\n\nQuestion: {question}"}]
+    raw = chat(ANSWER_MODEL, LOCAL_SYSTEM, messages, LOCAL_SCHEMA)
+    segments, problems = _read_claims(raw, question, hits)
+
+    # Often the answer is right but the quote is reworded or is the wrong one. Ask once
+    # more. A claim whose quote is still wrong is left uncited, and an answer with no
+    # citations at all is never shown.
+    if problems:
+        messages += [
+            {"role": "assistant", "content": raw},
+            {
+                "role": "user",
+                "content": QUOTE_AGAIN.format(problems="\n".join(problems)),
+            },
+        ]
+        second = chat(ANSWER_MODEL, LOCAL_SYSTEM, messages, LOCAL_SCHEMA)
+        segments, _ = _read_claims(second, question, hits, strict=True)
+        raw += "\n---\n" + second
+    return segments, raw
 
 
 def ask(question: str, hits: list[dict] | None = None) -> Answer:
