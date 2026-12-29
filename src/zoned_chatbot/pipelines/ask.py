@@ -1,6 +1,5 @@
 import json
 import re
-import sys
 from dataclasses import dataclass, field
 
 from anthropic import Anthropic
@@ -300,42 +299,3 @@ def ask(question: str, hits: list[dict] | None = None, claude: bool = False) -> 
         s.verdict, s.reason = verdict, reason
 
     return Answer(hits, segments, raw=raw)
-
-
-def show(answer: Answer) -> str:
-    """The answer, then the passages to check it against."""
-    lines = [answer.text]
-
-    if answer.refused:
-        if answer.hits:
-            lines += ["", "Closest passages found:"]
-            for h in answer.hits[:3]:
-                preview = " ".join(h["content"].split())[:100]
-                lines.append(f"  {h['filename']}, p.{h['page']}: {preview}...")
-        return "\n".join(lines)
-
-    if answer.sources:
-        lines += ["", "Sources:"]
-        for n, c in enumerate(answer.sources, 1):
-            quote = " ".join(c.quote.split())
-            quote = quote if len(quote) <= 300 else quote[:300] + "..."
-            if c.chart:
-                lines.append(
-                    f"  [{n}] {c.filename}, {c.pages}, described from a chart: {quote}"
-                )
-            else:
-                lines.append(f'  [{n}] {c.filename}, {c.pages}: "{quote}"')
-
-    doubts = [s for s in answer.segments if s.verdict == "unsupported"]
-    if doubts:
-        lines += ["", "Unverified, so check these yourself:"]
-        lines += [f'  "{s.text.strip()}" - {s.reason}' for s in doubts]
-    return "\n".join(lines)
-
-
-def main() -> None:
-    print(show(ask(" ".join(sys.argv[1:]))))
-
-
-if __name__ == "__main__":
-    main()

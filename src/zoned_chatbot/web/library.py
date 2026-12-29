@@ -327,13 +327,13 @@ class Uploads:
         return bool(rows)
 
     def _read(self, item: Upload) -> str:
-        """Run the worker. Returns what went wrong, or nothing if it worked."""
+        """Read it in a new process. Returns what went wrong, or nothing if it worked."""
         log.info("Reading %s", item.path.name)
         self._process = subprocess.Popen(
             [
                 sys.executable,
                 "-m",
-                "zoned_chatbot.web.worker",
+                "zoned_chatbot.scripts",
                 str(item.collection),
                 str(item.path),
             ],

@@ -1,8 +1,5 @@
-import argparse
 import hashlib
 import re
-import sys
-from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -54,16 +51,6 @@ SQL_DELETE_DOC = """
     DELETE FROM documents WHERE id = %(id)s
 """
 
-SQL_LIST = """
-    SELECT d.id, k.name AS collection, d.filename, d.page_count,
-            count(c.id) AS chunks, min(c.page) AS lo, max(c.page) AS hi
-    FROM documents d
-    JOIN collections k ON k.id = d.collection_id
-    LEFT JOIN chunks c ON c.doc_id = d.id
-    GROUP BY d.id, k.id
-    ORDER BY k.id, d.filename
-"""
-
 # corpus/ is ingested into the locked collection that evaluation uses
 SQL_LOCKED = """
     SELECT id FROM collections WHERE locked ORDER BY id LIMIT 1
@@ -79,6 +66,12 @@ class Result:
     rel: str
     status: str
     detail: str = ""
+
+
+def connect() -> psycopg.Connection:
+    conn = psycopg.connect(DATABASE_URL, autocommit=True, row_factory=dict_row)
+    register_vector(conn)
+    return conn
 
 
 def readable_title(stem: str) -> str:
@@ -221,9 +214,7 @@ def ingest_dir(root: Path, replace: bool = False, force: bool = False) -> list[R
 
     paths = sorted(root.rglob("*.pdf"))
 
-    with psycopg.connect(DATABASE_URL, autocommit=True, row_factory=dict_row) as conn:
-        register_vector(conn)
-
+    with connect() as conn:
         if force:
             with conn.cursor() as cur:
                 # Only the evaluation set. Documents added in the app stay.
@@ -249,78 +240,3 @@ def ingest_dir(root: Path, replace: bool = False, force: bool = False) -> list[R
             print(f"{results[-1].status:9} {results[-1].rel} {results[-1].detail}")
 
     return results
-
-
-def summarize(results: list[Result]) -> None:
-    counts = Counter(r.status for r in results)
-    print("  ·  ".join(f"{status} {n}" for status, n in sorted(counts.items())))
-
-    if counts["failed"]:
-        sys.exit(1)
-
-
-def list_docs() -> None:
-    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
-        register_vector(conn)
-
-        with conn.cursor() as cur:
-            cur.execute(SQL_LIST)
-            rows = cur.fetchall()
-
-    if not rows:
-        print("No documents ingested")
-        return
-
-    print(
-        f"{'id':>4}  {'collection':<16} {'filename':<32} "
-        f"{'pages':>6} {'chunks':>7} {'lo':>4} {'hi':>5}"
-    )
-    for r in rows:
-        print(
-            f"{r['id']:>4}  {r['collection']:<16} {r['filename']:<32} "
-            f"{r['page_count'] or 0:>6} "
-            f"{r['chunks']:>7} {r['lo'] or 0:>4} {r['hi'] or 0:>5}"
-        )
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser(prog="zoned-ingest")
-    ap.add_argument("path", nargs="?", type=Path, help="PDF or directory")
-    ap.add_argument(
-        "--replace",
-        action="store_true",
-        help="re-ingest documents whose content has changed",
-    )
-    ap.add_argument(
-        "--force",
-        action="store_true",
-        help="drop the evaluation set and re-ingest it from scratch",
-    )
-    ap.add_argument("--list", action="store_true", help="show what's ingested")
-    args = ap.parse_args()
-
-    if args.list:
-        list_docs()
-        return
-
-    if args.path is None:
-        ap.error("path is required unless --list")
-
-    if args.force and not args.path.is_dir():
-        ap.error("--force only applies to a directory")
-
-    if args.path.is_dir():
-        summarize(ingest_dir(args.path, replace=args.replace, force=args.force))
-    else:
-        root = args.path.resolve().parent
-        with psycopg.connect(
-            DATABASE_URL, autocommit=True, row_factory=dict_row
-        ) as conn:
-            register_vector(conn)
-            result = ingest_one(conn, args.path, root, replace=args.replace)
-
-        print(f"{result.status:9} {result.rel} {result.detail}")
-
-
-if __name__ == "__main__":
-    main()

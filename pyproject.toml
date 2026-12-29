@@ -26,8 +26,9 @@ dependencies = [
 ]
 
 [project.scripts]
-zoned-chatbot = "zoned_chatbot.pipelines.ask:main"
-zoned-app = "zoned_chatbot.web.app:main"
+zoned-app = "zoned_chatbot.scripts:app"
+zoned-chatbot = "zoned_chatbot.scripts:ask"
+zoned-ingest = "zoned_chatbot.scripts:ingest"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]

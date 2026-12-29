@@ -5,7 +5,8 @@ import pytest
 
 from zoned_chatbot.grounding import verify as verify_module
 from zoned_chatbot.pipelines import ask as ask_module
-from zoned_chatbot.pipelines.ask import REFUSAL, ask, show
+from zoned_chatbot.pipelines.ask import REFUSAL, ask
+from zoned_chatbot.scripts import show
 
 HIT = {
     "title": "Handbook",

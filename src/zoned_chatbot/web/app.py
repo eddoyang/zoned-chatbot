@@ -8,7 +8,6 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
-import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -306,11 +305,3 @@ def ask_question(body: Question) -> dict:
         hits = retrieve(question, k=TOP_K, doc_ids=ids)
         answer = ask(question, hits, claude=body.claude)
     return {"question": question} | to_json(answer)
-
-
-def main() -> None:
-    uvicorn.run(app, host="127.0.0.1", port=8000)
-
-
-if __name__ == "__main__":
-    main()
