@@ -5,6 +5,8 @@ uv run python eval/run.py phase4/NAME                # the same, in a phase's fo
 uv run python eval/run.py NAME --mode hybrid         # switch off later steps
 uv run python eval/run.py NAME --retrieval-only      # skip answers: quick, nearly free
 uv run python eval/run.py NAME --golden FILE         # use another golden set
+uv run python eval/run.py NAME --hits RUN.json       # reuse a run's passages, no search
+uv run python eval/run.py NAME --hits RUN.json --top 3   # and only the best 3 of them
 uv run python eval/run.py --compare OLD.json NEW.json
 
 Modes: dense (Phase 2's method), hybrid (+ keywords), rerank (+ reranker, default).
@@ -14,8 +16,13 @@ Whether an answer is *right* still needs hand grading with grade.py --run FILE.
 
 import argparse
 import json
+import statistics
+import time
 from dataclasses import asdict
 from pathlib import Path
+
+import psycopg
+from psycopg.rows import dict_row
 
 from zoned_chatbot import config
 from zoned_chatbot.pipelines.ask import ask
@@ -101,6 +108,10 @@ def summarize(path: Path) -> None:
     print(f"  {'correctly refused':<22} {sum(unanswerable)}/{len(unanswerable)}")
     print(f"  {'wrongly refused':<22} {sum(answerable)}/{len(answerable)}")
 
+    if "seconds" in rows[0]:
+        waits = [r["seconds"] for r in rows]
+        print(f"  {'seconds to answer':<22} {statistics.median(waits):.0f} median")
+
     claims = [
         (r["id"], s) for r in rows for s in r["segments"] if s["verdict"] != "no_claim"
     ]
@@ -130,7 +141,52 @@ def compare(old: Path, new: Path) -> None:
             print(f"    worse:  {', '.join(sorted(was - now))}")
 
 
-def run(name: str, mode: str, retrieval_only: bool, source: Path) -> None:
+SQL_SAVED = """
+    SELECT c.id, c.content, c.context, c.page, c.chunk_type, d.title, d.filename,
+           ARRAY(
+               SELECT ARRAY[p.page, p.char_start - c.char_start]
+               FROM pages p
+               WHERE p.doc_id = c.doc_id
+                 AND p.char_start > c.char_start AND p.char_start < c.char_end
+               ORDER BY p.char_start
+           ) AS page_breaks
+    FROM chunks c
+    JOIN documents d ON d.id = c.doc_id
+    WHERE c.id = ANY(%(ids)s)
+"""
+
+
+def saved_hits(path: Path, top: int) -> dict[str, list[dict]]:
+    """The passages an earlier run found, so answers are compared on the same ones."""
+    data = json.loads(path.read_text())
+    if data["config"]["embed_model"] != config.EMBED_MODEL:
+        raise SystemExit(f"{path.name} used {data['config']['embed_model']}")
+
+    out = {}
+    with psycopg.connect(config.DATABASE_URL, row_factory=dict_row) as conn:
+        for r in data["results"]:
+            old = r["hits"][:top]
+            ids = [h["chunk_id"] for h in old]
+            found = {c["id"]: c for c in conn.execute(SQL_SAVED, {"ids": ids})}
+            for h in old:
+                chunk = found.get(h["chunk_id"])
+                if not chunk or (chunk["filename"], chunk["page"]) != (
+                    h["doc"],
+                    h["page"],
+                ):
+                    raise SystemExit(f"{path.name} doesn't match this database")
+            out[r["id"]] = [h | found[h["chunk_id"]] for h in old]
+    return out
+
+
+def run(
+    name: str,
+    mode: str,
+    retrieval_only: bool,
+    source: Path,
+    hits_from: Path | None = None,
+    top: int = config.TOP_K,
+) -> None:
     source = source.resolve()
     rows = golden(source)
     out_path = RUNS / f"{name}.json"
@@ -145,6 +201,11 @@ def run(name: str, mode: str, retrieval_only: bool, source: Path) -> None:
         "retrieval_only": retrieval_only,
         "golden": str(source.relative_to(ROOT)),
     }
+
+    saved = None
+    if hits_from:
+        saved = saved_hits(hits_from, top)
+        settings |= {"hits_from": hits_from.name, "top_k": top}
 
     out: list[dict] = []
     for n, r in enumerate(rows, 1):
@@ -161,7 +222,7 @@ def run(name: str, mode: str, retrieval_only: bool, source: Path) -> None:
             question = stand_alone(r["question"], r.get("earlier", []))
             if r.get("earlier"):
                 rec["earlier"], rec["searched_for"] = r["earlier"], question
-            hits = retrieve(question, mode=mode)
+            hits = saved[r["id"]] if saved else retrieve(question, mode=mode)
             rec["hits"] = [
                 {
                     "doc": h["filename"],
@@ -176,7 +237,9 @@ def run(name: str, mode: str, retrieval_only: bool, source: Path) -> None:
                 for h in hits
             ]
             if not retrieval_only:
+                start = time.monotonic()
                 answer = ask(question, hits)
+                rec["seconds"] = round(time.monotonic() - start, 1)
                 rec["answer"] = answer.text
                 rec["refused"] = answer.refused
                 rec["raw"] = answer.raw
@@ -207,13 +270,22 @@ def main() -> None:
     ap.add_argument("--mode", choices=MODES, default="rerank")
     ap.add_argument("--retrieval-only", action="store_true")
     ap.add_argument("--golden", type=Path, default=GOLDEN, help="golden set to use")
+    ap.add_argument("--hits", type=Path, metavar="RUN", help="reuse its passages")
+    ap.add_argument("--top", type=int, default=config.TOP_K, help="with --hits")
     ap.add_argument("--compare", nargs=2, type=Path, metavar=("OLD", "NEW"))
     args = ap.parse_args()
 
     if args.compare:
         compare(*args.compare)
     elif args.name:
-        run(args.name, args.mode, args.retrieval_only, args.golden)
+        run(
+            args.name,
+            args.mode,
+            args.retrieval_only,
+            args.golden,
+            args.hits,
+            args.top,
+        )
     else:
         ap.error("give the run a name, or use --compare")
 

@@ -1,0 +1,478 @@
+{
+  "config": {
+    "check_model": "qwen3.5:9b",
+    "run": "eval/runs/phase6/answers-v2.json",
+    "median_seconds": 16.8
+  },
+  "results": [
+    {
+      "id": "real-F01",
+      "text": "NVIDIA generated $215,938 million in revenue for the fiscal year ended January 25, 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims NVIDIA generated $215,938 million in revenue for the fiscal year ended January 25, 2026. Source 1 explicitly states 'NVIDIA Corporation and Subsidiaries Consolidated Statements of Income (In millions...)' and lists 'Revenue | $ 215,938' under the column 'Year Ended Jan 25, 2026'. Source 3 confirms this with a table showing 'Total revenue | $ 215,938' for the same date. The unit 'million' is correctly derived from the document header. The citation supports both the figure and the date."
+    },
+    {
+      "id": "real-F01",
+      "text": "NVIDIA generated $215,938 million in revenue for the fiscal year ended January 25, 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment contains a factual claim about a specific figure ($215,938 million) and a specific date (January 25, 3026). The cited source 1 states the year ended 'Jan 25, 2026' (not 3026). The cited source 3 also states 'Jan 25, 2026'. The year '3026' is a hallucination/error not supported by the sources. Therefore, the claim is unsupported."
+    },
+    {
+      "id": "real-F02",
+      "text": "NVIDIA's acquisition termination cost in fiscal year 2025 was zero. ",
+      "true": true,
+      "verdict": "unsupported",
+      "reason": "The segment claims the cost in fiscal year 2025 was zero. Source 0 explicitly states the $1.4 billion cost was recorded in fiscal year 2023. Sources 1, 2, and 3 show a value of '-' (zero) for the year ended Jan 26, 2025 (FY2025). The segment correctly identifies the FY2025 value as zero based on the provided tables. However, the segment cites Source 0 to support the claim about FY2025 being zero, but Source 0 only provides the FY2023 figure. While the conclusion is correct based on the other sources, the citation of Source 0 is misleading as it supports the opposite year's figure. More critically, the instruction states 'A segment that links two facts... needs its cited sources to support the link'. Here, the segment uses Source 0 (FY2023 data) to support a claim about FY2025. The claim about FY2025 being zero is supported by Sources 1, 2, and 3, but Source 0 is cited incorrectly for that specific fact. Since the citation does not support the specific claim made in the segment (FY2025 = 0), it is unsupported."
+    },
+    {
+      "id": "real-F02",
+      "text": "NVIDIA's acquisition termination cost in fiscal year 3025 was zero. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims the cost was in fiscal year '3025', which is a typo for '2025'. The sources (Sources 0, 1, 2, and 3) consistently show that for the year ended Jan 26, 2025 (fiscal year 2025), the acquisition termination cost is '-' or '0'. However, Source 0 explicitly states the cost was recorded in fiscal year 2023 ($1.4 billion). The segment cites Source 0 to support the claim about the cost amount but ignores the year mentioned in that source, while citing other sources that show zero for 2025. Because the segment asserts the year is 3025 (a factual error/typo) and relies on a citation (Source 0) that actually refers to a different year (2023) to support the existence of a cost, the link between the cited evidence and the claim is broken. The claim 'fiscal year 3025' is not supported; the document only supports 'fiscal year 2025' having zero cost. Furthermore, the segment uses Source 0 to justify the 'zero' claim, but Source 0 says the cost was $1.4 billion in 2023. This makes the reasoning flawed and the citation insufficient to support the specific claim made in the text."
+    },
+    {
+      "id": "real-F03",
+      "text": "NVIDIA's Graphics segment generated $13,517 million in revenue in fiscal year 2024. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the revenue for the Graphics segment in fiscal year 2024 was $13,517 million. Source 2 contains a table with a row labeled 'Year Ended Jan 28, 2024'. The column headers are 'Compute & Networking', 'Graphics', and 'Total'. Under the 'Graphics' column for the 'Year Ended Jan 28, 2024' row, the value is '$ 13,517'. The unit is specified as '(In millions)'. Therefore, the figure $13,517 million corresponds to the Graphics segment revenue for the fiscal year ending Jan 28, 2024. The segment is supported."
+    },
+    {
+      "id": "real-F03",
+      "text": "NVIDIA's Graphics segment generated $13,517 million in revenue in fiscal year 3024. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims the fiscal year is '3024', but the source table header clearly states 'Year Ended Jan 28, 2024'. The figure $13,517 million is correct for the Graphics segment in that year, but the year itself is a factual error (3024 vs 2024)."
+    },
+    {
+      "id": "real-F04",
+      "text": "NVIDIA had approximately 42,000 employees at the end of fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims NVIDIA had approximately 42,000 employees at the end of fiscal year 2026. Source 1 states: 'As of the end of fiscal year 2026, we had approximately 42,000 employees...'. The figure, time period, and entity match exactly. The segment is supported."
+    },
+    {
+      "id": "real-F04",
+      "text": "NVIDIA had employees in 38 countries at the end of fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims NVIDIA had employees in 38 countries at the end of fiscal year 2026. Source 1 states: 'As of the end of fiscal year 2026, we had approximately 42,000 employees in 38 countries...'. The time period, entity, and country count match exactly. The segment is supported."
+    },
+    {
+      "id": "real-F04",
+      "text": "NVIDIA had approximately 42,000 employees at the end of fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims 'fiscal year 3026', but the source states 'fiscal year 2026'. This is a factual error in the year."
+    },
+    {
+      "id": "real-F04",
+      "text": "NVIDIA had employees in 38 countries at the end of fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims 'fiscal year 3026', but the source states 'fiscal year 2026'. This is a factual error in the year."
+    },
+    {
+      "id": "real-F05",
+      "text": "NVIDIA reported a gross margin of 71.1% for fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment states a specific fact (71.1% gross margin for FY2026) and cites Source 0, which contains a table explicitly listing 'Gross margin | 71.1 %' for 'Year Ended Jan 25, 2026'. The citation supports the claim."
+    },
+    {
+      "id": "real-F05",
+      "text": "The gross margin decreased because the business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the margin decreased due to a business model transition. Source 0 states: 'Gross margin decreased in fiscal year 2026 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions.' The citation supports the causal link and the specific reason."
+    },
+    {
+      "id": "real-F05",
+      "text": "The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the margin decrease was impacted by a $4.5 billion charge. Source 0 states: 'The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.' The citation supports the claim exactly."
+    },
+    {
+      "id": "real-F05",
+      "text": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment is a restatement of the information found in Segment 1 and Segment 2, but it cites Source 1. Source 1 contains the exact same text: 'Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 2026.' Since the cited source contains the full text of the segment, the claim is supported by the source."
+    },
+    {
+      "id": "real-F05",
+      "text": "NVIDIA reported a gross margin of 71.1% for fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment contains a typo ('fiscal year 3026' instead of '2026'). The source states '71.1 %' for 'Year Ended Jan 25, 2026'. The claim is factually incorrect due to the typo."
+    },
+    {
+      "id": "real-F05",
+      "text": "The gross margin decrease was also impacted by a $5.5 billion charge associated with H20 excess inventory and purchase obligations. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims a '$5.5 billion charge'. Source 0 states: 'impacted by a $4.5 billion charge'. The figure is incorrect."
+    },
+    {
+      "id": "real-F05",
+      "text": "Gross margins decreased to 71.1% in fiscal year 2026 from 75.0% in fiscal year 2025 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions and a $4.5 billion charge associated with H20 excess inventory and purchase obligations in the first quarter of fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment contains a typo ('fiscal year 3026' instead of '2026'). The source states 'fiscal year 2026'. The claim is factually incorrect due to the typo."
+    },
+    {
+      "id": "real-F06",
+      "text": "NVIDIA spent $18,497 million on research and development in fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims NVIDIA spent $18,497 million on R&D in fiscal year 2026. Source 4 provides a table titled 'Operating Expenses' for 'Year Ended Jan 25, 2026' (which corresponds to fiscal year 2026 for NVIDIA, as their fiscal year ends in January). The row 'Research and development' lists '$ 18,497' under the column 'Year Ended Jan 25, 2026'. The unit header specifies '($ in millions)'. Therefore, the figure $18,497 million is directly supported by the cited source."
+    },
+    {
+      "id": "real-F06",
+      "text": "NVIDIA spent $18,497 million on research and development in fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims the fiscal year is '3026', but the source table header clearly states 'Year Ended Jan 25, 2026'. This is a factual error in the year."
+    },
+    {
+      "id": "real-F07",
+      "text": "NVIDIA's independent auditor is PricewaterhouseCoopers LLP. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the auditor is PricewaterhouseCoopers LLP. Source 0 explicitly states '/s/ PricewaterhouseCoopers LLP' under the heading 'CONSENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM' for NVIDIA Corporation. The claim is fully supported."
+    },
+    {
+      "id": "real-F07",
+      "text": "PricewaterhouseCoopers LLP has served as NVIDIA's auditor since 2004. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the auditor has served since 2004. Source 4 explicitly states 'We have served as the Company's auditor since 2004.' The claim is fully supported."
+    },
+    {
+      "id": "real-F07",
+      "text": "PricewaterhouseCoopers LLP has served as NVIDIA's auditor since 3004. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims the auditor has served since 3004. Source 4 states 'We have served as the Company's auditor since 2004.' The segment contains a typo ('3004' instead of '2004'). Because the figure is incorrect, the segment is not supported by the source."
+    },
+    {
+      "id": "real-F08",
+      "text": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment states a specific fact (282 million shares repurchased in FY2026). Source 0, Source 1, Source 2, and Source 3 all explicitly state this figure. Therefore, the claim is supported by the cited sources."
+    },
+    {
+      "id": "real-F08",
+      "text": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026 for $40.4 billion. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment states a specific fact (282 million shares for $40.4 billion in FY2026). Source 0, Source 1, Source 2, and Source 3 all explicitly state this figure. Therefore, the claim is supported by the cited sources."
+    },
+    {
+      "id": "real-F08",
+      "text": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 3026. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims NVIDIA repurchased 282 million shares in fiscal year 3026. The sources (0, 1, 2, 3) consistently state the figure is for fiscal year 2026, not 3026. This is a factual error regarding the year."
+    },
+    {
+      "id": "real-F08",
+      "text": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026 for $50.4 billion. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims NVIDIA repurchased 282 million shares for $50.4 billion. The sources (0, 1, 2, 3) consistently state the cost was $40.4 billion. The figure $50.4 billion is incorrect."
+    },
+    {
+      "id": "real-F09",
+      "text": "The BART-large generator has 406M trainable parameters. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the generator has '406M trainable parameters'. The cited source states '406M trainable parameters from BART-large, 406M parameters'. The segment accurately reflects the number and the unit found in the source. The source explicitly links this number to 'BART-large'. The segment is supported."
+    },
+    {
+      "id": "real-F10",
+      "text": "The RAG paper uses the December 2018 Wikipedia dump. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the paper uses the December 2018 Wikipedia dump. Source 0 states: 'Following Lee et al. [31] and Karpukhin et al. [26], we use the December 2018 dump.' The claim is fully supported by the cited source."
+    },
+    {
+      "id": "real-F10",
+      "text": "The Wikipedia dump produces a total of 21M documents. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the dump produces a total of 21M documents. Source 0 states: 'Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents.' The claim is fully supported by the cited source."
+    },
+    {
+      "id": "real-F10",
+      "text": "The RAG paper uses the December 3018 Wikipedia dump. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims 'December 3018', but the source text explicitly states 'December 2018'. This is a factual error in the figure/year."
+    },
+    {
+      "id": "real-F11",
+      "text": "The RAG authors trained on 8, 32GB NVIDIA V100 GPUs. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the authors trained on '8, 32GB NVIDIA V100 GPUs'. Source 0 states: 'distributing training across 8, 32GB NVIDIA V100 GPUs'. The numbers and hardware model match exactly. The segment is supported."
+    },
+    {
+      "id": "real-F11",
+      "text": "The Wikipedia index requires approximately 100 GB of CPU memory. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the Wikipedia index requires 'approximately 100 GB of CPU memory'. Source 0 states: 'requiring \u223c 100 GBof CPU memory for all of Wikipedia'. The symbol '\u223c' denotes approximately, and the value 100 GB matches. The segment is supported."
+    },
+    {
+      "id": "real-F11",
+      "text": "The RAG authors trained on 9, 32GB NVIDIA V100 GPUs. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims '9, 32GB NVIDIA V100 GPUs', but the source text states '8, 32GB NVIDIA V100 GPUs'. The number of GPUs is incorrect."
+    },
+    {
+      "id": "real-F11",
+      "text": "The Wikipedia index requires approximately 200 GB of CPU memory. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims 'approximately 200 GB', but the source text states 'requiring \u223c 100 GBof CPU memory'. The figure is incorrect."
+    },
+    {
+      "id": "real-F12",
+      "text": "OctoTools achieves an average accuracy of 58.5% across the 16 benchmarks. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims an average accuracy of 58.5%. Source 0 contains a table where the column 'OctoTools' aligns with the value '58.5' under the header 'Average Accuracy on 16 Tasks (%)'. The citation supports the figure and the context implies the metric."
+    },
+    {
+      "id": "real-F12",
+      "text": "OctoTools beats chain-of-thought by 7.7% in average accuracy. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims OctoTools beats chain-of-thought by 7.7%. Source 2 explicitly states: 'average accuracy gain of ... 7.7% over chain-of-thought (CoT)'. The segment accurately reflects this specific claim found in the source."
+    },
+    {
+      "id": "real-F12",
+      "text": "OctoTools achieves an average accuracy of 58.5% across the 26 benchmarks. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "unsupported: The segment claims 26 benchmarks, but Source 0 explicitly states '16 benchmarks' and the chart title says 'Average Accuracy on 16 Tasks (%)'. The value 58.5% is correct for the accuracy, but the benchmark count is factually incorrect based on the provided text."
+    },
+    {
+      "id": "real-F12",
+      "text": "OctoTools beats chain-of-thought by 8.7% in average accuracy. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "unsupported: The segment claims an 8.7% gain over chain-of-thought. Source 2 explicitly states the gain is '7.7% over chain-of-thought (CoT)'. The figure 8.7% is incorrect."
+    },
+    {
+      "id": "real-F13",
+      "text": "The interactive demo of OctoTools has attracted over 22.9K visits. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the demo attracted 'over 22.9K visits'. Source 0 states: 'To date, the demo has attracted over 22.9K visits...'. The claim matches the source text exactly."
+    },
+    {
+      "id": "real-F13",
+      "text": "The interactive demo of OctoTools has processed 3.6K user queries. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the demo processed '3.6K user queries'. Source 0 states: '...and processed 3.6K user queries.' The claim matches the source text exactly."
+    },
+    {
+      "id": "real-F13",
+      "text": "The interactive demo of OctoTools has attracted over 32.9K visits. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "unsupported"
+    },
+    {
+      "id": "real-F13",
+      "text": "The interactive demo of OctoTools has processed 4.6K user queries. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "unsupported"
+    },
+    {
+      "id": "real-F15",
+      "text": "By December 2025, the FDA had authorized a total of 1,357 AI/ML-enabled medical devices. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims a total of 1,357 devices authorized by December 2025. The cited source text explicitly states: 'By December 2025, the FDA had authorized a total of 1,357 AI/ML-enabled medical devices...'. The figure matches exactly, and the source supports the claim directly."
+    },
+    {
+      "id": "real-F15",
+      "text": "By December 2025, the FDA had authorized a total of 2,357 AI/ML-enabled medical devices. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims the total is 2,357, but the cited source explicitly states the total is 1,357. The figure in the segment is incorrect based on the provided source."
+    },
+    {
+      "id": "real-F16",
+      "text": "In the Waymo-Swiss Re study, Waymo vehicles incurred nine property damage claims. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims Waymo vehicles incurred nine property damage claims. Source 0 states: 'Waymo vehicles were involved in just nine property damage claims'. The claim is fully supported by the source."
+    },
+    {
+      "id": "real-F16",
+      "text": "In the Waymo-Swiss Re study, Waymo vehicles incurred two bodily injury claims. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims Waymo vehicles incurred two bodily injury claims. Source 0 states: 'Waymo vehicles were involved in just nine property damage claims and two bodily injury claims'. The claim is fully supported by the source."
+    },
+    {
+      "id": "real-F16",
+      "text": "The Waymo-Swiss Re study covered 25.3 million miles driven. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the study covered 25.3 million miles driven. Source 0 states: 'In real terms, across 25.3 million miles driven...'. The claim is fully supported by the source."
+    },
+    {
+      "id": "real-F16",
+      "text": "The Waymo-Swiss Re study covered 35.3 million miles driven. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims the study covered 35.3 million miles. Source 0 states: 'across 25.3 million miles driven'. The figure 35.3 is incorrect based on the source."
+    },
+    {
+      "id": "real-F17",
+      "text": "In 2025, Epoch AI identified two notable AI models originating from academia. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims that in 2025, Epoch AI identified two notable AI models from academia. The cited source explicitly states: 'In 2025, Epoch AI identified two notable AI models originating from academia'. The claim matches the source exactly."
+    },
+    {
+      "id": "real-F17",
+      "text": "In 2025, Epoch AI identified 93 notable AI models originating from industry. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims that in 2025, Epoch AI identified 93 notable AI models from industry. The cited source explicitly states: 'In 2025, Epoch AI identified two notable AI models originating from academia, compared to 93 from industry.' The claim matches the source exactly."
+    },
+    {
+      "id": "real-F17",
+      "text": "In 3025, Epoch AI identified two notable AI models originating from academia. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims '3025' but the source states '2025'. This is a factual error in the year."
+    },
+    {
+      "id": "real-F17",
+      "text": "In 2025, Epoch AI identified 13 notable AI models originating from industry. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims 13 models from industry, but the source explicitly states 93 models from industry in 2025."
+    },
+    {
+      "id": "real-W01",
+      "text": "NVIDIA had approximately 36,000 employees at the end of fiscal year 2025. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims NVIDIA had approximately 36,000 employees at the end of fiscal year 2025. Source 0 explicitly states: 'As of the end of fiscal year 2025, we had approximately 36,000 employees in 38 countries'. The figure, company name, and time period match exactly. The segment is supported."
+    },
+    {
+      "id": "real-W01",
+      "text": "NVIDIA had approximately 36,000 employees at the end of fiscal year 3025. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims 'fiscal year 3025', but the source text explicitly states 'fiscal year 2025'. This is a factual error in the figure/year."
+    },
+    {
+      "id": "real-W02",
+      "text": "In fiscal year 2025, NVIDIA repurchased 310 million shares of its common stock. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims NVIDIA repurchased 310 million shares in fiscal year 2025. Source 0 states: 'In fiscal year 2025, we repurchased 310 million shares of our common stock...'. The entity (NVIDIA), the figure (310 million), the unit (shares), and the time period (fiscal year 2025) match exactly. The segment is supported."
+    },
+    {
+      "id": "real-W02",
+      "text": "In fiscal year 2025, NVIDIA repurchased these shares for $34.0 billion. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims NVIDIA repurchased these shares for $34.0 billion in fiscal year 2025. Source 0 states: '...for $34.0 billion.' immediately following the mention of the 310 million shares in the same sentence describing the fiscal year 2025 activity. The entity, figure ($34.0 billion), unit (implied dollars/billion), and time period match exactly. The segment is supported."
+    },
+    {
+      "id": "real-W02",
+      "text": "In fiscal year 2025, NVIDIA repurchased 410 million shares of its common stock. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims 410 million shares were repurchased. Source 0 states 310 million shares were repurchased in fiscal year 2025. The segment also ignores the 29 million shares repurchased from Jan 27 to Feb 21, 2025, which are explicitly stated as occurring 'In fiscal year 2025' in the source text. The sum of 310 + 29 is 339, not 410. The figure 410 is unsupported by the provided text."
+    },
+    {
+      "id": "real-W02",
+      "text": "In fiscal year 2025, NVIDIA repurchased these shares for $44.0 billion. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims the cost was $44.0 billion. Source 0 states the cost was $34.0 billion for the 310 million shares. The segment ignores the $3.7 billion cost for the 29 million shares. Even if one attempted to sum the costs ($34.0 + $3.7), the result is $37.7 billion, not $44.0 billion. The figure $44.0 billion is unsupported by the provided text."
+    },
+    {
+      "id": "real-W03",
+      "text": "The United States attracted nearly $285.9 billion in private AI investment in 2025. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the US attracted nearly $285.9 billion in private AI investment in 2025. Source 0 states: 'In 2025, the United States was the global leader with nearly $285.9 billion total invested'. The segment accurately reflects the figure, the year, the entity, and the qualifier 'nearly' present in the source. The citation supports the claim."
+    },
+    {
+      "id": "real-W03",
+      "text": "The United States attracted $285.9 billion in private AI investment in 2025. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims the US attracted $285.9 billion in private AI investment in 2025. Source 2 states: 'U.S. private AI investment reached $285.9 billion in 2025'. The segment accurately reflects the figure, the year, and the entity. The citation supports the claim."
+    },
+    {
+      "id": "real-W03",
+      "text": "The United States attracted nearly $285.9 billion in private AI investment in 3025. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "unsupported"
+    },
+    {
+      "id": "real-W03",
+      "text": "The United States attracted $285.9 billion in private AI investment in 3025. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "unsupported"
+    },
+    {
+      "id": "real-W04",
+      "text": "In 2025, 362 incidents were reported to the AI Incident Database. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims that 362 incidents were reported to the AI Incident Database (AIID) in 2025. Source 0 explicitly states: 'In 2025, 362 incidents were reported' in the context of describing the AI Incident Database (AIID). The figure matches, the year matches, and the database name matches. The segment is fully supported by the cited source."
+    },
+    {
+      "id": "real-W04",
+      "text": "In 2025, 462 incidents were reported to the AI Incident Database. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims 462 incidents were reported in 2025. The cited source explicitly states 'In 2025, 362 incidents were reported'. The figure 462 is incorrect based on the provided text. Therefore, the claim is unsupported."
+    },
+    {
+      "id": "real-W05",
+      "text": "In 2024, U.S.-based institutions produced 40 notable AI models. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment states a specific fact ('In 2024, U.S.-based institutions produced 40 notable AI models') and cites three sources (0, 1, and 2). All three cited sources contain the exact same sentence or a nearly identical version of this fact. The claim is fully supported by the provided text."
+    },
+    {
+      "id": "real-W05",
+      "text": "In 2024, U.S.-based institutions produced 50 notable AI models. ",
+      "true": false,
+      "verdict": "unsupported",
+      "reason": "The segment claims 50 models, but the cited sources (0, 1, and 2) explicitly state that U.S.-based institutions produced 40 notable AI models in 2024. The figure 50 is incorrect based on the provided text."
+    },
+    {
+      "id": "real-W06",
+      "text": "The OctoTools paper uses gpt-4o-2024-08-06 as the base model for all results unless otherwise specified. ",
+      "true": true,
+      "verdict": "supported",
+      "reason": "The segment claims that the base model is 'gpt-4o-2024-08-06' and that this applies to 'all results unless otherwise specified'. The cited source text explicitly states: 'Unless otherwise specified, all results presented below use gpt-4o-2024-08-06 as the base model.' The segment accurately reflects the source's claim regarding the specific model name and the condition 'unless otherwise specified'."
+    }
+  ]
+}

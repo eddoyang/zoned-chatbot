@@ -5,6 +5,7 @@ How Zoned is scored, and what each phase's results showed. For what Zoned is and
 - [Running it](#running-it)
 - [Golden set](#golden-set)
 - [Final evaluation](#final-evaluation): new PDFs, run once
+- [Phase 6](#phase-6): local models
 - [Phase 5](#phase-5): follow-up questions
 - [Phase 4](#phase-4): verified citations and refusals
 - [Phase 3](#phase-3): tables, hybrid search and reranking
@@ -13,6 +14,7 @@ How Zoned is scored, and what each phase's results showed. For what Zoned is and
 
 ## Running it
 Run these from the top of the repo, with the real corpus ingested.
+Runs use the models in your settings, which are local unless you change them. Phases 1 to 5 and the first final run used Claude and OpenAI.
 ```bash
 # Score a run, saved to eval/runs/phase4/my-run.json
 uv run python eval/run.py phase4/my-run
@@ -25,6 +27,10 @@ uv run python eval/run.py phase4/my-tricky-run --golden eval/golden_tricky.jsonl
 
 # Follow-up questions, each with the questions asked before it
 uv run python eval/run.py phase5/my-followups --golden eval/golden_followups.jsonl
+
+# Score answers again with the passages a run already found, and test a claim checker
+uv run python eval/run.py phase6/my-answers --hits eval/runs/phase6/embed-rerank.json
+uv run python eval/check.py phase6/my-check eval/runs/phase6/answers-v2.json
 
 # Compare two runs
 uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/phase4/citations-v3.json
@@ -50,6 +56,143 @@ Golden set contains 4 different question types
 
 ## Final evaluation
 22/23 answered correctly and 10/10 declined, in one run of 33 questions. Claude wrote the questions, a second Claude agent checked them against the PDFs, and Claude graded the answers. The [main README](../README.md#evaluation) has the details.
+
+### With local models
+The same questions and PDFs, run once with search, answers, checks and charts all local. The code was frozen at the `final-eval-local` tag, and the PDFs went into their own new database.
+
+| Metric | Claude and OpenAI | All local |
+| --- | --- | --- |
+| answered correctly | 22/23 | **22/23** |
+| unanswerable questions declined | 10/10 | **9/10** |
+| wrong citations not flagged by the app | 0 | **0** |
+| claims marked supported | not comparable | **38/40** |
+| median seconds to answer and check | not recorded | 49 |
+
+- **F05, partly right:** it named the benchmark but left out the two scores. Its first reply had them. The PDF's text has "32 . 1" with spaces, so the code didn't find 32.1 in the quote and asked again, and the second reply dropped the scores.
+- **R07, not declined:** asked how many public comments NIST received, it said there were comments on two drafts. That is true, but it doesn't answer the question or say the number isn't given.
+- **P02, right this time:** it said the NIST framework is voluntary. Claude refused this one.
+- **Marked not verified:** F04's runner-up and one extra remark in F06 are both true, but the answers cited passages that don't show them, or none.
+- F05 hasn't been fixed. These questions are only for scoring, so a fix would need new ones to test it.
+- This is the second run of these questions, and the first run's results were known while the local version was built. Nothing was tuned on them. Claude graded both runs.
+- With 33 questions, a difference of one is too small to say which is better.
+- Reading the seven PDFs, with charts, took 32 minutes.
+
+## Phase 6
+
+### Local embeddings
+`qwen3-embedding:0.6b` in Ollama against OpenAI's `text-embedding-3-small`, over the same chunks and the 23 answerable golden-set questions. OpenAI's scores are the saved Phase 3 runs.
+
+| Metric | Dense: OpenAI | Dense: local | + Hybrid: OpenAI | + Hybrid: local | + Rerank: OpenAI | + Rerank: local |
+| --- | --- | --- | --- | --- | --- | --- |
+| attribution@1 | 22/23 | 22/23 | 21/23 | 20/23 | 21/23 | **21/23** |
+| attribution@k | 23/23 | 23/23 | 23/23 | 23/23 | 23/23 | **23/23** |
+| expected_page in hits | 18/23 | 19/23 | 20/23 | 20/23 | 20/23 | **20/23** |
+
+- With reranking, which is what the app uses, the scores are the same.
+- Differences of one question are too small to mean anything on a set this size.
+- Embedding the six PDFs (1,699 chunks) took 8.5 minutes on an M4 with 24 GB.
+- Runs are in `eval/runs/phase6/`.
+
+### Quick test of a local answering model
+`qwen3.5:9b` on 12 hand-picked golden-set questions, before building anything around it. It got the passages from the local search run above, and had to return each claim with a passage number and an exact quote. Thinking was off.
+
+| Metric | Result |
+| --- | --- |
+| answered correctly | 9/9 |
+| unanswerable questions declined | 3/3 |
+| quotes found word for word in the cited passage | 20/20 |
+| time per answer | 19 to 54 s, median 40 s |
+
+- This is a small sample from questions that guided development, graded by Claude, so it only shows the model is worth building on.
+- Around three quarters of the time goes on reading the passages, not writing the answer.
+- The times leave out search, reranking and claim checking. They were taken with other apps open and 11 GB of swap in use, so they may be slower than this Mac can manage.
+- Answers are in `eval/runs/phase6/quick-qwen3.5-9b.json`. They came from a throwaway script, not from the app.
+
+### Local answers and citations
+`qwen3.5:9b` on all 33 golden-set questions, with the passages from the local search run above and Claude still checking the claims. Claude has built-in citations. A local model copies a quote for each claim instead, and code looks for that quote in the passage it names.
+
+| Metric | Claude (Phase 4) | v1 | v2 | v3 | v3, 3 passages |
+| --- | --- | --- | --- | --- | --- |
+| answered correctly | 23/23 | 22/23 | 22/23 | **23/23** | 21/23 |
+| correct refusals | 10/10 | 9/10 | 9/10 | **10/10** | 9/10 |
+| claims marked supported | 41/41 | 41/44 | 37/39 | **40/41** | 36/40 |
+| median seconds to answer | not recorded | 30 | 33 | \* | 24 |
+
+\* v3's own times are too low to use, because Ollama still had most of v2's prompts in memory. Expect about 30 seconds.<br>
+Graded by Claude against the golden set. Notes are in the `.grades.json` files.
+
+- v1 hid a right answer (F03) because the quote joined a table's header to one of its rows. It also guessed a figure from a chart's axis labels (R04), which the checker marked as not verified.
+- v2 asks once more when a quote isn't in the passage, or doesn't contain the claim's figures. That fixed F03 and F12's citation, but asking again about lost quotation marks turned F14 into a refusal.
+- v3 ignores quotation marks and table bars when it looks for a quote, and no longer accepts a bare number as a source. That fixed F14 and R04.
+- In v3, one of F02's four sources doesn't show the claim, which counts as a wrong citation. F09's first claim cites a passage that says BART and not BART-large, and is marked not verified.
+- Three passages instead of five saved about a quarter of the time but lost F06 and half of F07, so it stays at five.
+- These questions guided the fixes, so 23/23 likely overstates how it does on new ones.
+
+### Local claim checking and follow-ups
+`eval/check.py` tests a checker on saved answers. It checks each supported claim from the v2 run above as it was, then again with one figure changed.
+
+| Metric | Claude Haiku | `qwen3.5:9b` |
+| --- | --- | --- |
+| true claims kept | 37/37 | **36/37** |
+| claims with a changed figure caught | 30/30 | **30/30** |
+| median seconds for each check | 1 | 17 |
+
+- The one true claim it turned down is F02, where one of the four sources really doesn't show the figure.
+- A changed figure is an easy mistake to catch, because the quote no longer matches. This doesn't show how it does on subtler ones, such as a wrong cause.
+- Claude supplied the "true" labels, which favours Claude.
+
+With every model local, 4 of 7 answerable follow-ups were correct and nothing was made up for the other 3. After a fix, and with charts added, it was 5 of 7, the same as Claude.
+- F03 and F06 failed with Claude too.
+- F05 first failed because the rewrite swapped the OctoTools paper for the RAG paper from an earlier question. The code now keeps the question as typed when a rewrite loses a name or number from it.
+
+### Charts
+`qwen3.5:9b` describes every picture that covers at least 6% of a page. The six PDFs have 820 of those. It described 681 as charts, skipped the rest as photos or diagrams, and failed on 4. That took about 4.5 hours, and only has to happen once.
+
+`eval/golden_charts.jsonl` has 14 new questions: 8 with a figure printed on the chart, 3 that have to be read from an axis, and 3 that no chart answers. Every model was local.
+
+| Metric | Without charts | With charts |
+| --- | --- | --- |
+| printed figures correct | 2/8 | **8/8** |
+| axis readings correct | 0/3 | **2/3** |
+| unanswerable questions declined | 3/3 | **3/3** |
+
+- The two right answers without charts are figures the text also gives. Of the nine misses, six were refusals. In F06 and F10 it gave a wrong figure that the checker marked as supported, and in F05 it added Mexico's figure to Spain's, marked not verified.
+- With charts, F10 gave "197.9 devices" as if it were exact. The chart has no such label, and about 200 would have been right.
+- F11 is right but marked not verified, because its second source is a different chart.
+- A description can be wrong. Checking a few by eye found parts of stacked charts read too high, and two of Germany's years swapped on p.55 of the 2026 AI Index. No question here depends on those, so the app labels each description and shows the page next to it.
+- Claude wrote these questions from the charts and graded the answers.
+
+### Everything local
+The 33 golden-set questions again, with search, answers, checks and charts all local.
+
+| Metric | Claude and OpenAI (Phase 4) | All local |
+| --- | --- | --- |
+| answered correctly | 23/23 | **23/23** |
+| correct refusals | 10/10 | **9/9**\* |
+| claims marked supported | 41/41 | **41/43** |
+| median seconds to answer and check | not recorded | 45 |
+
+\* R04 asks for US data centre electricity use in 2030. It was unanswerable when charts weren't read. Now the chart on p.41 of the 2026 AI Index answers it, at about 430 TWh, so it isn't counted here.
+
+- The two claims marked not verified are the same as in v3 above, F02 and F09. F02 has one wrong citation.
+- Adding 681 chart descriptions didn't push out any passage these questions need: the right page was found for 21/23, against 20/23 before.
+- Single answers took from 14 to 93 seconds, without search.
+- These questions guided development. The [final evaluation](#final-evaluation) is the one to compare.
+
+### Switching to Claude in the app
+The switch keeps search, charts and follow-ups local, and has Claude write and check the answer. These are the same questions as above, on the same database.
+
+| Metric | All local | Claude switch |
+| --- | --- | --- |
+| golden set, answered correctly | 23/23 | **23/23** |
+| golden set, correct refusals | 9/9 | **9/9** |
+| chart questions, answered correctly | 10/11 | **9/11** |
+| chart questions, declined | 3/3 | **3/3** |
+| median seconds to answer and check, golden set | 45 | **3** |
+
+- As in earlier phases, 4 of Claude's refusals decline in words and add a related fact.
+- F10 calls 198 radiology devices a running total when it's for 2025 alone, and was marked not verified. F11 gives the right peak but also calls another month the peak.
+- These questions guided development, and Claude graded its own answers. The final questions weren't run on this mix.
 
 ## Phase 5
 

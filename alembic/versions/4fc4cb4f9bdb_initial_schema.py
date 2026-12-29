@@ -9,6 +9,7 @@ Create Date: 2026-08-20 00:34:23.011751
 from collections.abc import Sequence
 
 from alembic import op
+from zoned_chatbot.config import EMBED_DIM
 
 # revision identifiers, used by Alembic.
 revision: str = "4fc4cb4f9bdb"
@@ -31,7 +32,8 @@ def upgrade() -> None:
         );
     """)
 
-    op.execute("""
+    # 1536 unless EMBED_MODEL picks a model with another vector size
+    op.execute(f"""
         CREATE TABLE chunks (
             id            BIGSERIAL PRIMARY KEY,
             doc_id        BIGINT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
@@ -42,7 +44,7 @@ def upgrade() -> None:
             char_start    INT,
             char_end      INT,
             chunk_type    TEXT NOT NULL DEFAULT 'prose',
-            embedding     VECTOR(1536),
+            embedding     VECTOR({EMBED_DIM}),
             tsv           TSVECTOR GENERATED ALWAYS AS (to_tsvector('english', content)) STORED,
             UNIQUE (doc_id, chunk_index)
         );

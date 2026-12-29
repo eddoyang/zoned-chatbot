@@ -1,0 +1,167 @@
+{
+  "real-F01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F02": {
+    "graded_by": "claude",
+    "note": "One of its four sources (p.62) only shows the 2023 charge.",
+    "verdict": "correct"
+  },
+  "real-F03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F07": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F09": {
+    "graded_by": "claude",
+    "note": "The first claim cites a passage that says BART, not BART-large. Marked not verified.",
+    "verdict": "correct"
+  },
+  "real-F10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F11": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F12": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F13": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F14": {
+    "graded_by": "claude",
+    "note": "Right on the first try, but the quotes had lost their quotation marks. Asked again, it refused.",
+    "verdict": "wrong"
+  },
+  "real-F15": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F16": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F17": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R04": {
+    "graded_by": "claude",
+    "note": "Guessed 1,000 TWh from a chart's axis labels. Marked not verified.",
+    "verdict": "wrong"
+  },
+  "real-R05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R07": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R09": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  }
+}

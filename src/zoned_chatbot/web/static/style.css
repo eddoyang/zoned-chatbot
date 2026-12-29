@@ -422,6 +422,13 @@ button.primary:disabled {
   font-size: 14px;
 }
 
+.sources .chart-note {
+  grid-column: 2;
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-style: italic;
+}
+
 .sources blockquote {
   grid-column: 2;
   margin: 2px 0 0;
@@ -474,19 +481,44 @@ button.primary:disabled {
   color: var(--quiet);
 }
 
+.writer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.writer select {
+  padding: 4px 6px;
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+}
+
+.entry .by {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
 .ask-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
   margin-top: 8px;
   font-size: 13px;
   color: var(--quiet);
 }
 
-.ask-row .link {
+#topic-note {
   margin-right: auto;
-  font-size: 13px;
+}
+
+#new-topic {
+  padding-inline: 10px;
   white-space: nowrap;
 }
 

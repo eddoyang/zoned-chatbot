@@ -10,6 +10,8 @@ from zoned_chatbot.pipelines.followup import stand_alone
 
 @pytest.fixture
 def claude(monkeypatch):
+    monkeypatch.setattr(followup, "REWRITE_MODEL", "claude-test")
+
     def reply(question, stop="end_turn"):
         sent = []
 
@@ -51,3 +53,18 @@ def test_cut_off_rewrite_is_an_error(claude):
     claude("What were", stop="max_tokens")
     with pytest.raises(RuntimeError, match="stopped early"):
         stand_alone("what about 2025?", ["Sales in 2026?"])
+
+
+def test_a_local_model_can_rewrite(monkeypatch):
+    monkeypatch.setattr(followup, "REWRITE_MODEL", "qwen3.5:9b")
+    full = json.dumps({"question": "What were 2025 sales? "})
+    monkeypatch.setattr(followup, "chat", lambda *_: full)
+    assert stand_alone("what about 2025?", ["Q"]) == "What were 2025 sales?"
+
+
+def test_a_local_rewrite_that_loses_a_name_is_not_used(monkeypatch):
+    monkeypatch.setattr(followup, "REWRITE_MODEL", "qwen3.5:9b")
+    full = json.dumps({"question": "What model does the RAG paper use?"})
+    monkeypatch.setattr(followup, "chat", lambda *_: full)
+    question = "What model does the OctoTools paper use?"
+    assert stand_alone(question, ["What does the RAG paper do?"]) == question

@@ -1,0 +1,72 @@
+{
+  "chart-F01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F02": {
+    "graded_by": "claude",
+    "note": "Adds \"in 2026\", which is the year of the leaderboard.",
+    "verdict": "correct"
+  },
+  "chart-F03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F07": {
+    "graded_by": "claude",
+    "note": "Also gives Texas's share of US AI job postings (8.10%), which is right but wasn't asked for.",
+    "verdict": "correct"
+  },
+  "chart-F08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F09": {
+    "graded_by": "claude",
+    "note": "Read from the 2025 report's chart, which shows about 87,000. The 2026 report's chart shows about 91,000.",
+    "verdict": "correct"
+  },
+  "chart-F10": {
+    "graded_by": "claude",
+    "note": "Gives 197.9 devices as if it were exact. The chart has no such label. About 200 would have been right.",
+    "verdict": "wrong"
+  },
+  "chart-F11": {
+    "graded_by": "claude",
+    "note": "Marked not verified, because its second source is a different chart that puts the peak in another month.",
+    "verdict": "correct"
+  },
+  "chart-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-R03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  }
+}

@@ -40,7 +40,7 @@ def _converter() -> DocumentConverter:
     )
 
 
-def _load(path: Path) -> DoclingDocument:
+def load(path: Path) -> DoclingDocument:
     """Docling is slow, so keep its output. Delete data/parsed to parse afresh."""
     cached = cache_file(hashlib.sha256(path.read_bytes()).hexdigest())
 
@@ -119,7 +119,7 @@ def from_docling(doc: DoclingDocument) -> ParsedDoc:
 
 
 def parse(path: Path) -> ParsedDoc:
-    return from_docling(_load(path))
+    return from_docling(load(path))
 
 
 def page_at(parsed: ParsedDoc, char_offset: int) -> int | None:

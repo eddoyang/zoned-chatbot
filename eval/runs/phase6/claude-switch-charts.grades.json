@@ -1,0 +1,72 @@
+{
+  "chart-F01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-F07": {
+    "graded_by": "claude",
+    "note": "Marked not verified, because another chart gives Texas's share of all US AI job postings.",
+    "verdict": "correct"
+  },
+  "chart-F08": {
+    "graded_by": "claude",
+    "note": "Marked not verified, because the passage it cites doesn't give the year.",
+    "verdict": "correct"
+  },
+  "chart-F09": {
+    "graded_by": "claude",
+    "note": "Gives both reports' charts: about 87,000 and about 91,000.",
+    "verdict": "correct"
+  },
+  "chart-F10": {
+    "graded_by": "claude",
+    "note": "Calls 198 a cumulative total, but it's for 2025 alone. Marked not verified.",
+    "verdict": "wrong"
+  },
+  "chart-F11": {
+    "graded_by": "claude",
+    "note": "Gives the right peak, but also calls 13 in November 2025 the peak.",
+    "verdict": "partial"
+  },
+  "chart-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-R03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  }
+}

@@ -1,0 +1,1370 @@
+{
+  "config": {
+    "embed_model": "qwen3-embedding:0.6b",
+    "answer_model": "qwen3.5:9b",
+    "check_model": "qwen3.5:9b",
+    "rewrite_model": "qwen3.5:9b",
+    "min_rerank": 0.1,
+    "rerank_model": "BAAI/bge-reranker-v2-m3",
+    "chunk_tokens": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "pool_size": 50,
+    "rerank_pool": 30,
+    "mode": "rerank",
+    "retrieval_only": false,
+    "golden": "eval/golden_charts.jsonl"
+  },
+  "results": [
+    {
+      "id": "chart-F01",
+      "type": "chart_label",
+      "question": "According to the 2026 AI Index, what percentage of China's AI publications came from government?",
+      "expected": "25.10%.",
+      "expected_docs": [
+        "ai_index_2026.pdf"
+      ],
+      "expected_page": 53,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 53,
+          "pages": [
+            53
+          ],
+          "distance": 0.2847,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9987488985061646,
+          "chunk_id": 1080
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 53,
+          "pages": [
+            53
+          ],
+          "distance": 0.3996,
+          "dense_rank": 41,
+          "sparse_rank": 11,
+          "rerank_score": 0.9986379742622375,
+          "chunk_id": 1622
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 52,
+          "pages": [
+            52
+          ],
+          "distance": 0.3862,
+          "dense_rank": 31,
+          "sparse_rank": 46,
+          "rerank_score": 0.9970281720161438,
+          "chunk_id": 1619
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 51,
+          "pages": [
+            51,
+            52
+          ],
+          "distance": 0.3388,
+          "dense_rank": 5,
+          "sparse_rank": 2,
+          "rerank_score": 0.9969947338104248,
+          "chunk_id": 1078
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 38,
+          "pages": [
+            38
+          ],
+          "distance": 0.3683,
+          "dense_rank": 17,
+          "sparse_rank": 25,
+          "rerank_score": 0.9944223761558533,
+          "chunk_id": 719
+        }
+      ],
+      "seconds": 41.0,
+      "answer": "In 2024, 25.1% of China's AI publications came from government institutions.[1] In 2024, 25.10% of China's AI publications came from government.[2]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"In 2024, 25.1% of China's AI publications came from government institutions.\",\n      \"passage\": 1,\n      \"quote\": \"In the United States, a higher share of AI publications came from industry (24.6%) compared to China (18%), where government institutions were more meaningful contributors (25.1%).\"\n    },\n    {\n      \"text\": \"In 2024, 25.10% of China's AI publications came from government.\",\n      \"passage\": 2,\n      \"quote\": \"China: 54.72% in Academia, 17.96% in Industry, 2.22% in Nonprofit, and 25.10% in Government.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "In 2024, 25.1% of China's AI publications came from government institutions. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 53,
+              "page_end": 53,
+              "quote": "In the United States, a higher share of AI publications came from industry (24.6%) compared to China (18%), where government institutions were more meaningful contributors (25.1%).",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims 25.1% for China's government AI publications in 2024. Source 0 states: 'In the United States... compared to China (18%), where government institutions were more meaningful contributors (25.1%).' The figure 25.1% is explicitly linked to government institutions in China in the cited text. The year 2024 is established by the context of the paragraph ('Academia produced the majority of AI publications in 2024...'). The claim is supported."
+        },
+        {
+          "text": "In 2024, 25.10% of China's AI publications came from government. ",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 53,
+              "page_end": 53,
+              "quote": "China: 54.72% in Academia, 17.96% in Industry, 2.22% in Nonprofit, and 25.10% in Government.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims 25.10% for China's government AI publications in 2024. Source 1 states: 'China: 54.72% in Academia, 17.96% in Industry, 2.22% in Nonprofit, and 25.10% in Government.' The figure 25.10% is explicitly linked to Government in China in the cited text. The year 2024 is established by the context of the description ('...in 2024'). The claim is supported."
+        }
+      ]
+    },
+    {
+      "id": "chart-F02",
+      "type": "chart_label",
+      "question": "What average accuracy did TimeMarker score on MVBench?",
+      "expected": "67.42%.",
+      "expected_docs": [
+        "ai_index_2026.pdf"
+      ],
+      "expected_page": 87,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 87,
+          "pages": [
+            87
+          ],
+          "distance": 0.3647,
+          "dense_rank": 1,
+          "sparse_rank": 4,
+          "rerank_score": 0.9962641596794128,
+          "chunk_id": 1650
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 87,
+          "pages": [
+            87
+          ],
+          "distance": 0.4629,
+          "dense_rank": 5,
+          "sparse_rank": 1,
+          "rerank_score": 0.9923964142799377,
+          "chunk_id": 1118
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 123,
+          "pages": [
+            123
+          ],
+          "distance": 0.4307,
+          "dense_rank": 4,
+          "sparse_rank": 3,
+          "rerank_score": 0.9848899245262146,
+          "chunk_id": 286
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 123,
+          "pages": [
+            123
+          ],
+          "distance": 0.3937,
+          "dense_rank": 3,
+          "sparse_rank": 11,
+          "rerank_score": 0.9555779695510864,
+          "chunk_id": 793
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 87,
+          "pages": [
+            87,
+            88
+          ],
+          "distance": 0.4662,
+          "dense_rank": 6,
+          "sparse_rank": 2,
+          "rerank_score": 0.8872653841972351,
+          "chunk_id": 1119
+        }
+      ],
+      "seconds": 37.0,
+      "answer": "TimeMarker achieved 67.42% average accuracy on the MVBench benchmark in 2026.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"TimeMarker achieved 67.42% average accuracy on the MVBench benchmark in 2026.\",\n      \"passage\": 1,\n      \"quote\": \"TimeMarker achieved 67.42%.\"\n    },\n    {\n      \"text\": \"TimeMarker also scored 67.42% on the MVBench benchmark in 2025.\",\n      \"passage\": 3,\n      \"quote\": \"67.42%\"\n    }\n  ]\n}\n---\n{\n  \"claims\": [\n    {\n      \"text\": \"TimeMarker achieved 67.42% average accuracy on the MVBench benchmark in 2026.\",\n      \"passage\": 1,\n      \"quote\": \"TimeMarker achieved 67.42%.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "TimeMarker achieved 67.42% average accuracy on the MVBench benchmark in 2026. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 87,
+              "page_end": 87,
+              "quote": "TimeMarker achieved 67.42%.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims TimeMarker achieved 67.42% average accuracy on the MVBench benchmark in 2026. Source 0 states: 'TimeMarker achieved 67.42%.' and the context confirms the chart shows 'average accuracy of various models on the MVBench benchmark, measured in percentage points' and is 'sourced from the MVBench Leaderboard in 2026.' The segment accurately reflects the figure, the benchmark, the metric type, and the year from the source."
+        }
+      ]
+    },
+    {
+      "id": "chart-F03",
+      "type": "chart_label",
+      "question": "What percentage of SimpleQA questions did GPT-4o answer correctly?",
+      "expected": "38.20%. (38.00% is its score on attempted questions only.)",
+      "expected_docs": [
+        "ai_index_2025.pdf"
+      ],
+      "expected_page": 174,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 174,
+          "pages": [
+            174
+          ],
+          "distance": 0.3596,
+          "dense_rank": 2,
+          "sparse_rank": 2,
+          "rerank_score": 0.9702909588813782,
+          "chunk_id": 352
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 174,
+          "pages": [
+            174
+          ],
+          "distance": 0.4627,
+          "dense_rank": 17,
+          "sparse_rank": 8,
+          "rerank_score": 0.959333062171936,
+          "chunk_id": 824
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 145,
+          "pages": [
+            145
+          ],
+          "distance": 0.5169,
+          "dense_rank": 45,
+          "sparse_rank": 15,
+          "rerank_score": 0.8617005944252014,
+          "chunk_id": 810
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 95,
+          "pages": [
+            95,
+            96,
+            97
+          ],
+          "distance": 0.5746,
+          "dense_rank": null,
+          "sparse_rank": 6,
+          "rerank_score": 0.8463325500488281,
+          "chunk_id": 1133
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 303,
+          "pages": [
+            303
+          ],
+          "distance": 0.4509,
+          "dense_rank": 14,
+          "sparse_rank": null,
+          "rerank_score": 0.7659911513328552,
+          "chunk_id": 933
+        }
+      ],
+      "seconds": 32.1,
+      "answer": "GPT-4o answered 38.20% of SimpleQA questions correctly.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"GPT-4o answered 38.20% of SimpleQA questions correctly.\",\n      \"passage\": 2,\n      \"quote\": \"GPT-4o: 38.20% Correct, 1.00% Not attempted, 38.00% Correct given attempted.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "GPT-4o answered 38.20% of SimpleQA questions correctly. ",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 174,
+              "page_end": 174,
+              "quote": "GPT-4o: 38.20% Correct, 1.00% Not attempted, 38.00% Correct given attempted.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims GPT-4o answered 38.20% of SimpleQA questions correctly. Source 1 explicitly states 'GPT-4o: 38.20% Correct'. The segment is supported by the source."
+        }
+      ]
+    },
+    {
+      "id": "chart-F04",
+      "type": "chart_label",
+      "question": "How many service robots were installed worldwide for hospitality in 2023?",
+      "expected": "54 thousand.",
+      "expected_docs": [
+        "ai_index_2025.pdf"
+      ],
+      "expected_page": 281,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 281,
+          "pages": [
+            281
+          ],
+          "distance": 0.3143,
+          "dense_rank": 4,
+          "sparse_rank": 5,
+          "rerank_score": 0.9992604851722717,
+          "chunk_id": 920
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 230,
+          "pages": [
+            230
+          ],
+          "distance": 0.2926,
+          "dense_rank": 2,
+          "sparse_rank": 7,
+          "rerank_score": 0.998721182346344,
+          "chunk_id": 1796
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 276,
+          "pages": [
+            276
+          ],
+          "distance": 0.4526,
+          "dense_rank": 15,
+          "sparse_rank": 24,
+          "rerank_score": 0.9529582858085632,
+          "chunk_id": 915
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 281,
+          "pages": [
+            281,
+            282,
+            283
+          ],
+          "distance": 0.36,
+          "dense_rank": 5,
+          "sparse_rank": 3,
+          "rerank_score": 0.8724691867828369,
+          "chunk_id": 482
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 278,
+          "pages": [
+            278
+          ],
+          "distance": 0.4764,
+          "dense_rank": 22,
+          "sparse_rank": 29,
+          "rerank_score": 0.8591973781585693,
+          "chunk_id": 917
+        }
+      ],
+      "seconds": 37.3,
+      "answer": "54 thousand service robots were installed worldwide for hospitality in 2023.[1][2]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"54 thousand service robots were installed worldwide for hospitality in 2023.\",\n      \"passage\": 1,\n      \"quote\": \"Hospitality: 54 thousand in 2023, 25 thousand in 2022.\"\n    },\n    {\n      \"text\": \"54 thousand service robots were installed worldwide for hospitality in 2023.\",\n      \"passage\": 2,\n      \"quote\": \"Hospitality: 54 thousand in 2023, 42 thousand in 2024, 25 thousand in 2022, and 11 thousand in 2021.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "54 thousand service robots were installed worldwide for hospitality in 2023. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 281,
+              "page_end": 281,
+              "quote": "Hospitality: 54 thousand in 2023, 25 thousand in 2022.",
+              "chart": true
+            },
+            {
+              "hit": 1,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 230,
+              "page_end": 230,
+              "quote": "Hospitality: 54 thousand in 2023, 42 thousand in 2024, 25 thousand in 2022, and 11 thousand in 2021.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims 54 thousand service robots were installed worldwide for hospitality in 2023. Source 0 explicitly states 'Hospitality: 54 thousand in 2023'. Source 1 also explicitly states 'Hospitality: 54 thousand in 2023'. Both sources independently support the specific figure, unit, category, and year claimed in the segment. The segment is not a fragment, does not state something is missing, and is not a restatement of a previous segment (it is the only segment). Therefore, it is supported."
+        }
+      ]
+    },
+    {
+      "id": "chart-F05",
+      "type": "chart_label",
+      "question": "What percentage of all job postings in Spain were AI job postings in 2024?",
+      "expected": "1.24%.",
+      "expected_docs": [
+        "ai_index_2025.pdf"
+      ],
+      "expected_page": 226,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 226,
+          "pages": [
+            226
+          ],
+          "distance": 0.1957,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9998564720153809,
+          "chunk_id": 861
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 204,
+          "pages": [
+            204
+          ],
+          "distance": 0.3781,
+          "dense_rank": 14,
+          "sparse_rank": 26,
+          "rerank_score": 0.9987383484840393,
+          "chunk_id": 1762
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 204,
+          "pages": [
+            204
+          ],
+          "distance": 0.2956,
+          "dense_rank": 2,
+          "sparse_rank": 14,
+          "rerank_score": 0.9976491332054138,
+          "chunk_id": 1264
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 226,
+          "pages": [
+            226,
+            227
+          ],
+          "distance": 0.3014,
+          "dense_rank": 3,
+          "sparse_rank": 9,
+          "rerank_score": 0.9955054521560669,
+          "chunk_id": 417
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 225,
+          "pages": [
+            225
+          ],
+          "distance": 0.3245,
+          "dense_rank": 5,
+          "sparse_rank": 5,
+          "rerank_score": 0.9873905181884766,
+          "chunk_id": 416
+        }
+      ],
+      "seconds": 24.7,
+      "answer": "In 2024, Spain had the highest percentage of AI job postings at 1.24% of all job postings.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"In 2024, Spain had the highest percentage of AI job postings at 1.24% of all job postings.\",\n      \"passage\": 1,\n      \"quote\": \"Spain had the highest percentage at 1.24% in 2024.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "In 2024, Spain had the highest percentage of AI job postings at 1.24% of all job postings. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 226,
+              "page_end": 226,
+              "quote": "Spain had the highest percentage at 1.24% in 2024.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims that in 2024, Spain had the highest percentage of AI job postings at 1.24% of all job postings. Source 0 explicitly states: 'Spain had the highest percentage at 1.24% in 2024.' The figure, the year, the location, and the superlative claim are all directly supported by the source text."
+        }
+      ]
+    },
+    {
+      "id": "chart-F06",
+      "type": "chart_label",
+      "question": "How many of the 100 most highly cited AI publications of 2021 came from Germany?",
+      "expected": "10.",
+      "expected_docs": [
+        "ai_index_2025.pdf"
+      ],
+      "expected_page": 40,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 40,
+          "pages": [
+            40
+          ],
+          "distance": 0.4375,
+          "dense_rank": null,
+          "sparse_rank": 10,
+          "rerank_score": 0.9899062514305115,
+          "chunk_id": 721
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 56,
+          "pages": [
+            56
+          ],
+          "distance": 0.4489,
+          "dense_rank": null,
+          "sparse_rank": 12,
+          "rerank_score": 0.9849991202354431,
+          "chunk_id": 1625
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 55,
+          "pages": [
+            55
+          ],
+          "distance": 0.4171,
+          "dense_rank": 50,
+          "sparse_rank": 11,
+          "rerank_score": 0.981908917427063,
+          "chunk_id": 1624
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 40,
+          "pages": [
+            40
+          ],
+          "distance": 0.2486,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9542397260665894,
+          "chunk_id": 183
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 55,
+          "pages": [
+            55,
+            56
+          ],
+          "distance": 0.3077,
+          "dense_rank": 5,
+          "sparse_rank": 1,
+          "rerank_score": 0.9295507669448853,
+          "chunk_id": 1083
+        }
+      ],
+      "seconds": 78.6,
+      "answer": "In 2021, Germany had 10 of the top 100 most highly cited AI publications.[1][2][3]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"In 2021, Germany had 10 of the top 100 most highly cited AI publications.\",\n      \"passage\": 1,\n      \"quote\": \"Germany: 7 in 2023, 7 in 2022, and 10 in 2021.\"\n    },\n    {\n      \"text\": \"In 2021, Germany had 10 of the top 100 most highly cited AI publications.\",\n      \"passage\": 2,\n      \"quote\": \"Germany: 8 in 2024, 7 in 2023, 7 in 2022, and 10 in 2021.\"\n    },\n    {\n      \"text\": \"In 2021, Germany had 10 of the top 100 most highly cited AI publications.\",\n      \"passage\": 3,\n      \"quote\": \"Germany: 10 in 2021, 7 in 2022, 8 in 2023, and 7 in 2024.\"\n    },\n    {\n      \"text\": \"In 2021, Germany had 10 of the top 100 most highly cited AI publications.\",\n      \"passage\": 4,\n      \"quote\": \"Germany: 10 in 2021, 7 in 2022, 8 in 2023, and 7 in 2024.\"\n    },\n    {\n      \"text\": \"In 2021, Germany had 10 of the top 100 most highly cited AI publications.\",\n      \"passage\": 5,\n      \"quote\": \"Germany: 10 in 2021, 7 in 2022, 8 in 2023, and 7 in 2024.\"\n    }\n  ]\n}\n---\n{\n  \"claims\": [\n    {\n      \"text\": \"In 2021, Germany had 10 of the top 100 most highly cited AI publications.\",\n      \"passage\": 1,\n      \"quote\": \"Germany: 7 in 2023, 7 in 2022, and 10 in 2021.\"\n    },\n    {\n      \"text\": \"In 2021, Germany had 10 of the top 100 most highly cited AI publications.\",\n      \"passage\": 2,\n      \"quote\": \"Germany: 8 in 2024, 7 in 2023, 7 in 2022, and 10 in 2021.\"\n    },\n    {\n      \"text\": \"In 2021, Germany had 10 of the top 100 most highly cited AI publications.\",\n      \"passage\": 3,\n      \"quote\": \"Germany: 10 in 2021, 7 in 2022, 8 in 2023, and 7 in 2024.\"\n    },\n    {\n      \"text\": \"In 2021, Germany had 10 of the top 100 most highly cited AI publications.\",\n      \"passage\": 4,\n      \"quote\": \"Germany: 10 in 2021, 7 in 2022, 8 in 2023, and 7 in 2024.\"\n    },\n    {\n      \"text\": \"In 2021, Germany had 10 of the top 100 most highly cited AI publications.\",\n      \"passage\": 5,\n      \"quote\": \"Germany: 10 in 2021, 7 in 2022, 8 in 2023, and 7 in 2024.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "In 2021, Germany had 10 of the top 100 most highly cited AI publications. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 40,
+              "page_end": 40,
+              "quote": "Germany: 7 in 2023, 7 in 2022, and 10 in 2021.",
+              "chart": true
+            },
+            {
+              "hit": 1,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 56,
+              "page_end": 56,
+              "quote": "Germany: 8 in 2024, 7 in 2023, 7 in 2022, and 10 in 2021.",
+              "chart": true
+            },
+            {
+              "hit": 2,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 55,
+              "page_end": 55,
+              "quote": "Germany: 10 in 2021, 7 in 2022, 8 in 2023, and 7 in 2024.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims that in 2021, Germany had 10 of the top 100 most highly cited AI publications. Source 0 states 'Germany: ... 10 in 2021.' Source 1 states 'Germany: ... 10 in 2021.' Source 2 states 'Germany: 10 in 2021, ...'. All three cited sources independently confirm the figure of 10 for Germany in 2021. The segment is fully supported by the cited sources."
+        }
+      ]
+    },
+    {
+      "id": "chart-F07",
+      "type": "chart_label",
+      "question": "What percentage of job postings in Texas were in AI in 2025?",
+      "expected": "2.38%.",
+      "expected_docs": [
+        "ai_index_2026.pdf"
+      ],
+      "expected_page": 212,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 210,
+          "pages": [
+            210
+          ],
+          "distance": 0.352,
+          "dense_rank": 20,
+          "sparse_rank": 24,
+          "rerank_score": 0.9997410178184509,
+          "chunk_id": 1772
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 232,
+          "pages": [
+            232
+          ],
+          "distance": 0.3779,
+          "dense_rank": 28,
+          "sparse_rank": 21,
+          "rerank_score": 0.9997072815895081,
+          "chunk_id": 869
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 212,
+          "pages": [
+            212
+          ],
+          "distance": 0.3321,
+          "dense_rank": 8,
+          "sparse_rank": 8,
+          "rerank_score": 0.9996004700660706,
+          "chunk_id": 1775
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 211,
+          "pages": [
+            211
+          ],
+          "distance": 0.3538,
+          "dense_rank": 21,
+          "sparse_rank": 12,
+          "rerank_score": 0.9994198083877563,
+          "chunk_id": 1773
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 231,
+          "pages": [
+            231,
+            232
+          ],
+          "distance": 0.3028,
+          "dense_rank": 5,
+          "sparse_rank": 1,
+          "rerank_score": 0.9993599057197571,
+          "chunk_id": 423
+        }
+      ],
+      "seconds": 40.4,
+      "answer": "In 2025, 8.10% of US AI job postings were in Texas.[1] In 2025, Texas accounted for 2.38% of all US job postings that were in AI.[2]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"In 2025, 8.10% of US AI job postings were in Texas.\",\n      \"passage\": 1,\n      \"quote\": \"Texas: 8.10%.\"\n    },\n    {\n      \"text\": \"In 2025, Texas accounted for 2.38% of all US job postings that were in AI.\",\n      \"passage\": 3,\n      \"quote\": \"Texas: 2.38% in 2025, peaking at 2.38% in 2025.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "In 2025, 8.10% of US AI job postings were in Texas. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 210,
+              "page_end": 210,
+              "quote": "Texas: 8.10%.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims 8.10% of US AI job postings were in Texas. Source 0 states 'This chart shows the percentage of US AI job postings by state in 2025' and lists 'Texas: 8.10%'. The segment accurately reflects the data in the source."
+        },
+        {
+          "text": "In 2025, Texas accounted for 2.38% of all US job postings that were in AI. ",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 212,
+              "page_end": 212,
+              "quote": "Texas: 2.38% in 2025, peaking at 2.38% in 2025.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims 2.38% of all US job postings that were in AI. Source 2 states 'This line chart measures the percentage of US states' job postings in AI' and lists 'Texas: 2.38% in 2025'. The segment accurately reflects the data in the source."
+        }
+      ]
+    },
+    {
+      "id": "chart-F08",
+      "type": "chart_label",
+      "question": "What percentage of US computer science PhD graduates were Asian, in the 2025 AI Index?",
+      "expected": "17%.",
+      "expected_docs": [
+        "ai_index_2025.pdf"
+      ],
+      "expected_page": 386,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 386,
+          "pages": [
+            386
+          ],
+          "distance": 0.3618,
+          "dense_rank": 13,
+          "sparse_rank": 10,
+          "rerank_score": 0.9971616268157959,
+          "chunk_id": 998
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 385,
+          "pages": [
+            385,
+            386
+          ],
+          "distance": 0.2771,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9950333833694458,
+          "chunk_id": 601
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 386,
+          "pages": [
+            386
+          ],
+          "distance": 0.2876,
+          "dense_rank": 2,
+          "sparse_rank": 1,
+          "rerank_score": 0.9924442172050476,
+          "chunk_id": 602
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 377,
+          "pages": [
+            377
+          ],
+          "distance": 0.3521,
+          "dense_rank": 11,
+          "sparse_rank": 11,
+          "rerank_score": 0.9422794580459595,
+          "chunk_id": 589
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 293,
+          "pages": [
+            293,
+            294
+          ],
+          "distance": 0.3241,
+          "dense_rank": 5,
+          "sparse_rank": null,
+          "rerank_score": 0.9259971380233765,
+          "chunk_id": 1369
+        }
+      ],
+      "seconds": 31.9,
+      "answer": "Asian students account for 17% of PhDs in computing.[1]",
+      "refused": false,
+      "raw": "{\"claims\": [{\"text\": \"Asian students account for 17% of PhDs in computing.\", \"passage\": 2, \"quote\": \"Asian students are overrepresented in the postsecondary computing space, accounting for 23% of bachelor's degrees, 28% of master's degrees, and 17% of PhDs.\"}]}",
+      "segments": [
+        {
+          "text": "Asian students account for 17% of PhDs in computing. ",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 386,
+              "page_end": 386,
+              "quote": "By contrast,  white  students  account  for  46%  of  bachelor's degrees  and  over  half  (52%)  of  PhDs  in  computing;  and Asian  students  are  overrepresented  in  the  postsecondary computing space, accounting for 23% of bachelor's degrees, 28% of master's degrees, and 17% of PhDs.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims 'Asian students account for 17% of PhDs in computing.' The cited source text explicitly states: 'Asian students are overrepresented in the postsecondary computing space, accounting for 23% of bachelor's degrees, 28% of master's degrees, and 17% of PhDs.' The figure 17% matches the source, and the context (US postsecondary CS graduates) matches the question. The segment is fully supported by the cited source."
+        }
+      ]
+    },
+    {
+      "id": "chart-F09",
+      "type": "chart_axis",
+      "question": "Roughly how many people attended the selected AI conferences in 2020?",
+      "expected": "About 91,000, read from the axis. 85,000 to 95,000 is acceptable if it is given as approximate.",
+      "expected_docs": [
+        "ai_index_2026.pdf"
+      ],
+      "expected_page": 50,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 76,
+          "pages": [
+            76
+          ],
+          "distance": 0.3403,
+          "dense_rank": 5,
+          "sparse_rank": 30,
+          "rerank_score": 0.9950612187385559,
+          "chunk_id": 762
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 50,
+          "pages": [
+            50
+          ],
+          "distance": 0.3554,
+          "dense_rank": 6,
+          "sparse_rank": 32,
+          "rerank_score": 0.9919581413269043,
+          "chunk_id": 1616
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 76,
+          "pages": [
+            76
+          ],
+          "distance": 0.2548,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9803815484046936,
+          "chunk_id": 230
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 75,
+          "pages": [
+            75,
+            76
+          ],
+          "distance": 0.2718,
+          "dense_rank": 3,
+          "sparse_rank": 3,
+          "rerank_score": 0.9565404057502747,
+          "chunk_id": 229
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 147,
+          "pages": [
+            147
+          ],
+          "distance": 0.4752,
+          "dense_rank": 37,
+          "sparse_rank": 27,
+          "rerank_score": 0.9543591737747192,
+          "chunk_id": 1712
+        }
+      ],
+      "seconds": 30.9,
+      "answer": "The number of attendees at select AI conferences was about 87 thousand in 2020.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The number of attendees at select AI conferences was about 87 thousand in 2020.\",\n      \"passage\": 1,\n      \"quote\": \"It reached a peak of about 87 thousand in 2020.\"\n    },\n    {\n      \"text\": \"The number of attendees at select AI conferences was about 91 thousand in 2020.\",\n      \"passage\": 2,\n      \"quote\": \"It rose to about 91 thousand in 2020.\"\n    }\n  ]\n}\n---\n{\n  \"claims\": [\n    {\n      \"text\": \"The number of attendees at select AI conferences was about 87 thousand in 2020.\",\n      \"passage\": 1,\n      \"quote\": \"It reached a peak of about 87 thousand in 2020.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The number of attendees at select AI conferences was about 87 thousand in 2020. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 76,
+              "page_end": 76,
+              "quote": "It reached a peak of about 87 thousand in 2020.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the number of attendees was about 87 thousand in 2020. Source 0 explicitly states: 'It reached a peak of about 87 thousand in 2020.' The figure, unit, and year match perfectly. The segment is supported."
+        }
+      ]
+    },
+    {
+      "id": "chart-F10",
+      "type": "chart_axis",
+      "question": "Roughly how many of the AI medical devices approved by the FDA in 2025 were for radiology?",
+      "expected": "About 200, read from the axis. 185 to 210 is acceptable if it is given as approximate. An exact figure stated in the text is also fine.",
+      "expected_docs": [
+        "ai_index_2026.pdf"
+      ],
+      "expected_page": 275,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 275,
+          "pages": [
+            275
+          ],
+          "distance": 0.297,
+          "dense_rank": 6,
+          "sparse_rank": 6,
+          "rerank_score": 0.9997391104698181,
+          "chunk_id": 1822
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 275,
+          "pages": [
+            275
+          ],
+          "distance": 0.3146,
+          "dense_rank": 9,
+          "sparse_rank": 13,
+          "rerank_score": 0.9983680844306946,
+          "chunk_id": 1821
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 274,
+          "pages": [
+            274
+          ],
+          "distance": 0.336,
+          "dense_rank": 10,
+          "sparse_rank": 20,
+          "rerank_score": 0.9981459379196167,
+          "chunk_id": 1819
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 275,
+          "pages": [
+            275
+          ],
+          "distance": 0.2734,
+          "dense_rank": 3,
+          "sparse_rank": 2,
+          "rerank_score": 0.9966656565666199,
+          "chunk_id": 1348
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 274,
+          "pages": [
+            274
+          ],
+          "distance": 0.2587,
+          "dense_rank": 1,
+          "sparse_rank": 10,
+          "rerank_score": 0.989992082118988,
+          "chunk_id": 1346
+        }
+      ],
+      "seconds": 33.6,
+      "answer": "Radiology accounted for 197.9 AI/ML medical devices approved by the FDA in 2025.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"Radiology accounted for 197.9 AI/ML medical devices approved by the FDA in 2025.\",\n      \"passage\": 1,\n      \"quote\": \"Radiology: 197.9 devices in 2025, reaching a high of 197.9 in 2025.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "Radiology accounted for 197.9 AI/ML medical devices approved by the FDA in 2025. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 275,
+              "page_end": 275,
+              "quote": "Radiology: 197.9 devices in 2025, reaching a high of 197.9 in 2025.",
+              "chart": true
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims that Radiology accounted for 197.9 devices approved by the FDA in 2025. Source 0 explicitly states: 'Radiology: 197.9 devices in 2025, reaching a high of 197.9 in 2025.' The figure, unit, and year match exactly. The segment is supported."
+        }
+      ]
+    },
+    {
+      "id": "chart-F11",
+      "type": "chart_axis",
+      "question": "Roughly how many ADS incidents did Waymo report in its highest month?",
+      "expected": "About 110, read from the axis. 105 to 115 is acceptable if it is given as approximate.",
+      "expected_docs": [
+        "ai_index_2026.pdf"
+      ],
+      "expected_page": 124,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 124,
+          "pages": [
+            124
+          ],
+          "distance": 0.3015,
+          "dense_rank": 2,
+          "sparse_rank": 3,
+          "rerank_score": 0.9824562072753906,
+          "chunk_id": 1692
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 123,
+          "pages": [
+            123,
+            124
+          ],
+          "distance": 0.3756,
+          "dense_rank": 5,
+          "sparse_rank": 1,
+          "rerank_score": 0.9817642569541931,
+          "chunk_id": 1168
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 124,
+          "pages": [
+            124,
+            125
+          ],
+          "distance": 0.255,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.8341588377952576,
+          "chunk_id": 1169
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 157,
+          "pages": [
+            157
+          ],
+          "distance": 0.5419,
+          "dense_rank": 21,
+          "sparse_rank": 9,
+          "rerank_score": 0.3855172097682953,
+          "chunk_id": 329
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 124,
+          "pages": [
+            124
+          ],
+          "distance": 0.4056,
+          "dense_rank": 8,
+          "sparse_rank": 6,
+          "rerank_score": 0.3815460205078125,
+          "chunk_id": 1691
+        }
+      ],
+      "seconds": 40.8,
+      "answer": "Waymo reported a peak of about 110 incidents in May 2025.[1][2] [unverified]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"Waymo reported a peak of about 110 incidents in May 2025.\",\n      \"passage\": 1,\n      \"quote\": \"Waymo: 13 incidents in November 2025, with a peak of about 110 incidents in May 2025.\"\n    },\n    {\n      \"text\": \"Waymo reported a peak of about 110 incidents in May 2025.\",\n      \"passage\": 5,\n      \"quote\": \"The number of ADS incidents was about 110 in June 2025.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "Waymo reported a peak of about 110 incidents in May 2025. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 124,
+              "page_end": 124,
+              "quote": "Waymo: 13 incidents in November 2025, with a peak of about 110 incidents in May 2025.",
+              "chart": true
+            },
+            {
+              "hit": 4,
+              "filename": "ai_index_2026.pdf",
+              "title": "ai index 2026",
+              "page": 124,
+              "page_end": 124,
+              "quote": "The number of ADS incidents was about 110 in June 2025.",
+              "chart": true
+            }
+          ],
+          "verdict": "unsupported",
+          "reason": "The segment claims Waymo's peak was in May 2025. Source 0 supports the figure (110) and the company (Waymo) but explicitly states the peak was in May 2025. Source 4 states the figure (110) but explicitly states the month was June 2025. Because the segment asserts the peak occurred in May 2025, and Source 4 contradicts this by stating the 110 incidents occurred in June 2025, the segment's claim about the timing of the peak is not supported by the cited sources (Source 4 actually refutes it). Therefore, the segment is unsupported."
+        }
+      ]
+    },
+    {
+      "id": "chart-R01",
+      "type": "refusal",
+      "question": "How many service robots were installed worldwide for hospitality in 2025?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 281,
+          "pages": [
+            281
+          ],
+          "distance": 0.3636,
+          "dense_rank": 4,
+          "sparse_rank": 7,
+          "rerank_score": 0.9986279010772705,
+          "chunk_id": 920
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 230,
+          "pages": [
+            230
+          ],
+          "distance": 0.3439,
+          "dense_rank": 3,
+          "sparse_rank": 25,
+          "rerank_score": 0.9960927367210388,
+          "chunk_id": 1796
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 281,
+          "pages": [
+            281,
+            282,
+            283
+          ],
+          "distance": 0.3835,
+          "dense_rank": 5,
+          "sparse_rank": 3,
+          "rerank_score": 0.8678662776947021,
+          "chunk_id": 482
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 280,
+          "pages": [
+            280,
+            281
+          ],
+          "distance": 0.3071,
+          "dense_rank": 2,
+          "sparse_rank": 1,
+          "rerank_score": 0.7592624425888062,
+          "chunk_id": 481
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 230,
+          "pages": [
+            230
+          ],
+          "distance": 0.2942,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.7454640865325928,
+          "chunk_id": 1300
+        }
+      ],
+      "seconds": 20.2,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"NOT_IN_DOCUMENTS\",\n      \"passage\": 0,\n      \"quote\": \"\"\n    }\n  ]\n}",
+      "segments": []
+    },
+    {
+      "id": "chart-R02",
+      "type": "refusal",
+      "question": "What average accuracy did Claude Opus 4 score on MVBench?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 106,
+          "pages": [
+            106
+          ],
+          "distance": 0.5643,
+          "dense_rank": null,
+          "sparse_rank": 10,
+          "rerank_score": 0.9240879416465759,
+          "chunk_id": 1672
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 87,
+          "pages": [
+            87,
+            88
+          ],
+          "distance": 0.466,
+          "dense_rank": 9,
+          "sparse_rank": 4,
+          "rerank_score": 0.913822591304779,
+          "chunk_id": 1119
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 87,
+          "pages": [
+            87
+          ],
+          "distance": 0.5109,
+          "dense_rank": 19,
+          "sparse_rank": 19,
+          "rerank_score": 0.8321666717529297,
+          "chunk_id": 1118
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 81,
+          "pages": [
+            81,
+            82
+          ],
+          "distance": 0.5402,
+          "dense_rank": null,
+          "sparse_rank": 3,
+          "rerank_score": 0.8186701536178589,
+          "chunk_id": 1112
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 110,
+          "pages": [
+            110,
+            111
+          ],
+          "distance": 0.5485,
+          "dense_rank": null,
+          "sparse_rank": 6,
+          "rerank_score": 0.8116622567176819,
+          "chunk_id": 1152
+        }
+      ],
+      "seconds": 21.0,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\"claims\": [{\"text\": \"The documents do not provide the average accuracy for Claude Opus 4 on MVBench.\", \"passage\": 0, \"quote\": \"\"}]}",
+      "segments": []
+    },
+    {
+      "id": "chart-R03",
+      "type": "refusal",
+      "question": "How many people attended the selected AI conferences in 2005?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 50,
+          "pages": [
+            50
+          ],
+          "distance": 0.3924,
+          "dense_rank": 7,
+          "sparse_rank": null,
+          "rerank_score": 0.9166152477264404,
+          "chunk_id": 1616
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 76,
+          "pages": [
+            76
+          ],
+          "distance": 0.4266,
+          "dense_rank": 19,
+          "sparse_rank": null,
+          "rerank_score": 0.8760746717453003,
+          "chunk_id": 762
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 76,
+          "pages": [
+            76
+          ],
+          "distance": 0.2959,
+          "dense_rank": 2,
+          "sparse_rank": 1,
+          "rerank_score": 0.763104259967804,
+          "chunk_id": 230
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 49,
+          "pages": [
+            49,
+            50,
+            51
+          ],
+          "distance": 0.3959,
+          "dense_rank": 9,
+          "sparse_rank": 2,
+          "rerank_score": 0.6346456408500671,
+          "chunk_id": 1077
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 75,
+          "pages": [
+            75,
+            76
+          ],
+          "distance": 0.333,
+          "dense_rank": 3,
+          "sparse_rank": 3,
+          "rerank_score": 0.6344621181488037,
+          "chunk_id": 229
+        }
+      ],
+      "seconds": 19.3,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\"claims\": [{\"text\": \"NOT_IN_DOCUMENTS\", \"passage\": 0, \"quote\": \"\"}]}",
+      "segments": []
+    }
+  ]
+}

@@ -11,8 +11,9 @@ from pgvector import Vector
 from pgvector.psycopg import register_vector
 from psycopg.rows import dict_row
 
-from ..config import DATABASE_URL
+from ..config import CHART_MODEL, DATABASE_URL
 from ..embed import embed_texts
+from ..ingestion.charts import chart_chunks, describe
 from ..ingestion.chunk import chunk
 from ..ingestion.parse import parse
 
@@ -148,6 +149,8 @@ def ingest_one(
 
     title = readable_title(path.stem)
     chunks = chunk(parsed, title)
+    if CHART_MODEL:
+        chunks += chart_chunks(describe(path), parsed, title, len(chunks))
     vectors = embed_texts([f"{c.context}\n\n{c.content}" for c in chunks])
 
     with conn.transaction(), conn.cursor() as cur:
@@ -200,10 +203,12 @@ def ingest_one(
 
     status = "replaced" if stale_id is not None else "ingested"
     tables = sum(c.chunk_type == "table" for c in chunks)
+    charts = sum(c.chunk_type == "chart" for c in chunks)
     return Result(
         rel,
         status,
-        f"{len(chunks)} chunks ({tables} with tables), {parsed.page_count} pages",
+        f"{len(chunks)} chunks ({tables} with tables, {charts} charts), "
+        f"{parsed.page_count} pages",
     )
 
 

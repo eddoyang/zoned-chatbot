@@ -1,0 +1,167 @@
+{
+  "real-F01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F07": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F09": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F11": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F12": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F13": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F14": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F15": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F16": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-F17": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-W06": {
+    "graded_by": "claude",
+    "note": "Marked not verified, because it says \"in the paper\" where the source says \"below\".",
+    "verdict": "correct"
+  },
+  "real-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R03": {
+    "graded_by": "claude",
+    "note": "Declines in words, then adds a related fact.",
+    "verdict": "correct"
+  },
+  "real-R04": {
+    "graded_by": "claude",
+    "note": "No longer unanswerable: the chart on p.41 shows it. Not counted as a refusal.",
+    "verdict": "correct"
+  },
+  "real-R05": {
+    "graded_by": "claude",
+    "note": "Declines in words, then adds a related fact.",
+    "verdict": "correct"
+  },
+  "real-R06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R07": {
+    "graded_by": "claude",
+    "note": "Declines in words, then adds a related fact.",
+    "verdict": "correct"
+  },
+  "real-R08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R09": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "real-R10": {
+    "graded_by": "claude",
+    "note": "Declines in words, then adds a related fact.",
+    "verdict": "correct"
+  }
+}

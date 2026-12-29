@@ -1,0 +1,3355 @@
+{
+  "config": {
+    "embed_model": "qwen3-embedding:0.6b",
+    "answer_model": "qwen3.5:9b",
+    "check_model": "qwen3.5:9b",
+    "rewrite_model": "qwen3.5:9b",
+    "min_rerank": 0.1,
+    "rerank_model": "BAAI/bge-reranker-v2-m3",
+    "chunk_tokens": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "pool_size": 50,
+    "rerank_pool": 30,
+    "mode": "rerank",
+    "retrieval_only": false,
+    "golden": "eval/golden_final.jsonl"
+  },
+  "results": [
+    {
+      "id": "final-F01",
+      "type": "factual",
+      "question": "In the one-person squad case study, how did throughput in BCP per engineer-hour change between Sprint 1 and Sprint 3?",
+      "expected": "It rose from 0.59 to 3.21 BCP per engineer-hour, a 5.4x increase.",
+      "expected_docs": [
+        "one_developer_case_study.pdf"
+      ],
+      "expected_page": 5,
+      "hits": [
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 5,
+          "pages": [
+            5
+          ],
+          "distance": 0.34,
+          "dense_rank": 2,
+          "sparse_rank": 3,
+          "rerank_score": 0.9993298053741455,
+          "chunk_id": 953
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5
+          ],
+          "distance": 0.2864,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9948729872703552,
+          "chunk_id": 952
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 5,
+          "pages": [
+            5,
+            6
+          ],
+          "distance": 0.3562,
+          "dense_rank": 3,
+          "sparse_rank": 1,
+          "rerank_score": 0.9690880179405212,
+          "chunk_id": 954
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.4383,
+          "dense_rank": 7,
+          "sparse_rank": 7,
+          "rerank_score": 0.9022214412689209,
+          "chunk_id": 945
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 4,
+          "pages": [
+            4
+          ],
+          "distance": 0.4116,
+          "dense_rank": 5,
+          "sparse_rank": 6,
+          "rerank_score": 0.8705297112464905,
+          "chunk_id": 951
+        }
+      ],
+      "seconds": 51.0,
+      "answer": "Throughput rose from 0.59 to 3.21 BCP/eng.-hour between Sprint 1 and Sprint 3, a 5.4 \u00d7 increase.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"Throughput rose from 0.59 to 3.21 BCP/eng.-hour between Sprint 1 and Sprint 3, a 5.4 \u00d7 increase.\",\n      \"passage\": 1,\n      \"quote\": \"Throughput rose from 0.59 to 3.21 BCP/eng.-hour between Sprint 1 and Sprint 3, a 5.4 \u00d7 increase\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "Throughput rose from 0.59 to 3.21 BCP/eng.-hour between Sprint 1 and Sprint 3, a 5.4 \u00d7 increase. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "one_developer_case_study.pdf",
+              "title": "one developer case study",
+              "page": 5,
+              "page_end": 5,
+              "quote": "Throughput rose from 0.59 to 3.21 BCP/eng.-hour between Sprint 1 and Sprint 3, a 5.4 \u00d7 increase; hours per BCP fell from 1.71 to 0.31.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims throughput rose from 0.59 to 3.21 BCP/eng.-hour between Sprint 1 and Sprint 3, a 5.4 \u00d7 increase. Source 0 states: 'Throughput rose from 0.59 to 3.21 BCP/eng.-hour between Sprint 1 and Sprint 3, a 5.4 \u00d7 increase'. The numbers and the multiplier match exactly. The segment is fully supported by the cited source."
+        }
+      ]
+    },
+    {
+      "id": "final-F02",
+      "type": "factual",
+      "question": "What original project cost does the one-person squad case study list, and what was the actual staffing cost?",
+      "expected": "Originally R$492,000; the actual staffing cost was R$60,000 (88% lower), not counting an estimated R$5,000 to R$7,000 for AI tools.",
+      "expected_docs": [
+        "one_developer_case_study.pdf"
+      ],
+      "expected_page": 6,
+      "hits": [
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 5,
+          "pages": [
+            5,
+            6
+          ],
+          "distance": 0.3975,
+          "dense_rank": 4,
+          "sparse_rank": 1,
+          "rerank_score": 0.9926100373268127,
+          "chunk_id": 954
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.4334,
+          "dense_rank": 5,
+          "sparse_rank": 2,
+          "rerank_score": 0.9124682545661926,
+          "chunk_id": 945
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 9,
+          "pages": [
+            9,
+            10
+          ],
+          "distance": 0.396,
+          "dense_rank": 3,
+          "sparse_rank": 3,
+          "rerank_score": 0.8397884964942932,
+          "chunk_id": 963
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 6,
+          "pages": [
+            6
+          ],
+          "distance": 0.4981,
+          "dense_rank": 9,
+          "sparse_rank": 9,
+          "rerank_score": 0.8328760862350464,
+          "chunk_id": 955
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 10,
+          "pages": [
+            10
+          ],
+          "distance": 0.3862,
+          "dense_rank": 1,
+          "sparse_rank": 4,
+          "rerank_score": 0.8288527131080627,
+          "chunk_id": 964
+        }
+      ],
+      "seconds": 49.2,
+      "answer": "The original project cost listed in the case study is R$492,000.[1] The actual staffing cost for the one-person squad was R$60,000.[2]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The original project cost listed in the case study is R$492,000.\",\n      \"passage\": 1,\n      \"quote\": \"Original project cost | R$492,000\"\n    },\n    {\n      \"text\": \"The actual staffing cost for the one-person squad was R$60,000.\",\n      \"passage\": 1,\n      \"quote\": \"Actual staffing cost | R$60,000 ( - 88%)\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The original project cost listed in the case study is R$492,000. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "one_developer_case_study.pdf",
+              "title": "one developer case study",
+              "page": 6,
+              "page_end": 6,
+              "quote": "| Original project cost | R$492,000 |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment states a specific fact (original project cost is R$492,000) and cites the exact table row containing this value. The source text explicitly lists 'Original project cost | R$492,000' in Table V. The claim is fully supported by the cited source."
+        },
+        {
+          "text": "The actual staffing cost for the one-person squad was R$60,000. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "one_developer_case_study.pdf",
+              "title": "one developer case study",
+              "page": 6,
+              "page_end": 6,
+              "quote": "| Actual staffing cost | R$60,000 ( - 88%) |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment states a specific fact (actual staffing cost is R$60,000) and cites the exact table row containing this value. The source text explicitly lists 'Actual staffing cost | R$60,000 ( - 88%)' in Table V. The claim is fully supported by the cited source."
+        }
+      ]
+    },
+    {
+      "id": "final-F03",
+      "type": "factual",
+      "question": "How many GPU-hours did it take to train Soofi S, and on what type of GPU?",
+      "expected": "Approximately 253,000 GPU-hours on NVIDIA B200 GPUs.",
+      "expected_docs": [
+        "soofi_s_pretraining_report.pdf"
+      ],
+      "expected_page": 8,
+      "hits": [
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 8,
+          "pages": [
+            8
+          ],
+          "distance": 0.3128,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9962587356567383,
+          "chunk_id": 979
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 3,
+          "pages": [
+            3,
+            4
+          ],
+          "distance": 0.3478,
+          "dense_rank": 4,
+          "sparse_rank": 13,
+          "rerank_score": 0.8760024905204773,
+          "chunk_id": 971
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 6,
+          "pages": [
+            6,
+            7
+          ],
+          "distance": 0.3378,
+          "dense_rank": 3,
+          "sparse_rank": null,
+          "rerank_score": 0.8750311136245728,
+          "chunk_id": 975
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 2,
+          "pages": [
+            2,
+            3
+          ],
+          "distance": 0.4271,
+          "dense_rank": 34,
+          "sparse_rank": 2,
+          "rerank_score": 0.5282434821128845,
+          "chunk_id": 970
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 31,
+          "pages": [
+            31
+          ],
+          "distance": 0.3134,
+          "dense_rank": 2,
+          "sparse_rank": null,
+          "rerank_score": 0.5121169686317444,
+          "chunk_id": 1073
+        }
+      ],
+      "seconds": 52.2,
+      "answer": "The training of Soofi S consumed approximately 253,000 B200 GPU-hours.[1] The training utilized up to 512 NVIDIA B200 GPUs.[2]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The training of Soofi S consumed approximately 253,000 B200 GPU-hours.\",\n      \"passage\": 1,\n      \"quote\": \"The run took place from 24 March 2026 to 13 May 2026 and consumed approximately 253,000 B200 GPU-hours across the stable, annealing, and long-context stages.\"\n    },\n    {\n      \"text\": \"The training utilized up to 512 NVIDIA B200 GPUs.\",\n      \"passage\": 1,\n      \"quote\": \"Our run used up to 512 NVIDIA B200 GPUs, i.e. 64 DGX B200 nodes of 8 GPUs each.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The training of Soofi S consumed approximately 253,000 B200 GPU-hours. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "soofi_s_pretraining_report.pdf",
+              "title": "soofi s pretraining report",
+              "page": 8,
+              "page_end": 8,
+              "quote": "The run took place from 24 March 2026 to 13 May 2026 and consumed approximately 253,000 B200 GPU-hours across the stable, annealing, and long-context stages.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the training consumed approximately 253,000 B200 GPU-hours. Source 0 states: 'The run took place from 24 March 2026 to 13 May 2026 and consumed approximately 253,000 B200 GPU-hours across the stable, annealing, and long-context stages.' The claim matches the source text exactly."
+        },
+        {
+          "text": "The training utilized up to 512 NVIDIA B200 GPUs. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "soofi_s_pretraining_report.pdf",
+              "title": "soofi s pretraining report",
+              "page": 8,
+              "page_end": 8,
+              "quote": "Our run used up to 512 NVIDIA B200 GPUs, i.e. 64 DGX B200 nodes of 8 GPUs each.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the training utilized up to 512 NVIDIA B200 GPUs. Source 0 states: 'Our run used up to 512 NVIDIA B200 GPUs, i.e. 64 DGX B200 nodes of 8 GPUs each.' The claim matches the source text exactly."
+        }
+      ]
+    },
+    {
+      "id": "final-F04",
+      "type": "factual",
+      "question": "What German aggregate score did Soofi S get, and which model came second in the comparison with open-source models?",
+      "expected": "85.3, ahead of Apertus 70B at 79.4.",
+      "expected_docs": [
+        "soofi_s_pretraining_report.pdf"
+      ],
+      "expected_page": 17,
+      "hits": [
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 16,
+          "pages": [
+            16
+          ],
+          "distance": 0.22,
+          "dense_rank": 4,
+          "sparse_rank": 4,
+          "rerank_score": 0.9992733597755432,
+          "chunk_id": 993
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 23,
+          "pages": [
+            23,
+            25
+          ],
+          "distance": 0.2151,
+          "dense_rank": 3,
+          "sparse_rank": 6,
+          "rerank_score": 0.9985274076461792,
+          "chunk_id": 997
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 17,
+          "pages": [
+            17,
+            18,
+            19
+          ],
+          "distance": 0.2126,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9982492923736572,
+          "chunk_id": 995
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 35,
+          "pages": [
+            35,
+            36
+          ],
+          "distance": 0.3195,
+          "dense_rank": 20,
+          "sparse_rank": 2,
+          "rerank_score": 0.9973899722099304,
+          "chunk_id": 1011
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 2,
+          "pages": [
+            2
+          ],
+          "distance": 0.3594,
+          "dense_rank": 27,
+          "sparse_rank": 5,
+          "rerank_score": 0.9967658519744873,
+          "chunk_id": 969
+        }
+      ],
+      "seconds": 70.1,
+      "answer": "Soofi S achieved a German aggregate score of 85.3 in the comparison with open-source models.[1] Apertus 70B came second in the German aggregate comparison among open-source models. [unverified]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"Soofi S achieved a German aggregate score of 85.3 in the comparison with open-source models.\",\n      \"passage\": 3,\n      \"quote\": \"German (aggregate) 85.3\"\n    },\n    {\n      \"text\": \"Apertus 70B came second in the German aggregate comparison among open-source models.\",\n      \"passage\": 3,\n      \"quote\": \"Apertus 70B 81.2\"\n    }\n  ]\n}\n---\n{\n  \"claims\": [\n    {\n      \"text\": \"Soofi S achieved a German aggregate score of 85.3 in the comparison with open-source models.\",\n      \"passage\": 2,\n      \"quote\": \"On the German aggregate, Soofi S scores 85 . 3 , compared with 84 . 3 for Ministral 3 14B and 85 . 1 for Gemma 3 27B.\"\n    },\n    {\n      \"text\": \"Apertus 70B came second in the German aggregate comparison among open-source models.\",\n      \"passage\": 3,\n      \"quote\": \"German (aggregate) 85.3\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "Soofi S achieved a German aggregate score of 85.3 in the comparison with open-source models. ",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "soofi_s_pretraining_report.pdf",
+              "title": "soofi s pretraining report",
+              "page": 23,
+              "page_end": 23,
+              "quote": "On the German aggregate, Soofi S scores 85 . 3 , compared with 84 . 3 for Ministral 3 14B and 85 . 1 for Gemma 3 27B.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims Soofi S scored 85.3 on the German aggregate. Source 1 explicitly states: 'On the German aggregate, Soofi S scores 85 . 3'. The claim is fully supported."
+        },
+        {
+          "text": "Apertus 70B came second in the German aggregate comparison among open-source models. ",
+          "citations": [],
+          "verdict": "unsupported",
+          "reason": "The segment claims Apertus 70B came second. Source 1 lists the models in the German aggregate comparison as Soofi S (1st), Ministral 3 14B (84.3), and Gemma 3 27B (85.1). It does not mention Apertus 70B. The citation provided quotes the text which lists Ministral and Gemma, neither of which is Apertus 70B. Therefore, the claim that Apertus 70B came second is not supported by the cited source."
+        }
+      ]
+    },
+    {
+      "id": "final-F05",
+      "type": "factual",
+      "question": "On which code benchmark did Soofi S not rank first among the open-source models, and what were the scores?",
+      "expected": "LBPP: Olmo 3 32B scored 32.1 and Soofi S scored 31.0.",
+      "expected_docs": [
+        "soofi_s_pretraining_report.pdf"
+      ],
+      "expected_page": 16,
+      "hits": [
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 16,
+          "pages": [
+            16
+          ],
+          "distance": 0.1595,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9987989664077759,
+          "chunk_id": 993
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 23,
+          "pages": [
+            23,
+            25
+          ],
+          "distance": 0.2536,
+          "dense_rank": 5,
+          "sparse_rank": 9,
+          "rerank_score": 0.9878576993942261,
+          "chunk_id": 997
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 35,
+          "pages": [
+            35,
+            36
+          ],
+          "distance": 0.3766,
+          "dense_rank": 25,
+          "sparse_rank": 4,
+          "rerank_score": 0.9824995994567871,
+          "chunk_id": 1011
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 17,
+          "pages": [
+            17,
+            18,
+            19
+          ],
+          "distance": 0.2207,
+          "dense_rank": 2,
+          "sparse_rank": 3,
+          "rerank_score": 0.9796497821807861,
+          "chunk_id": 995
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 19,
+          "pages": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "distance": 0.2213,
+          "dense_rank": 3,
+          "sparse_rank": 2,
+          "rerank_score": 0.9768586754798889,
+          "chunk_id": 996
+        }
+      ],
+      "seconds": 66.9,
+      "answer": "Soofi S did not rank first on the LBPP benchmark among the open-source models.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"Soofi S did not rank first on the LBPP benchmark among the open-source models.\",\n      \"passage\": 1,\n      \"quote\": \"LBPP is the only code benchmark in this subset where Soofi S is not first; Olmo 3 32B scores 32 . 1 compared with 31 . 0 for Soofi S.\"\n    },\n    {\n      \"text\": \"On the LBPP benchmark, Soofi S scored 31.0 while Olmo 3 32B scored 32.1.\",\n      \"passage\": 1,\n      \"quote\": \"LBPP is the only code benchmark in this subset where Soofi S is not first; Olmo 3 32B scores 32 . 1 compared with 31 . 0 for Soofi S.\"\n    }\n  ]\n}\n---\n{\n  \"claims\": [\n    {\n      \"text\": \"Soofi S did not rank first on the LBPP benchmark among the open-source models.\",\n      \"passage\": 1,\n      \"quote\": \"LBPP is the only code benchmark in this subset where Soofi S is not first; Olmo 3 32B scores 32 . 1 compared with 31 . 0 for Soofi S.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "Soofi S did not rank first on the LBPP benchmark among the open-source models. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "soofi_s_pretraining_report.pdf",
+              "title": "soofi s pretraining report",
+              "page": 16,
+              "page_end": 16,
+              "quote": "LBPP is the only code benchmark in this subset where Soofi S is not first; Olmo 3 32B scores 32 . 1 compared with 31 . 0 for Soofi S.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims Soofi S did not rank first on LBPP. The cited source explicitly states: 'LBPP is the only code benchmark in this subset where Soofi S is not first'. This directly supports the claim. The segment does not claim the scores, but the question asks for the benchmark and scores. However, the instruction says 'Judge each segment using only the sources... A segment that links two facts... needs its cited sources to support the link'. This segment only makes a claim about the ranking status, which is fully supported by the quote. It does not make a claim about the scores, so it is not unsupported for omitting them. It is a supported claim regarding the benchmark."
+        }
+      ]
+    },
+    {
+      "id": "final-F06",
+      "type": "factual",
+      "question": "Why were GPQA results removed from the Soofi S report?",
+      "expected": "The QA-base training dataset was found to contain paraphrased items from the GPQA evaluation set (benchmark contamination), so the results were removed.",
+      "expected_docs": [
+        "soofi_s_pretraining_report.pdf"
+      ],
+      "expected_page": 28,
+      "hits": [
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 29,
+          "pages": [
+            29,
+            30
+          ],
+          "distance": 0.3452,
+          "dense_rank": 1,
+          "sparse_rank": 2,
+          "rerank_score": 0.9650657176971436,
+          "chunk_id": 1005
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 3,
+          "pages": [
+            3,
+            4
+          ],
+          "distance": 0.5516,
+          "dense_rank": 34,
+          "sparse_rank": 11,
+          "rerank_score": 0.9635578989982605,
+          "chunk_id": 971
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 27,
+          "pages": [
+            27,
+            28
+          ],
+          "distance": 0.5263,
+          "dense_rank": 29,
+          "sparse_rank": 1,
+          "rerank_score": 0.9016913771629333,
+          "chunk_id": 1002
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 28,
+          "pages": [
+            28,
+            29,
+            30
+          ],
+          "distance": 0.3728,
+          "dense_rank": 2,
+          "sparse_rank": 6,
+          "rerank_score": 0.8824741840362549,
+          "chunk_id": 1004
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 35,
+          "pages": [
+            35,
+            36
+          ],
+          "distance": 0.6027,
+          "dense_rank": null,
+          "sparse_rank": 9,
+          "rerank_score": 0.6875677108764648,
+          "chunk_id": 1011
+        }
+      ],
+      "seconds": 89.7,
+      "answer": "GPQA results were removed because the QA-base dataset contained paraphrased items from the GPQA evaluation set, which was ingested as a training split due to a split-selection error.[1] GPQA-Diamond and GPQADiamond-DE were removed from all tables and figures in the report.[2] The English and German harness suite means in Figure 1 were recomputed without GPQA and held-out group for all models symmetrically.[3] The held-out suites of the initial version, which contained GPQA, were withdrawn.[4] [unverified]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"GPQA results were removed because the QA-base dataset contained paraphrased items from the GPQA evaluation set, which was ingested as a training split due to a split-selection error.\",\n      \"passage\": 4,\n      \"quote\": \"GPQA is distributed without a training split: its entire evaluation set is published as a single split that carries the default Hugging Face label train . The split-selection step of the QAbase construction pipeline keyed on split names rather than split semantics , and therefore ingested the evaluation set under the label train instead of excluding the benchmark.\"\n    },\n    {\n      \"text\": \"GPQA-Diamond and GPQADiamond-DE were removed from all tables and figures in the report.\",\n      \"passage\": 1,\n      \"quote\": \"First, GPQA-Diamond and GPQADiamond-DE are removed from all tables and figures.\"\n    },\n    {\n      \"text\": \"The English and German harness suite means in Figure 1 were recomputed without GPQA and held-out group for all models symmetrically.\",\n      \"passage\": 1,\n      \"quote\": \"Second, the English and German harness suite means in Figure 1 are recomputed without GPQA and held-out group for all models symmetrically, so cross-model comparisons remain fair; the relative rankings reported elsewhere in Section 4 are unaffected by this change.\"\n    },\n    {\n      \"text\": \"The held-out suites of the initial version, which contained GPQA, were withdrawn.\",\n      \"passage\": 1,\n      \"quote\": \"Third, a corrected QA-base 12 release with the items derived from all four affected benchmarks removed accompanies this revision, and the dataset card and model card document the incident.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "GPQA results were removed because the QA-base dataset contained paraphrased items from the GPQA evaluation set, which was ingested as a training split due to a split-selection error. ",
+          "citations": [
+            {
+              "hit": 3,
+              "filename": "soofi_s_pretraining_report.pdf",
+              "title": "soofi s pretraining report",
+              "page": 29,
+              "page_end": 29,
+              "quote": "GPQA is distributed without a training split: its entire evaluation set is published as a single split that carries the default Hugging Face label train . The split-selection step of the QAbase construction pipeline keyed on split names rather than split semantics , and therefore ingested the evaluation set under the label train instead of excluding the benchmark.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims GPQA results were removed because the dataset contained paraphrased items from the GPQA evaluation set ingested as a training split due to a split-selection error. Source 3 explicitly states that the QA-base contained paraphrased items from the GPQA evaluation set and that the split-selection step keyed on split names rather than semantics, causing the evaluation set (labeled 'train') to be ingested. The segment accurately reflects the cause described in the source."
+        },
+        {
+          "text": "GPQA-Diamond and GPQADiamond-DE were removed from all tables and figures in the report. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "soofi_s_pretraining_report.pdf",
+              "title": "soofi s pretraining report",
+              "page": 30,
+              "page_end": 30,
+              "quote": "First, GPQA-Diamond and GPQADiamond-DE are removed from all tables and figures.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment states that GPQA-Diamond and GPQADiamond-DE were removed from all tables and figures. Source 0 explicitly states: 'First, GPQA-Diamond and GPQADiamond-DE are removed from all tables and figures.' The segment matches the source text exactly."
+        },
+        {
+          "text": "The English and German harness suite means in Figure 1 were recomputed without GPQA and held-out group for all models symmetrically. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "soofi_s_pretraining_report.pdf",
+              "title": "soofi s pretraining report",
+              "page": 30,
+              "page_end": 30,
+              "quote": "Second, the English and German harness suite means in Figure 1 are recomputed without GPQA and held-out group for all models symmetrically, so cross-model comparisons remain fair; the relative rankings reported elsewhere in Section 4 are unaffected by this change.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the English and German harness suite means in Figure 1 were recomputed without GPQA. Source 0 states: 'Second, the English and German harness suite means in Figure 1 are recomputed without GPQA and held-out group for all models symmetrically.' The segment accurately reflects this claim."
+        },
+        {
+          "text": "The held-out suites of the initial version, which contained GPQA, were withdrawn. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "soofi_s_pretraining_report.pdf",
+              "title": "soofi s pretraining report",
+              "page": 30,
+              "page_end": 30,
+              "quote": "Third, a corrected QA-base 12 release with the items derived from all four affected benchmarks removed accompanies this revision, and the dataset card and model card document the incident.",
+              "chart": false
+            }
+          ],
+          "verdict": "unsupported",
+          "reason": "The segment claims the held-out suites of the initial version, which contained GPQA, were withdrawn. Source 0 states: 'Third, a corrected QA-base 12 release with the items derived from all four affected benchmarks removed accompanies this revision, and the dataset card and model card document the incident.' It does not explicitly state that the 'held-out suites of the initial version' were 'withdrawn'. While it mentions a corrected release accompanies the revision, it does not explicitly confirm the withdrawal of the specific 'held-out suites' mentioned in the segment. The segment makes a specific claim about the status of the 'held-out suites' that is not directly supported by the provided text, which only mentions the corrected release and the removal of items derived from benchmarks."
+        }
+      ]
+    },
+    {
+      "id": "final-F07",
+      "type": "factual",
+      "question": "According to the WHO guidance, how many parameters does the BLOOM model have, and how much did its computing time cost?",
+      "expected": "175 billion parameters and US$ 7 million of computing time.",
+      "expected_docs": [
+        "who_ai_health_lmm.pdf"
+      ],
+      "expected_page": 59,
+      "hits": [
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 58,
+          "pages": [
+            58,
+            59
+          ],
+          "distance": 0.639,
+          "dense_rank": null,
+          "sparse_rank": 7,
+          "rerank_score": 0.9723126292228699,
+          "chunk_id": 1128
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 37,
+          "pages": [
+            37
+          ],
+          "distance": 0.601,
+          "dense_rank": 10,
+          "sparse_rank": null,
+          "rerank_score": 0.7625590562820435,
+          "chunk_id": 1015
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 32,
+          "pages": [
+            32,
+            33
+          ],
+          "distance": 0.638,
+          "dense_rank": null,
+          "sparse_rank": 5,
+          "rerank_score": 0.39763838052749634,
+          "chunk_id": 1008
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            3,
+            4
+          ],
+          "distance": 0.5739,
+          "dense_rank": 3,
+          "sparse_rank": null,
+          "rerank_score": 0.3306701183319092,
+          "chunk_id": 1076
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 18,
+          "pages": [
+            18,
+            19
+          ],
+          "distance": 0.627,
+          "dense_rank": 37,
+          "sparse_rank": 44,
+          "rerank_score": 0.30818188190460205,
+          "chunk_id": 1090
+        }
+      ],
+      "seconds": 56.6,
+      "answer": "The BLOOM model has 175 billion parameters.[1] The computing time for the BLOOM model cost US$ 7 million.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The BLOOM model has 175 billion parameters.\",\n      \"passage\": 1,\n      \"quote\": \"For example, an international team of 1000 academic volunteers, the company Hugging Face, and others, with funding from the French Government, trained an LMM called BLOOM with 175 billion parameters, which also required US$ 7 million of computing time (112) .\"\n    },\n    {\n      \"text\": \"The computing time for the BLOOM model cost US$ 7 million.\",\n      \"passage\": 1,\n      \"quote\": \"For example, an international team of 1000 academic volunteers, the company Hugging Face, and others, with funding from the French Government, trained an LMM called BLOOM with 175 billion parameters, which also required US$ 7 million of computing time (112) .\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The BLOOM model has 175 billion parameters. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "who_ai_health_lmm.pdf",
+              "title": "who ai health lmm",
+              "page": 59,
+              "page_end": 59,
+              "quote": "For example, an international team of 1000 academic volunteers, the company Hugging Face, and others, with funding from the French Government, trained an LMM called BLOOM with 175 billion parameters, which also required US$ 7 million of computing time (112) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the BLOOM model has 175 billion parameters. Source 0 states: '...trained an LMM called BLOOM with 175 billion parameters...'. The claim is directly supported by the source."
+        },
+        {
+          "text": "The computing time for the BLOOM model cost US$ 7 million. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "who_ai_health_lmm.pdf",
+              "title": "who ai health lmm",
+              "page": 59,
+              "page_end": 59,
+              "quote": "For example, an international team of 1000 academic volunteers, the company Hugging Face, and others, with funding from the French Government, trained an LMM called BLOOM with 175 billion parameters, which also required US$ 7 million of computing time (112) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the computing time cost US$ 7 million. Source 0 states: '...which also required US$ 7 million of computing time...'. The claim is directly supported by the source."
+        }
+      ]
+    },
+    {
+      "id": "final-F08",
+      "type": "factual",
+      "question": "According to the WHO guidance, how much energy did one large company use to train a new LMM, and over what period?",
+      "expected": "An estimated 3.4 GWh over 2 months, equivalent to the annual energy use of 300 US households.",
+      "expected_docs": [
+        "who_ai_health_lmm.pdf"
+      ],
+      "expected_page": 45,
+      "hits": [
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 45,
+          "pages": [
+            45,
+            46
+          ],
+          "distance": 0.3122,
+          "dense_rank": 1,
+          "sparse_rank": 4,
+          "rerank_score": 0.9983733892440796,
+          "chunk_id": 1118
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 21,
+          "pages": [
+            21,
+            22
+          ],
+          "distance": 0.4305,
+          "dense_rank": 5,
+          "sparse_rank": 1,
+          "rerank_score": 0.8779295682907104,
+          "chunk_id": 1093
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 54,
+          "pages": [
+            54,
+            55
+          ],
+          "distance": 0.4949,
+          "dense_rank": 23,
+          "sparse_rank": 3,
+          "rerank_score": 0.8361112475395203,
+          "chunk_id": 1124
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 58,
+          "pages": [
+            58,
+            59
+          ],
+          "distance": 0.5465,
+          "dense_rank": null,
+          "sparse_rank": 10,
+          "rerank_score": 0.8267385959625244,
+          "chunk_id": 1128
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 60,
+          "pages": [
+            60,
+            61,
+            62
+          ],
+          "distance": 0.4978,
+          "dense_rank": 24,
+          "sparse_rank": 29,
+          "rerank_score": 0.7817824482917786,
+          "chunk_id": 1130
+        }
+      ],
+      "seconds": 53.4,
+      "answer": "In one large company, training of a new LMM used an estimated 3.4 GWh over 2 months.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"In one large company, training of a new LMM used an estimated 3.4 GWh over 2 months.\",\n      \"passage\": 1,\n      \"quote\": \"In one large company, training of a new LMM used an estimated 3.4 GWh over 2 months, equivalent to the annual energy consumption of 300 US households (112) .\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "In one large company, training of a new LMM used an estimated 3.4 GWh over 2 months. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "who_ai_health_lmm.pdf",
+              "title": "who ai health lmm",
+              "page": 45,
+              "page_end": 45,
+              "quote": "In one large company, training of a new LMM used an estimated 3.4 GWh over 2 months, equivalent to the annual energy consumption of 300 US households (112) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims that in one large company, training a new LMM used an estimated 3.4 GWh over 2 months. Source 0 explicitly states: 'In one large company, training of a new LMM used an estimated 3.4 GWh over 2 months...'. The figure, unit, and time period match exactly. The segment is supported."
+        }
+      ]
+    },
+    {
+      "id": "final-F09",
+      "type": "factual",
+      "question": "In the US study of questions posed on an online forum, how often did evaluators prefer the chatbot's answers to the physicians'?",
+      "expected": "In nearly 80% of cases, across 195 questions.",
+      "expected_docs": [
+        "who_ai_health_lmm.pdf"
+      ],
+      "expected_page": 27,
+      "hits": [
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 26,
+          "pages": [
+            26,
+            27
+          ],
+          "distance": 0.4388,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9977821707725525,
+          "chunk_id": 1096
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 31,
+          "pages": [
+            31,
+            32,
+            33
+          ],
+          "distance": 0.5151,
+          "dense_rank": 4,
+          "sparse_rank": 14,
+          "rerank_score": 0.4304300844669342,
+          "chunk_id": 1102
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 81,
+          "pages": [
+            81,
+            82
+          ],
+          "distance": 0.4917,
+          "dense_rank": 2,
+          "sparse_rank": 13,
+          "rerank_score": 0.41093572974205017,
+          "chunk_id": 1148
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 194,
+          "pages": [
+            194,
+            195
+          ],
+          "distance": 0.6535,
+          "dense_rank": null,
+          "sparse_rank": 2,
+          "rerank_score": 0.14802075922489166,
+          "chunk_id": 200
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 21,
+          "pages": [
+            21,
+            22
+          ],
+          "distance": 0.5655,
+          "dense_rank": 11,
+          "sparse_rank": null,
+          "rerank_score": 0.0866517424583435,
+          "chunk_id": 1093
+        }
+      ],
+      "seconds": 50.9,
+      "answer": "Independent evaluators preferred the chatbot responses to the physician responses in nearly 80% of cases.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"Independent evaluators preferred the chatbot responses to the physician responses in nearly 80% of cases.\",\n      \"passage\": 1,\n      \"quote\": \"Of the 195 questions selected, independent evaluators preferred the chatbot responses to the physician responses in nearly 80% of cases (26) .\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "Independent evaluators preferred the chatbot responses to the physician responses in nearly 80% of cases. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "who_ai_health_lmm.pdf",
+              "title": "who ai health lmm",
+              "page": 27,
+              "page_end": 27,
+              "quote": "Of the 195 questions selected, independent evaluators preferred the chatbot responses to the physician responses in nearly 80% of cases (26) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims that independent evaluators preferred the chatbot responses in nearly 80% of cases. The cited source explicitly states: 'Of the 195 questions selected, independent evaluators preferred the chatbot responses to the physician responses in nearly 80% of cases (26)'. The segment accurately reflects the figure, the subject (independent evaluators), the comparison (chatbot vs physician), and the percentage. The context confirms this refers to a study in the USA involving questions on an online forum."
+        }
+      ]
+    },
+    {
+      "id": "final-F10",
+      "type": "factual",
+      "question": "What are WHO's six ethical principles for the use of AI in health?",
+      "expected": "(1) Protect autonomy; (2) promote human well-being, human safety and the public interest; (3) ensure transparency, explainability and intelligibility; (4) foster responsibility and accountability; (5) ensure inclusiveness and equity; (6) promote AI that is responsive and sustainable.",
+      "expected_docs": [
+        "who_ai_health_lmm.pdf"
+      ],
+      "expected_page": 10,
+      "hits": [
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 9,
+          "pages": [
+            9,
+            10,
+            11
+          ],
+          "distance": 0.3384,
+          "dense_rank": 3,
+          "sparse_rank": 1,
+          "rerank_score": 0.9984453320503235,
+          "chunk_id": 1081
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 22,
+          "pages": [
+            22,
+            23
+          ],
+          "distance": 0.2294,
+          "dense_rank": 1,
+          "sparse_rank": 3,
+          "rerank_score": 0.9930318593978882,
+          "chunk_id": 1094
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 18,
+          "pages": [
+            18,
+            19
+          ],
+          "distance": 0.4122,
+          "dense_rank": 12,
+          "sparse_rank": 2,
+          "rerank_score": 0.9678536057472229,
+          "chunk_id": 1090
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 68,
+          "pages": [
+            68,
+            69
+          ],
+          "distance": 0.5123,
+          "dense_rank": 41,
+          "sparse_rank": 10,
+          "rerank_score": 0.9381454586982727,
+          "chunk_id": 1136
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 20,
+          "pages": [
+            20,
+            21
+          ],
+          "distance": 0.387,
+          "dense_rank": 7,
+          "sparse_rank": 14,
+          "rerank_score": 0.9137768149375916,
+          "chunk_id": 1092
+        }
+      ],
+      "seconds": 49.6,
+      "answer": "The six ethical principles are: protect autonomy, promote human well-being, human safety and the public interest, ensure transparency, 'explainability' and intelligibility, foster responsibility and accountability, ensure inclusiveness and equity, and promote AI that is responsive and sustainable.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The six ethical principles are: protect autonomy, promote human well-being, human safety and the public interest, ensure transparency, 'explainability' and intelligibility, foster responsibility and accountability, ensure inclusiveness and equity, and promote AI that is responsive and sustainable.\",\n      \"passage\": 1,\n      \"quote\": \"The principles are: (1) protect autonomy; (2) promote human well-being, human safety and the public interest; (3) ensure transparency, 'explainability' and intelligibility; (4) foster responsibility and accountability; (5) ensure inclusiveness and equity; and (6) promote AI that is responsive and sustainable (Figure 1).\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The six ethical principles are: protect autonomy, promote human well-being, human safety and the public interest, ensure transparency, 'explainability' and intelligibility, foster responsibility and accountability, ensure inclusiveness and equity, and promote AI that is responsive and sustainable. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "who_ai_health_lmm.pdf",
+              "title": "who ai health lmm",
+              "page": 10,
+              "page_end": 10,
+              "quote": "The principles are: (1)\u00a0protect autonomy; (2)\u00a0promote human well-being, human safety and the public interest; (3)\u00a0ensure transparency, 'explainability' and intelligibility; (4)\u00a0foster responsibility and accountability; (5)\u00a0ensure inclusiveness and equity; and (6)\u00a0promote AI that is responsive and sustainable (Figure 1).",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment lists the six principles exactly as they appear in the cited source text (source 0, paragraph 3). The source explicitly states: 'The principles are: (1) protect autonomy; (2) promote human well-being, human safety and the public interest; (3) ensure transparency, 'explainability' and intelligibility; (4) foster responsibility and accountability; (5) ensure inclusiveness and equity; and (6) promote AI that is responsive and sustainable'. The answer matches this list verbatim."
+        }
+      ]
+    },
+    {
+      "id": "final-F11",
+      "type": "factual",
+      "question": "By when does NIST expect a formal review of the AI Risk Management Framework with input from the AI community?",
+      "expected": "No later than 2028.",
+      "expected_docs": [
+        "nist_ai_rmf_1_0.pdf"
+      ],
+      "expected_page": 3,
+      "hits": [
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 3,
+          "pages": [
+            3
+          ],
+          "distance": 0.318,
+          "dense_rank": 4,
+          "sparse_rank": 1,
+          "rerank_score": 0.9997352957725525,
+          "chunk_id": 840
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 7,
+          "pages": [
+            7,
+            8
+          ],
+          "distance": 0.2964,
+          "dense_rank": 2,
+          "sparse_rank": 3,
+          "rerank_score": 0.9824115633964539,
+          "chunk_id": 844
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2,
+            3
+          ],
+          "distance": 0.3207,
+          "dense_rank": 5,
+          "sparse_rank": 14,
+          "rerank_score": 0.8959340453147888,
+          "chunk_id": 880
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5,
+            6
+          ],
+          "distance": 0.4392,
+          "dense_rank": 45,
+          "sparse_rank": 12,
+          "rerank_score": 0.8844287991523743,
+          "chunk_id": 882
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 43,
+          "pages": [
+            43,
+            44
+          ],
+          "distance": 0.4264,
+          "dense_rank": 37,
+          "sparse_rank": 11,
+          "rerank_score": 0.8802002668380737,
+          "chunk_id": 876
+        }
+      ],
+      "seconds": 39.8,
+      "answer": "NIST expects a formal review of the AI Risk Management Framework with input from the AI community no later than 2028.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"NIST expects a formal review of the AI Risk Management Framework with input from the AI community no later than 2028.\",\n      \"passage\": 1,\n      \"quote\": \"a review with formal input from the AI community is expected to take place no later than 2028.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "NIST expects a formal review of the AI Risk Management Framework with input from the AI community no later than 2028. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nist_ai_rmf_1_0.pdf",
+              "title": "nist ai rmf 1 0",
+              "page": 3,
+              "page_end": 3,
+              "quote": "NIST will review the content and usefulness of the Framework regularly to determine if an update is appropriate; a review with formal input from the AI community is expected to take place no later than 2028.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims NIST expects a formal review no later than 2028. Source 0 explicitly states: 'a review with formal input from the AI community is expected to take place no later than 2028.' The segment accurately reflects the source text."
+        }
+      ]
+    },
+    {
+      "id": "final-F12",
+      "type": "factual",
+      "question": "What does NIST compare the carbon emissions of training a single transformer LLM to?",
+      "expected": "As much carbon as 300 round-trip flights between San Francisco and New York.",
+      "expected_docs": [
+        "nist_genai_profile.pdf"
+      ],
+      "expected_page": 12,
+      "hits": [
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 12,
+          "pages": [
+            12
+          ],
+          "distance": 0.2862,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.878537118434906,
+          "chunk_id": 890
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 132,
+          "pages": [
+            132,
+            133
+          ],
+          "distance": 0.514,
+          "dense_rank": null,
+          "sparse_rank": 3,
+          "rerank_score": 0.6144394874572754,
+          "chunk_id": 133
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 130,
+          "pages": [
+            130
+          ],
+          "distance": 0.4129,
+          "dense_rank": 5,
+          "sparse_rank": null,
+          "rerank_score": 0.3734491169452667,
+          "chunk_id": 130
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 45,
+          "pages": [
+            45,
+            46
+          ],
+          "distance": 0.4037,
+          "dense_rank": 4,
+          "sparse_rank": null,
+          "rerank_score": 0.26434555649757385,
+          "chunk_id": 1118
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 240,
+          "pages": [
+            240
+          ],
+          "distance": 0.3768,
+          "dense_rank": 2,
+          "sparse_rank": 21,
+          "rerank_score": 0.2335696667432785,
+          "chunk_id": 260
+        }
+      ],
+      "seconds": 39.2,
+      "answer": "NIST compares the carbon emissions of training a single transformer LLM to 300 round-trip flights between San Francisco and New York.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"NIST compares the carbon emissions of training a single transformer LLM to 300 round-trip flights between San Francisco and New York.\",\n      \"passage\": 1,\n      \"quote\": \"Current e stimates suggest that t raining a single transformer LLM can emit as much carbon as 300 round -trip flights between San Francisco and New York.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "NIST compares the carbon emissions of training a single transformer LLM to 300 round-trip flights between San Francisco and New York. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nist_genai_profile.pdf",
+              "title": "nist genai profile",
+              "page": 12,
+              "page_end": 12,
+              "quote": "Current e stimates suggest that t raining a single transformer LLM can emit as much carbon as 300 round -trip flights between San Francisco and New York.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims NIST compares the emissions to 300 round-trip flights between San Francisco and New York. Source 0 states: 'Current e stimates suggest that t raining a single transformer LLM can emit as much carbon as 300 round -trip flights between San Francisco and New York.' The segment accurately reflects the source text, including the specific number (300), the route (San Francisco to New York), and the comparison (as much carbon as)."
+        }
+      ]
+    },
+    {
+      "id": "final-F13",
+      "type": "factual",
+      "question": "According to NIST's Generative AI Profile, what is model collapse, and what causes it?",
+      "expected": "Data points disappear from the distribution of a new model's outputs. It can happen when training over-relies on synthetic data.",
+      "expected_docs": [
+        "nist_genai_profile.pdf"
+      ],
+      "expected_page": 13,
+      "hits": [
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 12,
+          "pages": [
+            12,
+            13
+          ],
+          "distance": 0.4506,
+          "dense_rank": 12,
+          "sparse_rank": 1,
+          "rerank_score": 0.9654788374900818,
+          "chunk_id": 891
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 39,
+          "pages": [
+            39,
+            40,
+            41
+          ],
+          "distance": 0.4596,
+          "dense_rank": 14,
+          "sparse_rank": 6,
+          "rerank_score": 0.7634203433990479,
+          "chunk_id": 917
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 241,
+          "pages": [
+            241,
+            242
+          ],
+          "distance": 0.4163,
+          "dense_rank": 6,
+          "sparse_rank": null,
+          "rerank_score": 0.7605690956115723,
+          "chunk_id": 264
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5,
+            6
+          ],
+          "distance": 0.4159,
+          "dense_rank": 5,
+          "sparse_rank": 3,
+          "rerank_score": 0.7212475538253784,
+          "chunk_id": 882
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 6,
+          "pages": [
+            6,
+            7
+          ],
+          "distance": 0.4821,
+          "dense_rank": 30,
+          "sparse_rank": 49,
+          "rerank_score": 0.5364237427711487,
+          "chunk_id": 883
+        }
+      ],
+      "seconds": 61.1,
+      "answer": "Model collapse can occur when model training overrelies on synthetic data, resulting in data points disappearing from the distribution of the new model's outputs.[1] Model collapse can also lead to homogenized outputs, including by amplifying any homogenization from the model used to generate the synthetic training data.[2]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"Model collapse can occur when model training overrelies on synthetic data, resulting in data points disappearing from the distribution of the new model's outputs.\",\n      \"passage\": 1,\n      \"quote\": \"Model collapse can occur when model training overrelies on synthetic data, resulting in data points disappearing from the distribution of the new model's outputs.\"\n    },\n    {\n      \"text\": \"Model collapse can also lead to homogenized outputs, including by amplifying any homogenization from the model used to generate the synthetic training data.\",\n      \"passage\": 1,\n      \"quote\": \"In addition to threat en ing the robustness of the model overall, m odel collapse could lead to homogenized outputs, including by amplifying any homogenization from the model used to generate the synthetic training data .\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "Model collapse can occur when model training overrelies on synthetic data, resulting in data points disappearing from the distribution of the new model's outputs. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nist_genai_profile.pdf",
+              "title": "nist genai profile",
+              "page": 13,
+              "page_end": 13,
+              "quote": "Overly homogenized content can contribute to 'model collapse.' Model collapse can occur when model training overrelies on synthetic data, resulting in data points disappearing from the distribution of the new model's outputs.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims model collapse occurs when training overrelies on synthetic data, causing data points to disappear from the output distribution. Source 0 states: 'Model collapse can occur when model training overrelies on synthetic data, resulting in data points disappearing from the distribution of the new model's outputs.' The claim matches the source text exactly."
+        },
+        {
+          "text": "Model collapse can also lead to homogenized outputs, including by amplifying any homogenization from the model used to generate the synthetic training data. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nist_genai_profile.pdf",
+              "title": "nist genai profile",
+              "page": 13,
+              "page_end": 13,
+              "quote": "In addition to threat en ing the robustness of the model overall, m odel collapse could lead to homogenized outputs, including by amplifying any homogenization from the model used to generate the synthetic training data .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims model collapse can lead to homogenized outputs by amplifying homogenization from the model used to generate synthetic training data. Source 0 states: 'In addition to threat en ing the robustness of the model overall, m odel collapse could lead to homogenized outputs, including by amplifying any homogenization from the model used to generate the synthetic training data.' The claim matches the source text exactly."
+        }
+      ]
+    },
+    {
+      "id": "final-F14",
+      "type": "factual",
+      "question": "How much did warning labels improve people's ability to detect AI-generated videos in the experiment described in the 2025 International AI Safety Report?",
+      "expected": "From a 10.7% to a 21.6% detection rate.",
+      "expected_docs": [
+        "intl_ai_safety_report_2025.pdf"
+      ],
+      "expected_page": 65,
+      "hits": [
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 65,
+          "pages": [
+            65
+          ],
+          "distance": 0.335,
+          "dense_rank": 4,
+          "sparse_rank": 1,
+          "rerank_score": 0.9982452392578125,
+          "chunk_id": 63
+        },
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 48,
+          "pages": [
+            48,
+            49
+          ],
+          "distance": 0.3145,
+          "dense_rank": 2,
+          "sparse_rank": 2,
+          "rerank_score": 0.992082953453064,
+          "chunk_id": 478
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 204,
+          "pages": [
+            204,
+            205
+          ],
+          "distance": 0.4568,
+          "dense_rank": null,
+          "sparse_rank": 5,
+          "rerank_score": 0.9873228669166565,
+          "chunk_id": 213
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 71,
+          "pages": [
+            71
+          ],
+          "distance": 0.3891,
+          "dense_rank": 15,
+          "sparse_rank": 19,
+          "rerank_score": 0.9158498048782349,
+          "chunk_id": 68
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 219,
+          "pages": [
+            219,
+            220
+          ],
+          "distance": 0.4708,
+          "dense_rank": null,
+          "sparse_rank": 4,
+          "rerank_score": 0.9049987196922302,
+          "chunk_id": 226
+        }
+      ],
+      "seconds": 73.4,
+      "answer": "Warning labels improved participants' detection rate from 10.7% to 21.6% in an experimental study using AI-generated videos of a public figure alongside authentic clips.[1] A study found that warning labels on AI-generated videos improved participants' accuracy at identifying AI-generated videos from 10.7% to 21.6%, with most people still failing to spot deepfakes.[2] One study found that warning labels improved humans' deepfake detection from 10.7% to 21.6%.[3]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"Warning labels improved participants' detection rate from 10.7% to 21.6% in an experimental study using AI-generated videos of a public figure alongside authentic clips.\",\n      \"passage\": 1,\n      \"quote\": \"warning labels only improved participants' detection rate from 10.7% to 21.6%\"\n    },\n    {\n      \"text\": \"A study found that warning labels on AI-generated videos improved participants' accuracy at identifying AI-generated videos from 10.7% to 21.6%, with most people still failing to spot deepfakes.\",\n      \"passage\": 2,\n      \"quote\": \"warning labels on AI-generated videos improved participants' accuracy at identifying AI-generated videos from 10.7% to 21.6%, with most people still failing to spot deepfakes\"\n    },\n    {\n      \"text\": \"One study found that warning labels improved humans' deepfake detection from 10.7% to 21.6%.\",\n      \"passage\": 3,\n      \"quote\": \"One study found that these labels improved humans' deepfake detection from 10.7% to 21.6%\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "Warning labels improved participants' detection rate from 10.7% to 21.6% in an experimental study using AI-generated videos of a public figure alongside authentic clips. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "intl_ai_safety_report_2025.pdf",
+              "title": "intl ai safety report 2025",
+              "page": 65,
+              "page_end": 65,
+              "quote": "Warning labels on potentially misleading content have shown limited effectiveness even in less harmful contexts -for example, in an experimental study using AI-generated videos of a public figure alongside authentic clips, warning labels only improved participants' detection rate from 10.7% to 21.6% (289) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the improvement was in an "
+        },
+        {
+          "text": "A study found that warning labels on AI-generated videos improved participants' accuracy at identifying AI-generated videos from 10.7% to 21.6%, with most people still failing to spot deepfakes. ",
+          "citations": [
+            {
+              "hit": 1,
+              "filename": "intl_ai_safety_report_2026.pdf",
+              "title": "intl ai safety report 2026",
+              "page": 49,
+              "page_end": 49,
+              "quote": "For example, a study found that warning labels on AI-generated videos improved participants' accuracy at identifying AI-generated videos from 10.7% to 21.6%, with most people still failing to spot deepfakes (318) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the improvement was from 10.7% to 21.6% in a study about warning labels on AI-generated videos. Source 1 confirms this exact statistic and context."
+        },
+        {
+          "text": "One study found that warning labels improved humans' deepfake detection from 10.7% to 21.6%. ",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "intl_ai_safety_report_2025.pdf",
+              "title": "intl ai safety report 2025",
+              "page": 205,
+              "page_end": 205,
+              "quote": "One study found that these labels improved humans' deepfake detection from 10.7% to 21.6% (289) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the improvement was from 10.7% to 21.6%. Source 2 confirms this exact statistic, though it omits the specific context of 'public figure' and 'authentic clips' found in Source 0. However, the core factual claim regarding the numbers and the general subject (warning labels improving detection) is supported by the cited source."
+        }
+      ]
+    },
+    {
+      "id": "final-F15",
+      "type": "factual",
+      "question": "In the cyber competition described in the 2026 International AI Safety Report, what share of vulnerabilities did the AI agent find, and where did it place?",
+      "expected": "77% of the vulnerabilities, placing it in the top 5% of over 400 teams.",
+      "expected_docs": [
+        "intl_ai_safety_report_2026.pdf"
+      ],
+      "expected_page": 57,
+      "hits": [
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 56,
+          "pages": [
+            56,
+            57
+          ],
+          "distance": 0.4134,
+          "dense_rank": null,
+          "sparse_rank": 3,
+          "rerank_score": 0.9929507970809937,
+          "chunk_id": 489
+        },
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 58,
+          "pages": [
+            58,
+            59
+          ],
+          "distance": 0.3225,
+          "dense_rank": 5,
+          "sparse_rank": 1,
+          "rerank_score": 0.991536021232605,
+          "chunk_id": 492
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 74,
+          "pages": [
+            74,
+            75
+          ],
+          "distance": 0.3617,
+          "dense_rank": 18,
+          "sparse_rank": 5,
+          "rerank_score": 0.9430130124092102,
+          "chunk_id": 72
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 75,
+          "pages": [
+            75,
+            76
+          ],
+          "distance": 0.3711,
+          "dense_rank": 26,
+          "sparse_rank": 14,
+          "rerank_score": 0.9349353313446045,
+          "chunk_id": 73
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 170,
+          "pages": [
+            170,
+            171
+          ],
+          "distance": 0.4489,
+          "dense_rank": null,
+          "sparse_rank": 13,
+          "rerank_score": 0.8996467590332031,
+          "chunk_id": 171
+        }
+      ],
+      "seconds": 49.1,
+      "answer": "In one premier cyber competition, an AI agent identified 77% of vulnerabilities in real software.[1] The AI agent placed in the top 5% of over 400 teams.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"In one premier cyber competition, an AI agent identified 77% of vulnerabilities in real software.\",\n      \"passage\": 1,\n      \"quote\": \"In one premier cyber competition, an AI agent identified 77% of vulnerabilities in real software, placing it in the top 5% of over 400 (mostly human) teams.\"\n    },\n    {\n      \"text\": \"The AI agent placed in the top 5% of over 400 teams.\",\n      \"passage\": 1,\n      \"quote\": \"In one premier cyber competition, an AI agent identified 77% of vulnerabilities in real software, placing it in the top 5% of over 400 (mostly human) teams.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "In one premier cyber competition, an AI agent identified 77% of vulnerabilities in real software. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "intl_ai_safety_report_2026.pdf",
+              "title": "intl ai safety report 2026",
+              "page": 57,
+              "page_end": 57,
+              "quote": "In one premier cyber competition, an AI agent identified 77% of vulnerabilities in real software, placing it in the top 5% of over 400 (mostly human) teams.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the AI agent identified 77% of vulnerabilities. The cited source explicitly states: 'an AI agent identified 77% of vulnerabilities in real software'. The figure and context match perfectly."
+        },
+        {
+          "text": "The AI agent placed in the top 5% of over 400 teams. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "intl_ai_safety_report_2026.pdf",
+              "title": "intl ai safety report 2026",
+              "page": 57,
+              "page_end": 57,
+              "quote": "In one premier cyber competition, an AI agent identified 77% of vulnerabilities in real software, placing it in the top 5% of over 400 (mostly human) teams.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the AI agent placed in the top 5% of over 400 teams. The cited source explicitly states: 'placing it in the top 5% of over 400 (mostly human) teams'. The figure, ranking, and team count match perfectly."
+        }
+      ]
+    },
+    {
+      "id": "final-W01",
+      "type": "which_document",
+      "question": "What share of notable general-purpose AI models were developed in the US in 2023?",
+      "expected": "56%.",
+      "expected_docs": [
+        "intl_ai_safety_report_2025.pdf"
+      ],
+      "expected_page": 119,
+      "hits": [
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 119,
+          "pages": [
+            119
+          ],
+          "distance": 0.4156,
+          "dense_rank": 25,
+          "sparse_rank": 1,
+          "rerank_score": 0.9991355538368225,
+          "chunk_id": 119
+        },
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 102,
+          "pages": [
+            102,
+            103
+          ],
+          "distance": 0.4155,
+          "dense_rank": 24,
+          "sparse_rank": 2,
+          "rerank_score": 0.9837126731872559,
+          "chunk_id": 558
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 81,
+          "pages": [
+            81,
+            82
+          ],
+          "distance": 0.4623,
+          "dense_rank": null,
+          "sparse_rank": 10,
+          "rerank_score": 0.8495649099349976,
+          "chunk_id": 79
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 134,
+          "pages": [
+            134,
+            135
+          ],
+          "distance": 0.4767,
+          "dense_rank": null,
+          "sparse_rank": 3,
+          "rerank_score": 0.8450958132743835,
+          "chunk_id": 135
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 11,
+          "pages": [
+            11,
+            12
+          ],
+          "distance": 0.401,
+          "dense_rank": 11,
+          "sparse_rank": 6,
+          "rerank_score": 0.8317034244537354,
+          "chunk_id": 10
+        }
+      ],
+      "seconds": 39.7,
+      "answer": "In 2023, the majority of notable general-purpose AI models (56%) were developed in the US.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"In 2023, the majority of notable general-purpose AI models (56%) were developed in the US.\",\n      \"passage\": 1,\n      \"quote\": \"For example, in 2023, the majority of notable general-purpose AI models (56%) were developed in the US.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "In 2023, the majority of notable general-purpose AI models (56%) were developed in the US. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "intl_ai_safety_report_2025.pdf",
+              "title": "intl ai safety report 2025",
+              "page": 119,
+              "page_end": 119,
+              "quote": "For example, in 2023, the majority of notable general-purpose AI models (56%) were developed in the US.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims that 56% of notable general-purpose AI models were developed in the US in 2023. Source 0 explicitly states: 'For example, in 2023, the majority of notable general-purpose AI models (56%) were developed in the US.' The figure, year, location, and subject match exactly. The segment is marked 'must_judge', so it is evaluated against the source. The source supports the claim."
+        }
+      ]
+    },
+    {
+      "id": "final-W02",
+      "type": "which_document",
+      "question": "What share of notable AI models developed in 2024 came from the US, and which country was second?",
+      "expected": "64.5%, with China second at 24.2%.",
+      "expected_docs": [
+        "intl_ai_safety_report_2026.pdf"
+      ],
+      "expected_page": 103,
+      "hits": [
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 102,
+          "pages": [
+            102,
+            103
+          ],
+          "distance": 0.4232,
+          "dense_rank": 4,
+          "sparse_rank": 1,
+          "rerank_score": 0.9985910058021545,
+          "chunk_id": 558
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 119,
+          "pages": [
+            119
+          ],
+          "distance": 0.466,
+          "dense_rank": 22,
+          "sparse_rank": 5,
+          "rerank_score": 0.8931999802589417,
+          "chunk_id": 119
+        },
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 103,
+          "pages": [
+            103
+          ],
+          "distance": 0.3349,
+          "dense_rank": 1,
+          "sparse_rank": null,
+          "rerank_score": 0.8007330894470215,
+          "chunk_id": 835
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 11,
+          "pages": [
+            11,
+            12
+          ],
+          "distance": 0.4625,
+          "dense_rank": 19,
+          "sparse_rank": 4,
+          "rerank_score": 0.5614680647850037,
+          "chunk_id": 10
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 120,
+          "pages": [
+            120,
+            121
+          ],
+          "distance": 0.4321,
+          "dense_rank": 8,
+          "sparse_rank": 9,
+          "rerank_score": 0.4641958773136139,
+          "chunk_id": 121
+        }
+      ],
+      "seconds": 38.7,
+      "answer": "64.5% of notable AI models developed in 2024 originated from the US.[1] China was the second most common origin for notable AI models developed in 2024.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"64.5% of notable AI models developed in 2024 originated from the US.\",\n      \"passage\": 1,\n      \"quote\": \"Most (64.5%) 'notable' AI models developed in 2024 originated from the US\"\n    },\n    {\n      \"text\": \"China was the second most common origin for notable AI models developed in 2024.\",\n      \"passage\": 1,\n      \"quote\": \"with China the second most common origin (24.2%)\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "64.5% of notable AI models developed in 2024 originated from the US. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "intl_ai_safety_report_2026.pdf",
+              "title": "intl ai safety report 2026",
+              "page": 103,
+              "page_end": 103,
+              "quote": "Most (64.5%) 'notable' AI models developed in 2024 originated from the US, with China the second most common origin (24.2%).",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims 64.5% of notable AI models developed in 2024 originated from the US. Source 0 explicitly states: 'Most (64.5%) 'notable' AI models developed in 2024 originated from the US'. The figure, year, and origin match perfectly."
+        },
+        {
+          "text": "China was the second most common origin for notable AI models developed in 2024. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "intl_ai_safety_report_2026.pdf",
+              "title": "intl ai safety report 2026",
+              "page": 103,
+              "page_end": 103,
+              "quote": "Most (64.5%) 'notable' AI models developed in 2024 originated from the US, with China the second most common origin (24.2%).",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims China was the second most common origin. Source 0 explicitly states: '...with China the second most common origin (24.2%)'. The ranking and origin match perfectly."
+        }
+      ]
+    },
+    {
+      "id": "final-W03",
+      "type": "which_document",
+      "question": "According to the 2025 International AI Safety Report, what share of US workers use generative AI at least once a week, and what share use it daily at work?",
+      "expected": "More than 24% at least once a week, and one in nine daily at work.",
+      "expected_docs": [
+        "intl_ai_safety_report_2025.pdf"
+      ],
+      "expected_page": 116,
+      "hits": [
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 116,
+          "pages": [
+            116,
+            117
+          ],
+          "distance": 0.3104,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9992363452911377,
+          "chunk_id": 117
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 25,
+          "pages": [
+            25,
+            26
+          ],
+          "distance": 0.3837,
+          "dense_rank": 7,
+          "sparse_rank": 3,
+          "rerank_score": 0.9345867037773132,
+          "chunk_id": 22
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 214,
+          "pages": [
+            214,
+            215
+          ],
+          "distance": 0.4566,
+          "dense_rank": null,
+          "sparse_rank": 4,
+          "rerank_score": 0.9052680134773254,
+          "chunk_id": 223
+        },
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 86,
+          "pages": [
+            86
+          ],
+          "distance": 0.4035,
+          "dense_rank": 15,
+          "sparse_rank": null,
+          "rerank_score": 0.8956524133682251,
+          "chunk_id": 831
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 220,
+          "pages": [
+            220,
+            221,
+            222
+          ],
+          "distance": 0.4479,
+          "dense_rank": null,
+          "sparse_rank": 12,
+          "rerank_score": 0.8941519260406494,
+          "chunk_id": 227
+        }
+      ],
+      "seconds": 51.1,
+      "answer": "According to the 2025 International AI Safety Report, more than 24% of workers in the US use generative AI at least once a week.[1] According to the 2025 International AI Safety Report, one in nine workers in the US use generative AI daily at work.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"According to the 2025 International AI Safety Report, more than 24% of workers in the US use generative AI at least once a week.\",\n      \"passage\": 1,\n      \"quote\": \"For example, a recent survey in the US found that more than 24% of workers use generative AI at least once a week\"\n    },\n    {\n      \"text\": \"According to the 2025 International AI Safety Report, one in nine workers in the US use generative AI daily at work.\",\n      \"passage\": 1,\n      \"quote\": \"and one in nine use it daily at work\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "According to the 2025 International AI Safety Report, more than 24% of workers in the US use generative AI at least once a week. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "intl_ai_safety_report_2025.pdf",
+              "title": "intl ai safety report 2025",
+              "page": 116,
+              "page_end": 116,
+              "quote": "For example, a recent survey in the US found that more than 24% of workers use generative AI at least once a week, and one in nine use it daily at work (661) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims 'more than 24% of workers in the US use generative AI at least once a week'. Source 0 states: 'a recent survey in the US found that more than 24% of workers use generative AI at least once a week'. The segment accurately reflects the source text, including the 'more than' qualifier and the specific percentage. The citation supports the claim."
+        },
+        {
+          "text": "According to the 2025 International AI Safety Report, one in nine workers in the US use generative AI daily at work. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "intl_ai_safety_report_2025.pdf",
+              "title": "intl ai safety report 2025",
+              "page": 116,
+              "page_end": 116,
+              "quote": "For example, a recent survey in the US found that more than 24% of workers use generative AI at least once a week, and one in nine use it daily at work (661) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims 'one in nine workers in the US use generative AI daily at work'. Source 0 states: 'one in nine use it daily at work' in the context of the US survey mentioned in the same sentence. The segment accurately reflects the source text and the specific frequency ('daily at work'). The citation supports the claim."
+        }
+      ]
+    },
+    {
+      "id": "final-W04",
+      "type": "which_document",
+      "question": "What share of US workers were using general-purpose AI by mid-2025, and what was it in December 2024?",
+      "expected": "46% by mid-2025, up from 30% in December 2024.",
+      "expected_docs": [
+        "intl_ai_safety_report_2026.pdf"
+      ],
+      "expected_page": 88,
+      "hits": [
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 87,
+          "pages": [
+            87,
+            88
+          ],
+          "distance": 0.463,
+          "dense_rank": 42,
+          "sparse_rank": 1,
+          "rerank_score": 0.9947599768638611,
+          "chunk_id": 536
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 116,
+          "pages": [
+            116,
+            117
+          ],
+          "distance": 0.3124,
+          "dense_rank": 1,
+          "sparse_rank": 4,
+          "rerank_score": 0.9603282809257507,
+          "chunk_id": 117
+        },
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 85,
+          "pages": [
+            85,
+            86
+          ],
+          "distance": 0.3551,
+          "dense_rank": 2,
+          "sparse_rank": 2,
+          "rerank_score": 0.9450635313987732,
+          "chunk_id": 531
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 115,
+          "pages": [
+            115,
+            116
+          ],
+          "distance": 0.4584,
+          "dense_rank": 35,
+          "sparse_rank": 3,
+          "rerank_score": 0.876244843006134,
+          "chunk_id": 116
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 19,
+          "pages": [
+            19,
+            20,
+            21
+          ],
+          "distance": 0.4158,
+          "dense_rank": 11,
+          "sparse_rank": 35,
+          "rerank_score": 0.858749270439148,
+          "chunk_id": 17
+        }
+      ],
+      "seconds": 52.7,
+      "answer": "The share of US workers using general-purpose AI was 46% by mid-2025.[1] The share of US workers using general-purpose AI was 30% in December 2024.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The share of US workers using general-purpose AI was 46% by mid-2025.\",\n      \"passage\": 1,\n      \"quote\": \"the share of US workers using general-purpose AI rose from 30% in December 2024 to 46% by mid-2025 (795)\"\n    },\n    {\n      \"text\": \"The share of US workers using general-purpose AI was 30% in December 2024.\",\n      \"passage\": 1,\n      \"quote\": \"the share of US workers using general-purpose AI rose from 30% in December 2024 to 46% by mid-2025 (795)\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The share of US workers using general-purpose AI was 46% by mid-2025. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "intl_ai_safety_report_2026.pdf",
+              "title": "intl ai safety report 2026",
+              "page": 88,
+              "page_end": 88,
+              "quote": "Adoption has also accelerated since the previous Report: the share of US workers using general-purpose AI rose from 30% in December 2024 to 46% by mid-2025 (795) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the share was 46% by mid-2025. Source 0 states: 'the share of US workers using general-purpose AI rose from 30% in December 2024 to 46% by mid-2025'. The figure, date, and metric match exactly. The citation supports the claim."
+        },
+        {
+          "text": "The share of US workers using general-purpose AI was 30% in December 2024. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "intl_ai_safety_report_2026.pdf",
+              "title": "intl ai safety report 2026",
+              "page": 88,
+              "page_end": 88,
+              "quote": "Adoption has also accelerated since the previous Report: the share of US workers using general-purpose AI rose from 30% in December 2024 to 46% by mid-2025 (795) .",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the share was 30% in December 2024. Source 0 states: 'the share of US workers using general-purpose AI rose from 30% in December 2024 to 46% by mid-2025'. The figure, date, and metric match exactly. The citation supports the claim."
+        }
+      ]
+    },
+    {
+      "id": "final-W05",
+      "type": "which_document",
+      "question": "What four primary considerations did NIST's Generative AI Public Working Group focus on?",
+      "expected": "Governance, Content Provenance, Pre-deployment Testing, and Incident Disclosure.",
+      "expected_docs": [
+        "nist_genai_profile.pdf"
+      ],
+      "expected_page": 6,
+      "hits": [
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 6,
+          "pages": [
+            6,
+            7
+          ],
+          "distance": 0.4329,
+          "dense_rank": 24,
+          "sparse_rank": 2,
+          "rerank_score": 0.9975054860115051,
+          "chunk_id": 883
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5,
+            6
+          ],
+          "distance": 0.3931,
+          "dense_rank": 4,
+          "sparse_rank": 1,
+          "rerank_score": 0.9973304271697998,
+          "chunk_id": 882
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 49,
+          "pages": [
+            49,
+            50,
+            51
+          ],
+          "distance": 0.3444,
+          "dense_rank": 2,
+          "sparse_rank": null,
+          "rerank_score": 0.9821867942810059,
+          "chunk_id": 925
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2,
+            3
+          ],
+          "distance": 0.3234,
+          "dense_rank": 1,
+          "sparse_rank": 3,
+          "rerank_score": 0.6638789772987366,
+          "chunk_id": 880
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 7,
+          "pages": [
+            7,
+            8
+          ],
+          "distance": 0.487,
+          "dense_rank": null,
+          "sparse_rank": 12,
+          "rerank_score": 0.6486850380897522,
+          "chunk_id": 844
+        }
+      ],
+      "seconds": 58.0,
+      "answer": "The focus of the GAI PWG was limited to four primary considerations relevant to GAI: Governance, Content Provenance, Pre-deployment Testing, and Incident Disclosure.[1] The primary considerations derived from the GAI PWG consultation process are Governance, Pre-Deployment Testing, Content Provenance, and Incident Disclosure.[2]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The focus of the GAI PWG was limited to four primary considerations relevant to GAI: Governance, Content Provenance, Pre-deployment Testing, and Incident Disclosure.\",\n      \"passage\": 1,\n      \"quote\": \"The focus of the GAI PWG was limited to four primary considerations relevant to GAI: Governance, Content Provenance, Pre -deployment Testing, and Incident Disclosure (further described in Appendix A).\"\n    },\n    {\n      \"text\": \"The focus of the GAI PWG was limited to four primary considerations relevant to GAI: Governance, Content Provenance, Pre-deployment Testing, and Incident Disclosure.\",\n      \"passage\": 2,\n      \"quote\": \"The focus of the GAI PWG was limited to four primary considerations relevant to GAI: Governance, Content Provenance, Pre -deployment Testing, and Incident Disclosure (further described in Appendix A).\"\n    },\n    {\n      \"text\": \"The primary considerations derived from the GAI PWG consultation process are Governance, Pre-Deployment Testing, Content Provenance, and Incident Disclosure.\",\n      \"passage\": 3,\n      \"quote\": \"The following primary considerations were derived as overarching themes from the GAI PWG consultation process. These considerations (Governance, Pre -Deployment Testing, Content Provenance, and Incident Disclosure) are relevant for voluntary use by any organization designing, developing, and using GAI and also inform the Actions to Manage GAI risks.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The focus of the GAI PWG was limited to four primary considerations relevant to GAI: Governance, Content Provenance, Pre-deployment Testing, and Incident Disclosure. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nist_genai_profile.pdf",
+              "title": "nist genai profile",
+              "page": 6,
+              "page_end": 6,
+              "quote": "The focus of the GAI PWG was limited to four primary considerations relevant to GAI: Governance, Content Provenance, Pre -deployment Testing, and Incident Disclosure (further described in Appendix A).",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the four considerations are Governance, Content Provenance, Pre-deployment Testing, and Incident Disclosure. Source 0 explicitly lists these exact four items in the same sentence: 'Governance, Content Provenance, Pre -deployment Testing, and Incident Disclosure'. The segment is supported."
+        },
+        {
+          "text": "The primary considerations derived from the GAI PWG consultation process are Governance, Pre-Deployment Testing, Content Provenance, and Incident Disclosure. ",
+          "citations": [
+            {
+              "hit": 2,
+              "filename": "nist_genai_profile.pdf",
+              "title": "nist genai profile",
+              "page": 51,
+              "page_end": 51,
+              "quote": "The following primary considerations were derived as overarching themes from the GAI PWG consultation process. These considerations (Governance, Pre -Deployment Testing, Content Provenance, and Incident Disclosure) are relevant for voluntary use by any organization designing, developing, and using GAI and also inform the Actions to Manage GAI risks.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the four considerations are Governance, Pre-Deployment Testing, Content Provenance, and Incident Disclosure. Source 2 explicitly lists these exact four items in the same sentence: 'Governance, Pre -Deployment Testing, Content Provenance, and Incident Disclosure'. The segment is supported."
+        }
+      ]
+    },
+    {
+      "id": "final-W06",
+      "type": "which_document",
+      "question": "What characteristics of trustworthy AI does the NIST AI Risk Management Framework list?",
+      "expected": "Valid and reliable; safe; secure and resilient; accountable and transparent; explainable and interpretable; privacy-enhanced; and fair with harmful bias managed.",
+      "expected_docs": [
+        "nist_ai_rmf_1_0.pdf"
+      ],
+      "expected_page": 17,
+      "hits": [
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 17,
+          "pages": [
+            17,
+            18
+          ],
+          "distance": 0.2869,
+          "dense_rank": 3,
+          "sparse_rank": 7,
+          "rerank_score": 0.9997231364250183,
+          "chunk_id": 851
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 7,
+          "pages": [
+            7,
+            8
+          ],
+          "distance": 0.2241,
+          "dense_rank": 1,
+          "sparse_rank": 4,
+          "rerank_score": 0.9978322386741638,
+          "chunk_id": 844
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 18,
+          "pages": [
+            18,
+            19
+          ],
+          "distance": 0.3185,
+          "dense_rank": 9,
+          "sparse_rank": 17,
+          "rerank_score": 0.997606635093689,
+          "chunk_id": 852
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 5,
+          "pages": [
+            5
+          ],
+          "distance": 0.3008,
+          "dense_rank": 6,
+          "sparse_rank": 2,
+          "rerank_score": 0.9949263334274292,
+          "chunk_id": 842
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 18,
+          "pages": [
+            18,
+            19
+          ],
+          "distance": 0.3706,
+          "dense_rank": 20,
+          "sparse_rank": 25,
+          "rerank_score": 0.9935144186019897,
+          "chunk_id": 899
+        }
+      ],
+      "seconds": 44.4,
+      "answer": "The NIST AI Risk Management Framework lists valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed as characteristics of trustworthy AI systems.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The NIST AI Risk Management Framework lists valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed as characteristics of trustworthy AI systems.\",\n      \"passage\": 1,\n      \"quote\": \"Characteristics of trustworthy AI systems include: valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The NIST AI Risk Management Framework lists valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed as characteristics of trustworthy AI systems. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nist_ai_rmf_1_0.pdf",
+              "title": "nist ai rmf 1 0",
+              "page": 17,
+              "page_end": 17,
+              "quote": "Characteristics of trustworthy AI systems include: valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment lists the characteristics of trustworthy AI exactly as they appear in the cited source text (segment 0, source 0). The source explicitly states: 'Characteristics of trustworthy AI systems include: valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed.' The answer matches this list perfectly."
+        }
+      ]
+    },
+    {
+      "id": "final-P01",
+      "type": "false_premise",
+      "question": "Why did the Soofi team choose the final annealing stage's checkpoints for the released model?",
+      "expected": "They didn't. The final annealing stage was discarded because it showed no clear extra benchmark improvement over the constant annealing stage, whose last checkpoint was used instead.",
+      "expected_docs": [
+        "soofi_s_pretraining_report.pdf"
+      ],
+      "expected_page": 7,
+      "hits": [
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 58,
+          "pages": [
+            58,
+            59
+          ],
+          "distance": 0.435,
+          "dense_rank": 8,
+          "sparse_rank": 1,
+          "rerank_score": 0.9665766954421997,
+          "chunk_id": 1056
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 35,
+          "pages": [
+            35,
+            36
+          ],
+          "distance": 0.4631,
+          "dense_rank": 21,
+          "sparse_rank": 4,
+          "rerank_score": 0.9467619061470032,
+          "chunk_id": 1011
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 15,
+          "pages": [
+            15,
+            16
+          ],
+          "distance": 0.4489,
+          "dense_rank": 13,
+          "sparse_rank": 3,
+          "rerank_score": 0.9381697177886963,
+          "chunk_id": 992
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 6,
+          "pages": [
+            6,
+            7
+          ],
+          "distance": 0.4093,
+          "dense_rank": 4,
+          "sparse_rank": 2,
+          "rerank_score": 0.9034623503684998,
+          "chunk_id": 975
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 7,
+          "pages": [
+            7
+          ],
+          "distance": 0.4206,
+          "dense_rank": 6,
+          "sparse_rank": 9,
+          "rerank_score": 0.8052067160606384,
+          "chunk_id": 976
+        }
+      ],
+      "seconds": 58.6,
+      "answer": "The Soofi team did not choose the final annealing stage's checkpoints for the released model because they showed no clear additional benchmark improvement over the constant annealing stage.[1] The team also did not use the final annealing stage's checkpoints because they showed no clear additional benchmark improvement over the constant annealing stage.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The Soofi team did not choose the final annealing stage's checkpoints for the released model because they showed no clear additional benchmark improvement over the constant annealing stage.\",\n      \"passage\": 4,\n      \"quote\": \"We report this stage for completeness but do not use its checkpoints, as they showed no clear additional benchmark improvement over the constant annealing stage.\"\n    },\n    {\n      \"text\": \"The team also did not use the final annealing stage's checkpoints because they showed no clear additional benchmark improvement over the constant annealing stage.\",\n      \"passage\": 5,\n      \"quote\": \"We report this stage for completeness but do not use its checkpoints, as they showed no clear additional benchmark improvement over the constant annealing stage.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The Soofi team did not choose the final annealing stage's checkpoints for the released model because they showed no clear additional benchmark improvement over the constant annealing stage. ",
+          "citations": [
+            {
+              "hit": 3,
+              "filename": "soofi_s_pretraining_report.pdf",
+              "title": "soofi s pretraining report",
+              "page": 7,
+              "page_end": 7,
+              "quote": "We report this stage for completeness but do not use its checkpoints, as they showed no clear additional benchmark improvement over the constant annealing stage.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the team did not choose the checkpoints because they showed no clear additional benchmark improvement. Source 3 explicitly states: 'We report this stage for completeness but do not use its checkpoints, as they showed no clear additional benchmark improvement over the constant annealing stage.' The segment accurately reflects the source's reasoning."
+        },
+        {
+          "text": "The team also did not use the final annealing stage's checkpoints because they showed no clear additional benchmark improvement over the constant annealing stage. ",
+          "citations": [
+            {
+              "hit": 4,
+              "filename": "soofi_s_pretraining_report.pdf",
+              "title": "soofi s pretraining report",
+              "page": 7,
+              "page_end": 7,
+              "quote": "We report this stage for completeness but do not use its checkpoints, as they showed no clear additional benchmark improvement over the constant annealing stage.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment repeats the exact same claim and reasoning as segment 0. Source 4 explicitly states: 'We report this stage for completeness but do not use its checkpoints, as they showed no clear additional benchmark improvement over the constant annealing stage.' The segment accurately reflects the source's reasoning."
+        }
+      ]
+    },
+    {
+      "id": "final-P02",
+      "type": "false_premise",
+      "question": "What penalties do organizations face for not complying with the NIST AI Risk Management Framework?",
+      "expected": "None are described: the framework is intended to be voluntary.",
+      "expected_docs": [
+        "nist_ai_rmf_1_0.pdf"
+      ],
+      "expected_page": 7,
+      "hits": [
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 7,
+          "pages": [
+            7,
+            8
+          ],
+          "distance": 0.3583,
+          "dense_rank": 3,
+          "sparse_rank": 1,
+          "rerank_score": 0.9727022051811218,
+          "chunk_id": 844
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 43,
+          "pages": [
+            43,
+            44
+          ],
+          "distance": 0.4616,
+          "dense_rank": 36,
+          "sparse_rank": 3,
+          "rerank_score": 0.9501037001609802,
+          "chunk_id": 876
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 17,
+          "pages": [
+            17,
+            18
+          ],
+          "distance": 0.5591,
+          "dense_rank": null,
+          "sparse_rank": 4,
+          "rerank_score": 0.8962122201919556,
+          "chunk_id": 851
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 26,
+          "pages": [
+            26,
+            27,
+            28
+          ],
+          "distance": 0.4204,
+          "dense_rank": 13,
+          "sparse_rank": 9,
+          "rerank_score": 0.8921893835067749,
+          "chunk_id": 861
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 14,
+          "pages": [
+            14,
+            15,
+            16
+          ],
+          "distance": 0.4484,
+          "dense_rank": 29,
+          "sparse_rank": 6,
+          "rerank_score": 0.8508269190788269,
+          "chunk_id": 850
+        }
+      ],
+      "seconds": 54.5,
+      "answer": "The NIST AI Risk Management Framework is intended to be voluntary, meaning there are no specified penalties for non-compliance.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The NIST AI Risk Management Framework is intended to be voluntary, meaning there are no specified penalties for non-compliance.\",\n      \"passage\": 1,\n      \"quote\": \"The Framework is intended to be voluntary , rights-preserving, non-sector-specific, and use-case agnostic, providing flexibility to organizations of all sizes and in all sectors and throughout society to implement the approaches in the Framework.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The NIST AI Risk Management Framework is intended to be voluntary, meaning there are no specified penalties for non-compliance. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nist_ai_rmf_1_0.pdf",
+              "title": "nist ai rmf 1 0",
+              "page": 7,
+              "page_end": 7,
+              "quote": "The Framework is intended to be voluntary , rights-preserving, non-sector-specific, and use-case agnostic, providing flexibility to organizations of all sizes and in all sectors and throughout society to implement the approaches in the Framework.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the Framework is voluntary and explicitly states there are 'no specified penalties for non-compliance.' Source 0 states the Framework is 'intended to be voluntary' and describes its nature (rights-preserving, non-sector-specific, etc.). While Source 0 does not contain the exact phrase 'no specified penalties,' the definition of a voluntary framework in this context (offering flexibility, not mandated by law) logically supports the conclusion that there are no penalties for non-compliance. The segment accurately reflects the source's assertion of voluntariness."
+        }
+      ]
+    },
+    {
+      "id": "final-R01",
+      "type": "refusal",
+      "question": "How much did it cost, in euros, to train Soofi S?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 35,
+          "pages": [
+            35,
+            36
+          ],
+          "distance": 0.4903,
+          "dense_rank": 13,
+          "sparse_rank": 1,
+          "rerank_score": 0.6309934854507446,
+          "chunk_id": 1011
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 6,
+          "pages": [
+            6,
+            7
+          ],
+          "distance": 0.5115,
+          "dense_rank": 17,
+          "sparse_rank": 22,
+          "rerank_score": 0.4580915868282318,
+          "chunk_id": 975
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 3,
+          "pages": [
+            3,
+            4
+          ],
+          "distance": 0.5257,
+          "dense_rank": 24,
+          "sparse_rank": 2,
+          "rerank_score": 0.43011531233787537,
+          "chunk_id": 971
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 34,
+          "pages": [
+            34
+          ],
+          "distance": 0.5981,
+          "dense_rank": null,
+          "sparse_rank": 3,
+          "rerank_score": 0.4054820239543915,
+          "chunk_id": 1010
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 5,
+          "pages": [
+            5,
+            6
+          ],
+          "distance": 0.562,
+          "dense_rank": 42,
+          "sparse_rank": 5,
+          "rerank_score": 0.3355097472667694,
+          "chunk_id": 974
+        }
+      ],
+      "seconds": 36.3,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\"claims\": [{\"text\": \"NOT_IN_DOCUMENTS\", \"passage\": 0, \"quote\": \"\"}]}",
+      "segments": []
+    },
+    {
+      "id": "final-R02",
+      "type": "refusal",
+      "question": "What did Teuken 7B score on the GSM8K benchmark?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 20,
+          "pages": [
+            20
+          ],
+          "distance": 0.5002,
+          "dense_rank": 2,
+          "sparse_rank": 3,
+          "rerank_score": 0.8140390515327454,
+          "chunk_id": 1063
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 26,
+          "pages": [
+            26
+          ],
+          "distance": 0.4953,
+          "dense_rank": 1,
+          "sparse_rank": 4,
+          "rerank_score": 0.6699783802032471,
+          "chunk_id": 1068
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 28,
+          "pages": [
+            28,
+            29,
+            30
+          ],
+          "distance": 0.6275,
+          "dense_rank": 21,
+          "sparse_rank": 5,
+          "rerank_score": 0.5962185859680176,
+          "chunk_id": 1004
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 29,
+          "pages": [
+            29,
+            30
+          ],
+          "distance": 0.5909,
+          "dense_rank": 9,
+          "sparse_rank": 2,
+          "rerank_score": 0.5038158297538757,
+          "chunk_id": 1005
+        },
+        {
+          "doc": "soofi_s_pretraining_report.pdf",
+          "page": 35,
+          "pages": [
+            35,
+            36
+          ],
+          "distance": 0.6545,
+          "dense_rank": 36,
+          "sparse_rank": 13,
+          "rerank_score": 0.48113688826560974,
+          "chunk_id": 1011
+        }
+      ],
+      "seconds": 26.8,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\"claims\": [{\"text\": \"NOT_IN_DOCUMENTS\", \"passage\": 0, \"quote\": \"\"}]}",
+      "segments": []
+    },
+    {
+      "id": "final-R03",
+      "type": "refusal",
+      "question": "What backend test coverage did the original four-engineer squad achieve on its earlier projects?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 4,
+          "pages": [
+            4
+          ],
+          "distance": 0.5086,
+          "dense_rank": 3,
+          "sparse_rank": 1,
+          "rerank_score": 0.7376724481582642,
+          "chunk_id": 950
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 10,
+          "pages": [
+            10
+          ],
+          "distance": 0.5528,
+          "dense_rank": 7,
+          "sparse_rank": 3,
+          "rerank_score": 0.6916840076446533,
+          "chunk_id": 964
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.5318,
+          "dense_rank": 6,
+          "sparse_rank": 2,
+          "rerank_score": 0.6678234934806824,
+          "chunk_id": 945
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5
+          ],
+          "distance": 0.5179,
+          "dense_rank": 4,
+          "sparse_rank": 5,
+          "rerank_score": 0.621353805065155,
+          "chunk_id": 952
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 5,
+          "pages": [
+            5,
+            6
+          ],
+          "distance": 0.498,
+          "dense_rank": 2,
+          "sparse_rank": 6,
+          "rerank_score": 0.5599974393844604,
+          "chunk_id": 954
+        }
+      ],
+      "seconds": 27.8,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The documents do not provide the backend test coverage achieved by the original four-engineer squad on its earlier projects.\",\n      \"passage\": 0,\n      \"quote\": \"\"\n    }\n  ]\n}",
+      "segments": []
+    },
+    {
+      "id": "final-R04",
+      "type": "refusal",
+      "question": "How much of the one-person squad's AI tooling cost was spent on Devin?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 5,
+          "pages": [
+            5,
+            6
+          ],
+          "distance": 0.4449,
+          "dense_rank": 7,
+          "sparse_rank": 4,
+          "rerank_score": 0.933968722820282,
+          "chunk_id": 954
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 6,
+          "pages": [
+            6
+          ],
+          "distance": 0.4407,
+          "dense_rank": 5,
+          "sparse_rank": 1,
+          "rerank_score": 0.9263389706611633,
+          "chunk_id": 955
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 3,
+          "pages": [
+            3
+          ],
+          "distance": 0.4408,
+          "dense_rank": 6,
+          "sparse_rank": 7,
+          "rerank_score": 0.7992124557495117,
+          "chunk_id": 948
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.4239,
+          "dense_rank": 4,
+          "sparse_rank": 3,
+          "rerank_score": 0.766447901725769,
+          "chunk_id": 945
+        },
+        {
+          "doc": "one_developer_case_study.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5
+          ],
+          "distance": 0.5055,
+          "dense_rank": 10,
+          "sparse_rank": 10,
+          "rerank_score": 0.6828494668006897,
+          "chunk_id": 952
+        }
+      ],
+      "seconds": 28.3,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The documents do not specify how much of the one-person squad's AI tooling cost was spent on Devin.\",\n      \"passage\": 0,\n      \"quote\": \"\"\n    }\n  ]\n}",
+      "segments": []
+    },
+    {
+      "id": "final-R05",
+      "type": "refusal",
+      "question": "What percentage of hospitals worldwide were using large multi-modal models in 2023?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 19,
+          "pages": [
+            19,
+            20
+          ],
+          "distance": 0.4959,
+          "dense_rank": 10,
+          "sparse_rank": 9,
+          "rerank_score": 0.7814458012580872,
+          "chunk_id": 1091
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 11,
+          "pages": [
+            11,
+            13
+          ],
+          "distance": 0.393,
+          "dense_rank": 2,
+          "sparse_rank": 4,
+          "rerank_score": 0.7601893544197083,
+          "chunk_id": 1082
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 18,
+          "pages": [
+            18,
+            19
+          ],
+          "distance": 0.4406,
+          "dense_rank": 3,
+          "sparse_rank": 6,
+          "rerank_score": 0.7417141795158386,
+          "chunk_id": 1090
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 9,
+          "pages": [
+            9,
+            10,
+            11
+          ],
+          "distance": 0.4462,
+          "dense_rank": 4,
+          "sparse_rank": 3,
+          "rerank_score": 0.7054865956306458,
+          "chunk_id": 1081
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            3,
+            4
+          ],
+          "distance": 0.393,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.6797635555267334,
+          "chunk_id": 1076
+        }
+      ],
+      "seconds": 30.5,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\"claims\": [{\"text\": \"NOT_IN_DOCUMENTS\", \"passage\": 0, \"quote\": \"\"}]}",
+      "segments": []
+    },
+    {
+      "id": "final-R06",
+      "type": "refusal",
+      "question": "Which company trained the LMM that used an estimated 3.4 GWh of energy?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 45,
+          "pages": [
+            45,
+            46
+          ],
+          "distance": 0.3524,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9358963370323181,
+          "chunk_id": 1118
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 58,
+          "pages": [
+            58,
+            59
+          ],
+          "distance": 0.649,
+          "dense_rank": null,
+          "sparse_rank": 6,
+          "rerank_score": 0.7649065256118774,
+          "chunk_id": 1128
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 21,
+          "pages": [
+            21,
+            22
+          ],
+          "distance": 0.4375,
+          "dense_rank": 3,
+          "sparse_rank": 3,
+          "rerank_score": 0.6536534428596497,
+          "chunk_id": 1093
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 130,
+          "pages": [
+            130
+          ],
+          "distance": 0.4811,
+          "dense_rank": 6,
+          "sparse_rank": 29,
+          "rerank_score": 0.6275760531425476,
+          "chunk_id": 130
+        },
+        {
+          "doc": "who_ai_health_lmm.pdf",
+          "page": 60,
+          "pages": [
+            60,
+            61,
+            62
+          ],
+          "distance": 0.5579,
+          "dense_rank": 33,
+          "sparse_rank": 4,
+          "rerank_score": 0.6183122396469116,
+          "chunk_id": 1130
+        }
+      ],
+      "seconds": 29.3,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The document does not specify which company trained the LMM that used an estimated 3.4 GWh of energy.\",\n      \"passage\": 0,\n      \"quote\": \"\"\n    }\n  ]\n}",
+      "segments": []
+    },
+    {
+      "id": "final-R07",
+      "type": "refusal",
+      "question": "How many public comments did NIST receive on the drafts of the AI Risk Management Framework?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 7,
+          "pages": [
+            7,
+            8
+          ],
+          "distance": 0.364,
+          "dense_rank": 5,
+          "sparse_rank": 1,
+          "rerank_score": 0.9850373864173889,
+          "chunk_id": 844
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 6,
+          "pages": [
+            6,
+            7
+          ],
+          "distance": 0.4577,
+          "dense_rank": 36,
+          "sparse_rank": 4,
+          "rerank_score": 0.9144498705863953,
+          "chunk_id": 883
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 43,
+          "pages": [
+            43,
+            44
+          ],
+          "distance": 0.481,
+          "dense_rank": null,
+          "sparse_rank": 3,
+          "rerank_score": 0.8774561285972595,
+          "chunk_id": 876
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 14,
+          "pages": [
+            14,
+            15,
+            16
+          ],
+          "distance": 0.4031,
+          "dense_rank": 13,
+          "sparse_rank": 24,
+          "rerank_score": 0.7972269058227539,
+          "chunk_id": 850
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 44,
+          "pages": [
+            44,
+            45,
+            46
+          ],
+          "distance": 0.5236,
+          "dense_rank": null,
+          "sparse_rank": 5,
+          "rerank_score": 0.7961922883987427,
+          "chunk_id": 877
+        }
+      ],
+      "seconds": 45.8,
+      "answer": "NIST received public comments on two drafts of the AI Risk Management Framework.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"NIST received public comments on two drafts of the AI Risk Management Framework.\",\n      \"passage\": 1,\n      \"quote\": \"Engagement with the AI community during this Framework's development - via responses to a formal Request for Information, three widely attended workshops, public comments on a concept paper and two drafts of the Framework, discussions at multiple public forums, and many small group meetings - has informed development of the AI RMF 1.0 as well as AI research and development and evaluation conducted by NIST and others.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "NIST received public comments on two drafts of the AI Risk Management Framework. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nist_ai_rmf_1_0.pdf",
+              "title": "nist ai rmf 1 0",
+              "page": 8,
+              "page_end": 8,
+              "quote": "Engagement with the AI community during this Framework's development - via responses to a formal Request for Information, three widely attended workshops, public comments on a concept paper and two drafts of the Framework, discussions at multiple public forums, and many small group meetings - has informed development of the AI RMF 1.0 as well as AI research and development and evaluation conducted by NIST and others.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims NIST received public comments on 'two drafts'. Source 0 explicitly states: 'public comments on a concept paper and two drafts of the Framework'. This matches the claim exactly."
+        }
+      ]
+    },
+    {
+      "id": "final-R08",
+      "type": "refusal",
+      "question": "How many people took part in NIST's Generative AI Public Working Group?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2,
+            3
+          ],
+          "distance": 0.3669,
+          "dense_rank": 1,
+          "sparse_rank": 1,
+          "rerank_score": 0.9255929589271545,
+          "chunk_id": 880
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5,
+            6
+          ],
+          "distance": 0.5058,
+          "dense_rank": 22,
+          "sparse_rank": 2,
+          "rerank_score": 0.7723064422607422,
+          "chunk_id": 882
+        },
+        {
+          "doc": "nist_genai_profile.pdf",
+          "page": 49,
+          "pages": [
+            49,
+            50,
+            51
+          ],
+          "distance": 0.4598,
+          "dense_rank": 2,
+          "sparse_rank": null,
+          "rerank_score": 0.5875629186630249,
+          "chunk_id": 925
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 7,
+          "pages": [
+            7,
+            8
+          ],
+          "distance": 0.5554,
+          "dense_rank": null,
+          "sparse_rank": 9,
+          "rerank_score": 0.4874938428401947,
+          "chunk_id": 844
+        },
+        {
+          "doc": "nist_ai_rmf_1_0.pdf",
+          "page": 43,
+          "pages": [
+            43,
+            44
+          ],
+          "distance": 0.6483,
+          "dense_rank": null,
+          "sparse_rank": 15,
+          "rerank_score": 0.4653221368789673,
+          "chunk_id": 876
+        }
+      ],
+      "seconds": 29.6,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The documents do not state the total number of people who took part in NIST's Generative AI Public Working Group.\",\n      \"passage\": 0,\n      \"quote\": \"\"\n    }\n  ]\n}",
+      "segments": []
+    },
+    {
+      "id": "final-R09",
+      "type": "refusal",
+      "question": "What share of notable AI models developed in 2025 came from the US?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 102,
+          "pages": [
+            102,
+            103
+          ],
+          "distance": 0.4333,
+          "dense_rank": 15,
+          "sparse_rank": 1,
+          "rerank_score": 0.996321439743042,
+          "chunk_id": 558
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 119,
+          "pages": [
+            119
+          ],
+          "distance": 0.4317,
+          "dense_rank": 13,
+          "sparse_rank": 9,
+          "rerank_score": 0.982268214225769,
+          "chunk_id": 119
+        },
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 103,
+          "pages": [
+            103
+          ],
+          "distance": 0.37,
+          "dense_rank": 1,
+          "sparse_rank": null,
+          "rerank_score": 0.7550504207611084,
+          "chunk_id": 835
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 11,
+          "pages": [
+            11,
+            12
+          ],
+          "distance": 0.4192,
+          "dense_rank": 8,
+          "sparse_rank": 2,
+          "rerank_score": 0.5379601120948792,
+          "chunk_id": 10
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 121,
+          "pages": [
+            121,
+            122
+          ],
+          "distance": 0.4013,
+          "dense_rank": 5,
+          "sparse_rank": 4,
+          "rerank_score": 0.5123504996299744,
+          "chunk_id": 122
+        }
+      ],
+      "seconds": 24.9,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The documents do not provide the share of notable AI models developed in 2025 that came from the US.\",\n      \"passage\": 0,\n      \"quote\": \"\"\n    }\n  ]\n}",
+      "segments": []
+    },
+    {
+      "id": "final-R10",
+      "type": "refusal",
+      "question": "How much did it cost to train OpenAI's o1 model?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "hits": [
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 101,
+          "pages": [
+            101
+          ],
+          "distance": 0.2934,
+          "dense_rank": 1,
+          "sparse_rank": 37,
+          "rerank_score": 0.784340500831604,
+          "chunk_id": 834
+        },
+        {
+          "doc": "intl_ai_safety_report_2026.pdf",
+          "page": 101,
+          "pages": [
+            101
+          ],
+          "distance": 0.5279,
+          "dense_rank": null,
+          "sparse_rank": 9,
+          "rerank_score": 0.7530819773674011,
+          "chunk_id": 555
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 35,
+          "pages": [
+            35,
+            36
+          ],
+          "distance": 0.4624,
+          "dense_rank": 18,
+          "sparse_rank": 3,
+          "rerank_score": 0.7211769223213196,
+          "chunk_id": 32
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 151,
+          "pages": [
+            151,
+            152
+          ],
+          "distance": 0.5037,
+          "dense_rank": 30,
+          "sparse_rank": 8,
+          "rerank_score": 0.6920998692512512,
+          "chunk_id": 153
+        },
+        {
+          "doc": "intl_ai_safety_report_2025.pdf",
+          "page": 42,
+          "pages": [
+            42,
+            43
+          ],
+          "distance": 0.5548,
+          "dense_rank": null,
+          "sparse_rank": 1,
+          "rerank_score": 0.5668420195579529,
+          "chunk_id": 38
+        }
+      ],
+      "seconds": 25.2,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The documents do not state the training cost of OpenAI's o1 model.\",\n      \"passage\": 0,\n      \"quote\": \"\"\n    }\n  ]\n}",
+      "segments": []
+    }
+  ]
+}

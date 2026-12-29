@@ -6,6 +6,9 @@ from itertools import pairwise
 # two does no harm: neighbouring pieces can be cited together.
 _BREAK = re.compile(r"\n+|(?<=[.!?])\s+")
 
+# Models often drop or change these when they copy a quote
+_LOOSE = frozenset("|\"'`\u201c\u201d\u2018\u2019")
+
 
 @dataclass(frozen=True)
 class Piece:
@@ -26,6 +29,7 @@ class Citation:
     page: int | None
     page_end: int | None
     quote: str  # cut from our stored text, never typed by the model
+    chart: bool = False  # the stored text is a model's description of a chart
 
     @property
     def pages(self) -> str:
@@ -86,4 +90,48 @@ def resolve(raw, hits: list[dict]) -> Citation:
         page=cited[0].page,
         page_end=cited[-1].page,
         quote=quote,
+        chart=hit.get("chunk_type") == "chart",
+    )
+
+
+def passage(number: int, hit: dict) -> str:
+    """One chunk as a numbered passage, for models without built-in citations."""
+    return (
+        f'<passage number="{number}" file="{hit["filename"]}">\n'
+        f"{hit['context']}\n\n{hit['content']}\n</passage>"
+    )
+
+
+def find_quote(quote: str, index: int, hits: list[dict]) -> Citation | None:
+    """The passage a model quoted, cut from our own text. None if it isn't there.
+
+    Only spacing, quotation marks and table bars may differ. The citation is widened to
+    whole sentences or table rows, so a few characters can't be shown out of context.
+    """
+    wanted = "".join(ch for ch in quote if ch not in _LOOSE and not ch.isspace())
+    if not wanted or not 0 <= index < len(hits):
+        return None
+
+    hit = hits[index]
+    text = hit["content"]
+    where = [i for i, ch in enumerate(text) if ch not in _LOOSE and not ch.isspace()]
+    at = "".join(text[i] for i in where).find(wanted)
+    if at < 0:
+        return None
+
+    start, end = where[at], where[at + len(wanted) - 1] + 1
+    cited = [p for p in pieces(hit) if p.start < end and p.end > start]
+    found = text[cited[0].start : cited[-1].end]
+    # A number alone, such as a label on a chart's axis, doesn't show what it measures
+    if "|" not in found and not any(ch.isalpha() for ch in found):
+        return None
+
+    return Citation(
+        hit=index,
+        filename=hit["filename"],
+        title=hit["title"],
+        page=cited[0].page,
+        page_end=cited[-1].page,
+        quote=found,
+        chart=hit.get("chunk_type") == "chart",
     )
