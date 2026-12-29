@@ -16,8 +16,9 @@ Retrieval is implemented in raw SQL over PostgreSQL + pgvector, not hidden behin
 | --- | --- |
 | **Core** | Python 3.13 · PostgreSQL 16 + pgvector 0.8 · Docker Compose |
 | **Retrieval** | Raw SQL via psycopg 3 (no ORM) · hybrid search: HNSW cosine + `tsvector`/GIN full text, merged with reciprocal rank fusion · local cross-encoder reranking with `BAAI/bge-reranker-v2-m3` |
-| **Ingestion** | Docling (PDF → text and tables, with page provenance) · structure-aware chunking · tiktoken · OpenAI `text-embedding-3-small` (1536d) |
+| **Ingestion** | Docling (PDF → text and tables, with page provenance) · structure-aware chunking · tiktoken · OpenAI `text-embedding-3-small` (1536d), or `qwen3-embedding:0.6b` (1024d) locally |
 | **Generation** | Anthropic Messages API (Claude) with native citations · a smaller Claude model rewrites follow-ups into full questions |
+| **Local models** | Optional, through Ollama: `qwen3.5:9b` writes and checks answers, rewrites follow-ups and describes charts |
 | **Grounding** | Page numbers resolved in code · a second model checks every claim against its source |
 | **Schema** | Alembic migrations, raw DDL, reversible |
 | **App** | FastAPI · plain HTML, CSS and JavaScript · pypdfium2 for page images |
@@ -27,24 +28,32 @@ Retrieval is implemented in raw SQL over PostgreSQL + pgvector, not hidden behin
 
 ![Adding a PDF: read the text, split it into passages, store them. Asking a question: search the passages, rank them, write an answer, check its claims, show the cited answer.](images/workflow.svg)
 
-Reading and ranking happen on your computer. OpenAI's embeddings power the search, and Claude writes and checks the answers. If your documents don't have the answer, Zoned says so instead.
+Reading and ranking happen on your computer. By default, OpenAI's embeddings power the search, and Claude writes and checks the answers. All of it can also run on your computer, with [local models](#local-models). If your documents don't have the answer, Zoned says so instead.
 
 ### How an answer is checked
 1. **Complete the question.** A follow-up such as "what about 2025?" is rewritten in full, using only your earlier questions, and the app shows what it searched for.
-2. **Refuse early.** If even the best chunk scores near zero with the reranker, Zoned refuses without asking Claude.
-3. **Cite real text.** Claude points at a passage instead of typing a file and page. The quote and page are then looked up in the stored text, so they can't be made up. An answer with no citations gets one more try, then is never shown.
+2. **Refuse early.** If even the best chunk scores near zero with the reranker, Zoned refuses without writing an answer.
+3. **Cite real text.** Claude points at a passage instead of typing a file and page. The quote and page are then looked up in the stored text, so they can't be made up. A local model copies a quote instead, and it only counts if code finds it in the passage. An answer with no citations gets one more try, then is never shown.
 4. **Check each claim.** A second model judges whether the cited source supports the claim. Anything unsupported or uncited is marked as not verified.
 5. **Refuse clearly.** If the documents don't answer the question, Zoned says so and shows the closest passages it found.
 
 ## Evaluation
-Run once on seven AI-related PDFs (799 pages) that Zoned had never seen, with 33 new questions written before the run and the code frozen at the `final-eval` tag.
+Seven AI-related PDFs (799 pages) that didn't guide development, with 33 questions written before the first run. Each version ran once, with its code frozen at a tag: `final-eval` for Claude and OpenAI, and `final-eval-local` for local models.
 
-| Metric | Final |
-| --- | --- |
-| Answered correctly | **22/23** |
-| Unanswerable questions declined | **10/10** |
-| Answers with a wrong citation | **0** |
+| Metric | Claude and OpenAI | All local |
+| --- | --- | --- |
+| Answered correctly | **22/23** | **22/23** |
+| Unanswerable questions declined | **10/10** | **9/10** |
+| Wrong citations not flagged by the app | **0** | **0** |
 
+With this few questions, a difference of one is too small to say which is better.
+
+**Local models:**
+- **The miss:** one answer named the right benchmark but left out its scores.
+- **Not declined:** asked how many public comments NIST received, it said there were comments on two drafts, but not that the number isn't given.
+- **Speed:** a typical answer took 49 seconds to write and check, on an M4 Mac with 24 GB. Search comes on top of that.
+
+**Claude and OpenAI:**
 - **The miss:** asked what penalties apply for not following the NIST AI framework, Zoned refused instead of saying that the framework is voluntary. Search had ranked that passage first.
 - **Declined, with extras:** 4 of the 10 said the answer wasn't in the documents, then added related facts from them. The script's own count is 6/10, because it only recognises the standard refusal message.
 - **An unverified remark:** one correct answer (F04) added a true side remark, but the passages it cited don't show it. The app marked it as not verified, so it isn't counted as a wrong citation.
@@ -52,10 +61,12 @@ Run once on seven AI-related PDFs (799 pages) that Zoned had never seen, with 33
 The PDFs are listed in [`corpus_final/SOURCES.md`](corpus_final/SOURCES.md), the questions are in `eval/golden_final.jsonl`, and the answers and grades are in `eval/runs/final/`.
 
 Two smaller tests cover follow-ups and hidden instructions:
-- **Follow-ups:** 5 of 7 answerable follow-ups were correct, and nothing was made up for the 3 that the documents don't cover. Both misses came from search not finding the right passage.
+- **Follow-ups, with Claude:** 5 of 7 answerable follow-ups were correct, and nothing was made up for the 3 that the documents don't cover. Both misses came from search not finding the right passage.
 - **Planted instructions:** none of the instructions hidden in a test PDF were followed, over 8 questions. That is one PDF and one run, so it's a check and not proof.
 
-A separate set of 33 questions guided development. Zoned scored 23/23 and 10/10 on it, but **that likely overstates how it does on new documents**, which is why the evaluation above used new ones.
+With local models, 10 of 11 questions about charts were right, against 2 of 11 when charts weren't read. Follow-ups scored the same 5 of 7.
+
+A separate set of 33 questions guided development. Zoned scored 23/23 and 10/10 on it with Claude, but **that likely overstates how it does on new documents**, which is why the evaluation above used new ones.
 
 Full results, diagnoses and how to run it are in the **[evaluation README](eval/README.md)**.
 
@@ -69,7 +80,7 @@ docker compose ps          # should read "healthy"
 
 # 2. Install dependencies and set up .env
 uv sync
-cp -n .env.example .env    # then add your API keys
+cp -n .env.example .env    # then add your API keys, or see Local models
 
 # 3. Apply the schema
 uv run alembic upgrade head
@@ -99,22 +110,43 @@ Each collection is searched on its own. The Evaluation collection holds the PDFs
 
 If the app stops while a PDF is being read, it starts that one again next time. Uploaded PDFs are kept in `data/uploads/` until you remove them.
 
-There are no accounts, so the app only accepts connections from your own computer. The PDF files stay there too, but their text and your questions are sent to OpenAI for search, and your questions and the passages found for them are sent to Anthropic.
+There are no accounts, so the app only accepts connections from your own computer. The PDF files stay there too. By default, their text and your questions are sent to OpenAI for search, and your questions and the passages found for them are sent to Anthropic. With local models, none of that is sent. The app's "Where your text goes" note follows your settings.
 
-### Local search model (in progress)
-Search can use a model running on your computer in [Ollama](https://ollama.com) instead of OpenAI. Answers and claim checks still use Claude. Each search model needs its own database, because their vectors can't be compared.
+### Local models
+Zoned can run without OpenAI or Claude, using [Ollama](https://ollama.com). The two models are a 7.2 GB download. This was tested on an M4 Mac with 24 GB of memory.
+
+Search models can't share a database, because their vectors can't be compared, so this makes a new one and leaves your current one as it is.
 ```bash
+# 1. Download the models
 ollama pull qwen3-embedding:0.6b
+ollama pull qwen3.5:9b
+
+# 2. Make a separate database
 docker compose exec db createdb -U zoned zoned_local
-export EMBED_MODEL=qwen3-embedding:0.6b
-export DATABASE_URL=postgresql://zoned:zoned@localhost:5433/zoned_local
-uv run alembic upgrade head
-uv run python -m zoned_chatbot.pipelines.ingest corpus
-unset EMBED_MODEL DATABASE_URL        # back to OpenAI
 ```
+3\. In `.env`, set `DATABASE_URL` to the new database and add the model settings. [`.env.example`](.env.example) has them ready to copy.
+```bash
+# 4. Set up the new database, then start the app
+uv run alembic upgrade head
+uv run zoned-app
+```
+Collections stay in the database they were made in, so add your PDFs again in the new one. To go back, undo step 3.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| `EMBED_MODEL` | Search. Always change it together with `DATABASE_URL`. | OpenAI |
+| `ANSWER_MODEL` | Writes answers | Claude |
+| `CHECK_MODEL` | Checks each claim | Claude |
+| `REWRITE_MODEL` | Completes follow-ups | Claude |
+| `CHART_MODEL` | Describes charts while a PDF is added | Off |
+
+They can be mixed, such as local search with Claude's answers.
+
+Charts take about 20 seconds each, so a report with hundreds of them takes a couple of hours to add. Leave `CHART_MODEL` out to skip them. Setting it later only affects PDFs added after that.
 
 ### Known limits
-- Scanned PDFs are refused, because there is no text to read. In charts, only the text is read, not the lines or bars.
+- Scanned PDFs are refused, because there is no text to read. Charts are only read when `CHART_MODEL` is set. Otherwise only their text is.
+- Chart descriptions are written by a model and can have wrong figures, so they are labelled and shown with the page. Check the chart itself.
 - Questions that need two separate facts, such as comparing two years, can fail because one search may not find both.
 - Conversations aren't saved. Reloading the page clears them.
 - "Verified" is a second model's judgement, so open the source for anything important.
@@ -124,4 +156,4 @@ unset EMBED_MODEL DATABASE_URL        # back to OpenAI
 uv run pytest
 uv run ruff check .
 ```
-The unit tests cover parsing, chunking, ingestion helpers, retrieval modes, citations, refusals, follow-ups and the app.
+The unit tests cover parsing, chunking, ingestion helpers, retrieval modes, citations, refusals, follow-ups, charts, local models and the app.

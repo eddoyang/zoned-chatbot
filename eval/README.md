@@ -90,7 +90,7 @@ The same questions and PDFs, run once with search, answers, checks and charts al
 - With reranking, which is what the app uses, the scores are the same.
 - Differences of one question are too small to mean anything on a set this size.
 - Embedding the six PDFs (1,699 chunks) took 8.5 minutes on an M4 with 24 GB.
-- Runs are in `eval/runs/phase6/`. The README explains how to set up the separate database.
+- Runs are in `eval/runs/phase6/`.
 
 ### Quick test of a local answering model
 `qwen3.5:9b` on 12 hand-picked golden-set questions, before building anything around it. It got the passages from the local search run above, and had to return each claim with a passage number and an exact quote. Thinking was off.
