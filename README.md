@@ -112,8 +112,4 @@ There are no accounts, so the app only accepts connections from your own compute
 uv run pytest
 uv run ruff check .
 ```
-The unit tests cover parsing, chunking, ingestion helpers, retrieval modes, citations, refusals, follow-ups and the app. They don't connect to the database or any API, so placeholder values in `.env` are enough. Database queries and answer quality are not unit tested; `eval/run.py` checks those against the golden set.
-
-CI runs the tests, ruff and a lockfile check on every pull request and every push to `main`.
-
-`corpus_gen/` and `eval_gen/` hold made-up documents and questions for trying things out. The [evaluation README](eval/README.md#synthetic-documents) explains how to use them. The PDFs used for evaluation aren't included in this repo.
+The unit tests cover parsing, chunking, ingestion helpers, retrieval modes, citations, refusals, follow-ups and the app.

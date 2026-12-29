@@ -4,6 +4,7 @@ How Zoned is scored, and what each phase's results showed. For what Zoned is and
 
 - [Running it](#running-it)
 - [Golden set](#golden-set)
+- [Final evaluation](#final-evaluation): new PDFs, run once
 - [Phase 5](#phase-5): follow-up questions
 - [Phase 4](#phase-4): verified citations and refusals
 - [Phase 3](#phase-3): tables, hybrid search and reranking
@@ -46,6 +47,9 @@ Golden set contains 4 different question types
 - **which_document**: Questions that test the retrievals ability to select the correct source document before the correct passage
 - **refusal**: Questions that currently can _not_ be answered from sources in the corpora, and should be refused.
 - **expected_fail**: Questions that the RAG system is currently unable to answer due to current limited parsing capabilities; Currently excluded in evaluations.
+
+## Final evaluation
+22/23 answered correctly and 10/10 declined, in one run of 33 questions. Claude wrote the questions, a second Claude agent checked them against the PDFs, and Claude graded the answers. The [main README](../README.md#evaluation) has the details.
 
 ## Phase 5
 
