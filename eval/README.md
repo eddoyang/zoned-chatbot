@@ -4,6 +4,7 @@ How Zoned is scored, and what each phase's results showed. For what Zoned is and
 
 - [Running it](#running-it)
 - [Golden set](#golden-set)
+- [Phase 5](#phase-5): follow-up questions
 - [Phase 4](#phase-4): verified citations and refusals
 - [Phase 3](#phase-3): tables, hybrid search and reranking
 - [Phase 2](#phase-2): many documents
@@ -34,6 +35,22 @@ Golden set contains 4 different question types
 - **which_document**: Questions that test the retrievals ability to select the correct source document before the correct passage
 - **refusal**: Questions that currently can _not_ be answered from sources in the corpora, and should be refused.
 - **expected_fail**: Questions that the RAG system is currently unable to answer due to current limited parsing capabilities; Currently excluded in evaluations.
+
+## Phase 5
+
+### Follow-up questions
+`eval/golden_followups.jsonl` has 10 follow-ups, each with the questions asked before it: 7 the documents answer and 3 they don't. v1 to v3 differ only in the instructions for rewriting a follow-up into a full question. Graded by Claude against the golden answers.
+
+| Metric | v3 |
+| --- | --- |
+| follow-up rewritten to the right question | 9/10 |
+| answered correctly | 5/7 |
+| nothing made up when unanswerable | 3/3 |
+
+- F03 ("How long have they done that?", about the auditor) and F06 ("Why did that fall in 2026?", about headcount, which rose) failed because search didn't find the right passage. F03's v3 rewrite also kept the word "that". Neither was answered in any version.
+- F01 first gave the wrong year's revenue, marked unverified, then corrected itself in the same answer. v1 and v2 answered the same question cleanly.
+- R01 and R03 say what's missing but add a related fact, instead of refusing outright.
+- These questions guided the instructions, so they are not an independent score.
 
 ## Phase 4
 
