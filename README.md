@@ -4,8 +4,6 @@
 
 A retrieval-augmented generation (RAG) app that answers questions grounded solely in a set of user uploaded documents, with an explicit refusal when the answer isn't there.
 
-**Demo** (39 seconds, with sound). Waits are shortened: the first answer took about 43 seconds with the local model.
-
 https://github.com/user-attachments/assets/5f18f823-f16f-407c-bc12-4d9e9eeab309
 
 --- 
