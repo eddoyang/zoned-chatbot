@@ -189,7 +189,7 @@ def index() -> HTMLResponse:
         "where": where_text_goes(),
         "where-claude": where_text_goes(claude=True),
         "switch": "" if can_switch() else "hidden",
-        "claude": '<option value="claude">Claude, faster</option>'
+        "claude": '<option value="claude">Claude (faster)</option>'
         if os.environ.get("ANTHROPIC_API_KEY")
         else '<option value="claude" disabled>Claude, needs a key in .env</option>',
     }

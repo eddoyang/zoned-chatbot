@@ -68,7 +68,7 @@ A separate set of 33 questions guided development. Zoned scored 23/23 and 10/10 
 Full results, diagnoses and how to run it are in the **[evaluation README](eval/README.md)**.
 
 ## Getting started
-You need Docker, uv and [Ollama](https://ollama.com). The models are a 7.2 GB download, and were tested on an M4 Mac with 24 GB of memory. No API keys are needed.
+You need Docker, uv and [Ollama](https://ollama.com).
 
 To use only the app, skip steps 5 and 6, and add your PDFs in the app instead.
 
