@@ -27,6 +27,10 @@ uv run python eval/run.py phase4/my-tricky-run --golden eval/golden_tricky.jsonl
 # Follow-up questions, each with the questions asked before it
 uv run python eval/run.py phase5/my-followups --golden eval/golden_followups.jsonl
 
+# Score answers again with the passages a run already found, and test a claim checker
+uv run python eval/run.py phase6/my-answers --hits eval/runs/phase6/embed-rerank.json
+CHECK_MODEL=qwen3.5:9b uv run python eval/check.py phase6/my-check eval/runs/phase6/answers-v2.json
+
 # Compare two runs
 uv run python eval/run.py --compare eval/runs/phase3/p3-rerank.json eval/runs/phase4/citations-v3.json
 ```
@@ -116,9 +120,43 @@ Graded by Claude against the golden set. Notes are in the `.grades.json` files.
 - A changed figure is an easy mistake to catch, because the quote no longer matches. This doesn't show how it does on subtler ones, such as a wrong cause.
 - Claude supplied the "true" labels, which favours Claude.
 
-With every model local, 4 of 7 answerable follow-ups were correct and nothing was made up for the other 3. Claude got 5 of 7.
+With every model local, 4 of 7 answerable follow-ups were correct and nothing was made up for the other 3. After a fix, and with charts added, it was 5 of 7, the same as Claude.
 - F03 and F06 failed with Claude too.
-- F05 failed because the rewrite swapped the OctoTools paper for the RAG paper from an earlier question. The code now keeps the question as typed when a rewrite loses a name or number from it. F05 hasn't been run again since.
+- F05 first failed because the rewrite swapped the OctoTools paper for the RAG paper from an earlier question. The code now keeps the question as typed when a rewrite loses a name or number from it.
+
+### Charts
+With `CHART_MODEL` set, `qwen3.5:9b` describes every picture that covers at least 6% of a page. The six PDFs have 820 of those. It described 681 as charts, skipped the rest as photos or diagrams, and failed on 4. That took about 4.5 hours, and only has to happen once.
+
+`eval/golden_charts.jsonl` has 14 new questions: 8 with a figure printed on the chart, 3 that have to be read from an axis, and 3 that no chart answers. Every model was local.
+
+| Metric | Without charts | With charts |
+| --- | --- | --- |
+| printed figures correct | 2/8 | **8/8** |
+| axis readings correct | 0/3 | **2/3** |
+| unanswerable questions declined | 3/3 | **3/3** |
+
+- The two right answers without charts are figures the text also gives. Of the nine misses, six were refusals. In F06 and F10 it gave a wrong figure that the checker marked as supported, and in F05 it added Mexico's figure to Spain's, marked not verified.
+- With charts, F10 gave "197.9 devices" as if it were exact. The chart has no such label, and about 200 would have been right.
+- F11 is right but marked not verified, because its second source is a different chart.
+- A description can be wrong. Checking a few by eye found parts of stacked charts read too high, and two of Germany's years swapped on p.55 of the 2026 AI Index. No question here depends on those, so the app labels each description and shows the page next to it.
+- Claude wrote these questions from the charts and graded the answers.
+
+### Everything local
+The 33 golden-set questions again, with search, answers, checks and charts all local.
+
+| Metric | Claude and OpenAI (Phase 4) | All local |
+| --- | --- | --- |
+| answered correctly | 23/23 | **23/23** |
+| correct refusals | 10/10 | **9/9**\* |
+| claims marked supported | 41/41 | **41/43** |
+| median seconds to answer and check | not recorded | 45 |
+
+\* R04 asks for US data centre electricity use in 2030. It was unanswerable when charts weren't read. Now the chart on p.41 of the 2026 AI Index answers it, at about 430 TWh, so it isn't counted here.
+
+- The two claims marked not verified are the same as in v3 above, F02 and F09. F02 has one wrong citation.
+- Adding 681 chart descriptions didn't push out any passage these questions need: the right page was found for 21/23, against 20/23 before.
+- Single answers took from 14 to 93 seconds, without search.
+- These questions guided development. The [final evaluation](#final-evaluation) is the one to compare.
 
 ## Phase 5
 

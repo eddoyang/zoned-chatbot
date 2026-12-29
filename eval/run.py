@@ -142,7 +142,7 @@ def compare(old: Path, new: Path) -> None:
 
 
 SQL_SAVED = """
-    SELECT c.id, c.content, c.context, c.page, d.title, d.filename,
+    SELECT c.id, c.content, c.context, c.page, c.chunk_type, d.title, d.filename,
            ARRAY(
                SELECT ARRAY[p.page, p.char_start - c.char_start]
                FROM pages p

@@ -24,6 +24,7 @@ OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434/v1")
 
 CORPUS_ROOT = ROOT / "corpus"
 PARSE_CACHE = ROOT / "data/parsed"
+CHART_CACHE = ROOT / "data/charts"
 UPLOADS = ROOT / "data/uploads"  # one folder per collection, named by its id
 
 CHUNK_TOKENS = 800
@@ -40,6 +41,8 @@ ANSWER_MODEL = os.environ.get("ANSWER_MODEL", "claude-sonnet-5")
 CHECK_MODEL = os.environ.get("CHECK_MODEL", "claude-haiku-5-5")
 # Turns follow-ups into full questions
 REWRITE_MODEL = os.environ.get("REWRITE_MODEL", "claude-haiku-5-5")
+# A vision model in Ollama that describes charts while a PDF is added. Off when empty.
+CHART_MODEL = os.environ.get("CHART_MODEL", "")
 EARLIER_QUESTIONS = 5  # how far back a follow-up can refer
 
 # Refuse without asking Claude when even the best chunk scores below this. Kept low

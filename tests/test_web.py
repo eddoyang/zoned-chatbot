@@ -310,3 +310,28 @@ def test_unfinished_uploads_are_picked_up_again(client, monkeypatch, tmp_path):
     web.uploads.resume()
     assert [u["name"] for u in web.uploads.list(2)] == ["waiting"]
     assert web.uploads.list(9) == []
+
+
+def test_page_says_nothing_is_sent_only_when_every_model_is_local(client, monkeypatch):
+    monkeypatch.setattr(web.config, "EMBED_LOCAL", True)
+    for name in ("ANSWER_MODEL", "REWRITE_MODEL"):
+        monkeypatch.setattr(web.config, name, "qwen3.5:9b")
+    page = client.get("/").text
+    assert "Anthropic" in page and "OpenAI" not in page  # Claude still checks
+
+    monkeypatch.setattr(web.config, "CHECK_MODEL", "qwen3.5:9b")
+    page = client.get("/").text
+    assert "Nothing is sent anywhere" in page
+    assert "Anthropic" not in page and "OpenAI" not in page
+
+
+def test_a_chart_description_is_never_presented_as_a_quote(client, monkeypatch):
+    text = "United States: about 40 models in 2024."
+    cite = Citation(0, HANDBOOK.name, "handbook", 1, 1, text, chart=True)
+    monkeypatch.setattr(
+        web, "ask", lambda q, hits: Answer(hits, [Segment("40.", [cite], "supported")])
+    )
+    body = {"question": "How many?", "collection": 1}
+    [source] = client.post("/api/ask", json=body).json()["sources"]
+    assert source["chart"] is True
+    assert source["boxes"] == []

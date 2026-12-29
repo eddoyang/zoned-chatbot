@@ -422,6 +422,13 @@ button.primary:disabled {
   font-size: 14px;
 }
 
+.sources .chart-note {
+  grid-column: 2;
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-style: italic;
+}
+
 .sources blockquote {
   grid-column: 2;
   margin: 2px 0 0;

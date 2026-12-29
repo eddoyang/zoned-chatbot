@@ -301,7 +301,12 @@ def show(answer: Answer) -> str:
         for n, c in enumerate(answer.sources, 1):
             quote = " ".join(c.quote.split())
             quote = quote if len(quote) <= 300 else quote[:300] + "..."
-            lines.append(f'  [{n}] {c.filename}, {c.pages}: "{quote}"')
+            if c.chart:
+                lines.append(
+                    f"  [{n}] {c.filename}, {c.pages}, described from a chart: {quote}"
+                )
+            else:
+                lines.append(f'  [{n}] {c.filename}, {c.pages}: "{quote}"')
 
     doubts = [s for s in answer.segments if s.verdict == "unsupported"]
     if doubts:

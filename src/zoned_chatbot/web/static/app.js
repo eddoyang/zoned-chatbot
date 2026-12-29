@@ -373,8 +373,9 @@ function showPage(page) {
   image.onload = () => {
     if (!source || source.page !== page) return;
     if (!source.boxes.length) {
-      $("viewer-note").textContent =
-        "The passage is on this page, but its exact place wasn't found.";
+      $("viewer-note").textContent = source.chart
+        ? "The chart is on this page. Check the figures against it."
+        : "The passage is on this page, but its exact place wasn't found.";
       return;
     }
     const marks = source.boxes.map(([left, top, width, height]) => {
@@ -494,7 +495,11 @@ function renderAnswer(entry, result) {
   result.sources.forEach((source, i) => {
     const item = make("li");
     const place = make("span", "place", `${source.name}, ${pageText(source)}`);
-    item.append(sourceNumber(i + 1, source), place, make("blockquote", "", source.quote));
+    item.append(sourceNumber(i + 1, source), place);
+    if (source.chart) {
+      item.append(make("p", "chart-note", "A model's description of a chart, not a quote:"));
+    }
+    item.append(make("blockquote", "", source.quote));
     list.append(item);
   });
   entry.append(make("h3", "", "Sources"), list);

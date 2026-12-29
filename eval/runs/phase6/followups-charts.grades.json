@@ -1,0 +1,52 @@
+{
+  "follow-F01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "follow-F02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "follow-F03": {
+    "graded_by": "claude",
+    "note": "Refused. The rewrite kept \"that\", so search missed the passage.",
+    "verdict": "wrong"
+  },
+  "follow-F04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "follow-F05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "follow-F06": {
+    "graded_by": "claude",
+    "note": "Refused instead of saying that headcount rose.",
+    "verdict": "wrong"
+  },
+  "follow-F07": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "follow-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "follow-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "follow-R03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  }
+}

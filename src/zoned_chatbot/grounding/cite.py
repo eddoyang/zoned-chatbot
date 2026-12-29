@@ -29,6 +29,7 @@ class Citation:
     page: int | None
     page_end: int | None
     quote: str  # cut from our stored text, never typed by the model
+    chart: bool = False  # the stored text is a model's description of a chart
 
     @property
     def pages(self) -> str:
@@ -89,6 +90,7 @@ def resolve(raw, hits: list[dict]) -> Citation:
         page=cited[0].page,
         page_end=cited[-1].page,
         quote=quote,
+        chart=hit.get("chunk_type") == "chart",
     )
 
 
@@ -131,4 +133,5 @@ def find_quote(quote: str, index: int, hits: list[dict]) -> Citation | None:
         page=cited[0].page,
         page_end=cited[-1].page,
         quote=found,
+        chart=hit.get("chunk_type") == "chart",
     )

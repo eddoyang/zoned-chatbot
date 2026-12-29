@@ -19,7 +19,7 @@ import pypdfium2 as pdfium
 from psycopg.rows import dict_row
 
 from ..config import CORPUS_ROOT, DATABASE_URL, UPLOADS
-from ..ingestion.cache import cache_file
+from ..ingestion.cache import forget
 from .pages import PDFIUM
 
 log = logging.getLogger("uvicorn.error")
@@ -159,7 +159,7 @@ def _drop_cache(content_hash: str) -> None:
         {"hash": content_hash},
     )
     if not used:
-        cache_file(content_hash).unlink(missing_ok=True)
+        forget(content_hash)
 
 
 # Uploads

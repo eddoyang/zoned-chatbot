@@ -1,0 +1,1036 @@
+{
+  "config": {
+    "embed_model": "qwen3-embedding:0.6b",
+    "answer_model": "qwen3.5:9b",
+    "check_model": "qwen3.5:9b",
+    "rewrite_model": "qwen3.5:9b",
+    "min_rerank": 0.1,
+    "rerank_model": "BAAI/bge-reranker-v2-m3",
+    "chunk_tokens": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "pool_size": 50,
+    "rerank_pool": 30,
+    "mode": "rerank",
+    "retrieval_only": false,
+    "golden": "eval/golden_followups.jsonl"
+  },
+  "results": [
+    {
+      "id": "follow-F01",
+      "type": "follow_up",
+      "question": "What about 2025?",
+      "expected": "$130,497 million.",
+      "expected_docs": [
+        "nvda_10k_fy2025.pdf",
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": null,
+      "earlier": [
+        "How much revenue did NVIDIA generate in fiscal year 2026?"
+      ],
+      "searched_for": "How much revenue did NVIDIA generate in fiscal year 2025?",
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 52,
+          "pages": [
+            52
+          ],
+          "distance": 0.2256,
+          "dense_rank": 1,
+          "sparse_rank": 34,
+          "rerank_score": 0.9891519546508789,
+          "chunk_id": 2040
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 79,
+          "pages": [
+            79
+          ],
+          "distance": 0.2823,
+          "dense_rank": 5,
+          "sparse_rank": 4,
+          "rerank_score": 0.9865330457687378,
+          "chunk_id": 2092
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 51,
+          "pages": [
+            51
+          ],
+          "distance": 0.3537,
+          "dense_rank": 31,
+          "sparse_rank": 44,
+          "rerank_score": 0.9859685897827148,
+          "chunk_id": 2274
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 80,
+          "pages": [
+            80
+          ],
+          "distance": 0.3019,
+          "dense_rank": 8,
+          "sparse_rank": 13,
+          "rerank_score": 0.9847840070724487,
+          "chunk_id": 2094
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 70,
+          "pages": [
+            70
+          ],
+          "distance": 0.3339,
+          "dense_rank": 20,
+          "sparse_rank": 10,
+          "rerank_score": 0.9789257049560547,
+          "chunk_id": 2075
+        }
+      ],
+      "seconds": 36.9,
+      "answer": "NVIDIA generated $130,497 million in revenue for the fiscal year ended January 26, 2025.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"NVIDIA generated $130,497 million in revenue for the fiscal year ended January 26, 2025.\",\n      \"passage\": 1,\n      \"quote\": \"Revenue | $ 130,497\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "NVIDIA generated $130,497 million in revenue for the fiscal year ended January 26, 2025. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nvda_10k_fy2025.pdf",
+              "title": "nvda 10k fiscal year 2025",
+              "page": 52,
+              "page_end": 52,
+              "quote": "| Revenue | $ 130,497 | $ 60,922 | $ 26,974 |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims NVIDIA generated $130,497 million in revenue for the fiscal year ended January 26, 2025. Source 0 provides a table titled 'NVIDIA Corporation and Subsidiaries Consolidated Statements of Income (In millions, except per share data)' with a row for 'Revenue' and a column for 'Year Ended Jan 26, 2025' showing the value '$ 130,497'. The unit 'millions' is explicitly stated in the table header, matching the segment's claim. The date matches the column header. The segment is fully supported by the cited source."
+        }
+      ]
+    },
+    {
+      "id": "follow-F02",
+      "type": "follow_up",
+      "question": "and the year after?",
+      "expected": "282 million shares for $40.4 billion.",
+      "expected_docs": [
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": null,
+      "earlier": [
+        "How many shares did NVIDIA repurchase in fiscal year 2025, and for how much?"
+      ],
+      "searched_for": "How many shares did NVIDIA repurchase in fiscal year 2026, and for how much?",
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 43,
+          "pages": [
+            43
+          ],
+          "distance": 0.2937,
+          "dense_rank": 4,
+          "sparse_rank": 2,
+          "rerank_score": 0.99835604429245,
+          "chunk_id": 2257
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 76,
+          "pages": [
+            76
+          ],
+          "distance": 0.3236,
+          "dense_rank": 8,
+          "sparse_rank": 4,
+          "rerank_score": 0.9965092539787292,
+          "chunk_id": 2323
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 33,
+          "pages": [
+            33,
+            34
+          ],
+          "distance": 0.2811,
+          "dense_rank": 2,
+          "sparse_rank": 1,
+          "rerank_score": 0.9950177073478699,
+          "chunk_id": 2237
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 54,
+          "pages": [
+            54
+          ],
+          "distance": 0.2637,
+          "dense_rank": 1,
+          "sparse_rank": 3,
+          "rerank_score": 0.9809994697570801,
+          "chunk_id": 2278
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 53,
+          "pages": [
+            53
+          ],
+          "distance": 0.3077,
+          "dense_rank": 5,
+          "sparse_rank": 16,
+          "rerank_score": 0.9591612815856934,
+          "chunk_id": 2276
+        }
+      ],
+      "seconds": 65.5,
+      "answer": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026.[1][2][3][4] NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026 for $40.4 billion.[1][2][3][4]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026.\",\n      \"passage\": 1,\n      \"quote\": \"In fiscal year 2026, we repurchased  282  million  shares  of  our  common stock for  $40.4  billion.\"\n    },\n    {\n      \"text\": \"NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026.\",\n      \"passage\": 2,\n      \"quote\": \"In fiscal years 2026 and 2025, we repurchased 282 million and 310 million shares of our common stock for $40.4 billion and $34.0 billion, respectively.\"\n    },\n    {\n      \"text\": \"NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026.\",\n      \"passage\": 3,\n      \"quote\": \"In fiscal year 2026, we repurchased  282  million  shares  of  our  common stock for  $40.4  billion.\"\n    },\n    {\n      \"text\": \"NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026.\",\n      \"passage\": 4,\n      \"quote\": \"Shares repurchased | (282) | - | (230) | - | (40,158) | (40,388)\"\n    },\n    {\n      \"text\": \"NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026 for $40.4 billion.\",\n      \"passage\": 1,\n      \"quote\": \"In fiscal year 2026, we repurchased  282  million  shares  of  our  common stock for  $40.4  billion.\"\n    },\n    {\n      \"text\": \"NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026 for $40.4 billion.\",\n      \"passage\": 2,\n      \"quote\": \"In fiscal years 2026 and 2025, we repurchased 282 million and 310 million shares of our common stock for $40.4 billion and $34.0 billion, respectively.\"\n    },\n    {\n      \"text\": \"NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026 for $40.4 billion.\",\n      \"passage\": 3,\n      \"quote\": \"In fiscal year 2026, we repurchased  282  million  shares  of  our  common stock for  $40.4  billion.\"\n    },\n    {\n      \"text\": \"NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026 for $40.4 billion.\",\n      \"passage\": 4,\n      \"quote\": \"Shares repurchased | (282) | - | (230) | - | (40,158) | (40,388)\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 43,
+              "page_end": 43,
+              "quote": "In fiscal year 2026, we repurchased  282  million  shares  of  our  common  stock  for  $40.4  billion.",
+              "chart": false
+            },
+            {
+              "hit": 1,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 76,
+              "page_end": 76,
+              "quote": "In fiscal years 2026 and 2025, we repurchased 282 million and 310 million shares of our common stock for $40.4 billion and $34.0 billion, respectively.",
+              "chart": false
+            },
+            {
+              "hit": 2,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 33,
+              "page_end": 33,
+              "quote": "In fiscal year 2026, we repurchased  282  million  shares  of  our  common  stock  for  $40.4  billion.",
+              "chart": false
+            },
+            {
+              "hit": 3,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 54,
+              "page_end": 54,
+              "quote": "| Shares repurchased | (282) | - | (230) | - | (40,158) | (40,388) |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment states a specific fact (282 million shares repurchased in FY2026). Source 0, Source 1, Source 2, and Source 3 all explicitly state this figure. Therefore, the claim is supported by the cited sources."
+        },
+        {
+          "text": "NVIDIA repurchased 282 million shares of its common stock in fiscal year 2026 for $40.4 billion. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 43,
+              "page_end": 43,
+              "quote": "In fiscal year 2026, we repurchased  282  million  shares  of  our  common  stock  for  $40.4  billion.",
+              "chart": false
+            },
+            {
+              "hit": 1,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 76,
+              "page_end": 76,
+              "quote": "In fiscal years 2026 and 2025, we repurchased 282 million and 310 million shares of our common stock for $40.4 billion and $34.0 billion, respectively.",
+              "chart": false
+            },
+            {
+              "hit": 2,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 33,
+              "page_end": 33,
+              "quote": "In fiscal year 2026, we repurchased  282  million  shares  of  our  common  stock  for  $40.4  billion.",
+              "chart": false
+            },
+            {
+              "hit": 3,
+              "filename": "nvda_10k_fy2026.pdf",
+              "title": "nvda 10k fiscal year 2026",
+              "page": 54,
+              "page_end": 54,
+              "quote": "| Shares repurchased | (282) | - | (230) | - | (40,158) | (40,388) |",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment states a specific fact (282 million shares for $40.4 billion in FY2026). Source 0, Source 1, and Source 2 explicitly state this exact combination of figures. Source 3 supports the share count but the dollar amount in the table ($40,388 million) is slightly different from the text ($40.4 billion), but the text citations (0, 1, 2) fully support the claim made in the segment. Since the segment cites sources that contain the exact text of the claim, it is supported."
+        }
+      ]
+    },
+    {
+      "id": "follow-F03",
+      "type": "follow_up",
+      "question": "How long have they done that?",
+      "expected": "PricewaterhouseCoopers LLP has served since 2004.",
+      "expected_docs": [
+        "nvda_10k_fy2025.pdf",
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": null,
+      "earlier": [
+        "Who is NVIDIA's independent auditor?"
+      ],
+      "searched_for": "How long has NVIDIA's independent auditor done that?",
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 50,
+          "pages": [
+            50
+          ],
+          "distance": 0.2901,
+          "dense_rank": 2,
+          "sparse_rank": 11,
+          "rerank_score": 0.22388529777526855,
+          "chunk_id": 2036
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 49,
+          "pages": [
+            49
+          ],
+          "distance": 0.2898,
+          "dense_rank": 1,
+          "sparse_rank": 12,
+          "rerank_score": 0.19641457498073578,
+          "chunk_id": 2270
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 89,
+          "pages": [
+            89,
+            90
+          ],
+          "distance": 0.3067,
+          "dense_rank": 3,
+          "sparse_rank": 1,
+          "rerank_score": 0.14282184839248657,
+          "chunk_id": 2341
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 90,
+          "pages": [
+            90,
+            91
+          ],
+          "distance": 0.3366,
+          "dense_rank": 4,
+          "sparse_rank": 2,
+          "rerank_score": 0.10909181088209152,
+          "chunk_id": 2342
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 127,
+          "pages": [
+            127,
+            128
+          ],
+          "distance": 0.3482,
+          "dense_rank": 5,
+          "sparse_rank": 49,
+          "rerank_score": 0.05079009011387825,
+          "chunk_id": 2163
+        }
+      ],
+      "seconds": 34.5,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The documents do not state how long NVIDIA's independent auditor has performed its auditing services.\",\n      \"passage\": 0,\n      \"quote\": \"\"\n    }\n  ]\n}",
+      "segments": []
+    },
+    {
+      "id": "follow-F04",
+      "type": "follow_up",
+      "question": "What hardware did they train it on?",
+      "expected": "8 x 32GB NVIDIA V100 GPUs.",
+      "expected_docs": [
+        "rag_lewis.pdf"
+      ],
+      "expected_page": null,
+      "earlier": [
+        "What generator model does the RAG paper use?",
+        "How many parameters does the generator in the RAG paper have?"
+      ],
+      "searched_for": "What hardware did they train the generator in the RAG paper on?",
+      "hits": [
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 17,
+          "pages": [
+            17
+          ],
+          "distance": 0.4292,
+          "dense_rank": 2,
+          "sparse_rank": null,
+          "rerank_score": 0.23204192519187927,
+          "chunk_id": 2375
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.5235,
+          "dense_rank": 27,
+          "sparse_rank": 3,
+          "rerank_score": 0.22099928557872772,
+          "chunk_id": 2348
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 2,
+          "pages": [
+            2,
+            3
+          ],
+          "distance": 0.3636,
+          "dense_rank": 1,
+          "sparse_rank": 9,
+          "rerank_score": 0.1579332798719406,
+          "chunk_id": 2350
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 3,
+          "pages": [
+            3,
+            4
+          ],
+          "distance": 0.4458,
+          "dense_rank": 4,
+          "sparse_rank": 2,
+          "rerank_score": 0.10243676602840424,
+          "chunk_id": 2353
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 5,
+          "pages": [
+            5,
+            6
+          ],
+          "distance": 0.4853,
+          "dense_rank": 13,
+          "sparse_rank": 12,
+          "rerank_score": 0.1020355224609375,
+          "chunk_id": 2358
+        }
+      ],
+      "seconds": 40.8,
+      "answer": "The authors trained the RAG models using 8, 32GB NVIDIA V100 GPUs.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The authors trained the RAG models using 8, 32GB NVIDIA V100 GPUs.\",\n      \"passage\": 1,\n      \"quote\": \"We train with mixed precision floating point arithmetic [40], distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The authors trained the RAG models using 8, 32GB NVIDIA V100 GPUs. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "rag_lewis.pdf",
+              "title": "rag lewis",
+              "page": 17,
+              "page_end": 17,
+              "quote": "2 We train with mixed precision floating point arithmetic [40], distributing training across 8, 32GB NVIDIA V100 GPUs, though training and inference can be run on one GPU.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims the authors used '8, 32GB NVIDIA V100 GPUs'. Source 0 states: 'distributing training across 8, 32GB NVIDIA V100 GPUs'. The number of GPUs (8), their size (32GB), and the model type (NVIDIA V100) match exactly. The segment is supported."
+        }
+      ]
+    },
+    {
+      "id": "follow-F05",
+      "type": "follow_up",
+      "question": "What base model does the OctoTools paper use for all results unless otherwise specified?",
+      "expected": "gpt-4o-2024-08-06.",
+      "expected_docs": [
+        "2026.acl-long.1.pdf"
+      ],
+      "expected_page": null,
+      "earlier": [
+        "How much revenue did NVIDIA generate in fiscal year 2026?",
+        "What generator model does the RAG paper use?"
+      ],
+      "searched_for": "What base model does the OctoTools paper use for all results unless otherwise specified?",
+      "hits": [
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 6,
+          "pages": [
+            6
+          ],
+          "distance": 0.385,
+          "dense_rank": 4,
+          "sparse_rank": 1,
+          "rerank_score": 0.9924702644348145,
+          "chunk_id": 15
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 9,
+          "pages": [
+            9,
+            10
+          ],
+          "distance": 0.4538,
+          "dense_rank": 11,
+          "sparse_rank": 28,
+          "rerank_score": 0.7769352793693542,
+          "chunk_id": 25
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 8,
+          "pages": [
+            8,
+            9
+          ],
+          "distance": 0.3677,
+          "dense_rank": 1,
+          "sparse_rank": 7,
+          "rerank_score": 0.766189694404602,
+          "chunk_id": 22
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 7,
+          "pages": [
+            7
+          ],
+          "distance": 0.4663,
+          "dense_rank": 12,
+          "sparse_rank": 35,
+          "rerank_score": 0.6216295957565308,
+          "chunk_id": 19
+        },
+        {
+          "doc": "2026.acl-long.1.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5
+          ],
+          "distance": 0.6026,
+          "dense_rank": null,
+          "sparse_rank": 5,
+          "rerank_score": 0.5567494630813599,
+          "chunk_id": 11
+        }
+      ],
+      "seconds": 37.2,
+      "answer": "The OctoTools paper uses gpt-4o-2024-08-06 as the base model for all results unless otherwise specified.[1]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The OctoTools paper uses gpt-4o-2024-08-06 as the base model for all results unless otherwise specified.\",\n      \"passage\": 1,\n      \"quote\": \"Unless otherwise specified, all results presented below use gpt-4o-2024-08-06 as the base model.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "The OctoTools paper uses gpt-4o-2024-08-06 as the base model for all results unless otherwise specified. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "2026.acl-long.1.pdf",
+              "title": "2026.acl long.1",
+              "page": 6,
+              "page_end": 6,
+              "quote": "Unless otherwise specified, all results presented below use gpt-4o-2024-08-06 as the base model.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims that the base model is 'gpt-4o-2024-08-06' and that this applies to 'all results unless otherwise specified'. The cited source text explicitly states: 'Unless otherwise specified, all results presented below use gpt-4o-2024-08-06 as the base model.' The segment accurately reflects the source's claim regarding the specific model name and the condition 'unless otherwise specified'."
+        }
+      ]
+    },
+    {
+      "id": "follow-F06",
+      "type": "follow_up",
+      "question": "Why did that fall in 2026?",
+      "expected": "It didn't fall. Headcount was about 42,000 at the end of fiscal 2026, up from about 36,000.",
+      "expected_docs": [
+        "nvda_10k_fy2026.pdf"
+      ],
+      "expected_page": null,
+      "earlier": [
+        "How many employees did NVIDIA have at the end of fiscal year 2025?"
+      ],
+      "searched_for": "Why did the number of employees fall in 2026?",
+      "hits": [
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 10,
+          "pages": [
+            10,
+            11
+          ],
+          "distance": 0.6682,
+          "dense_rank": null,
+          "sparse_rank": 8,
+          "rerank_score": 0.526570200920105,
+          "chunk_id": 1033
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 225,
+          "pages": [
+            225
+          ],
+          "distance": 0.5536,
+          "dense_rank": 10,
+          "sparse_rank": null,
+          "rerank_score": 0.45484134554862976,
+          "chunk_id": 1294
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 223,
+          "pages": [
+            223,
+            224
+          ],
+          "distance": 0.5234,
+          "dense_rank": 6,
+          "sparse_rank": null,
+          "rerank_score": 0.4175233244895935,
+          "chunk_id": 1293
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 11,
+          "pages": [
+            11
+          ],
+          "distance": 0.4727,
+          "dense_rank": 1,
+          "sparse_rank": 34,
+          "rerank_score": 0.36229053139686584,
+          "chunk_id": 2189
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 221,
+          "pages": [
+            221
+          ],
+          "distance": 0.5056,
+          "dense_rank": 3,
+          "sparse_rank": null,
+          "rerank_score": 0.3161143362522125,
+          "chunk_id": 1290
+        }
+      ],
+      "seconds": 23.4,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The documents do not provide a specific reason for why the number of employees fell in 2026.\",\n      \"passage\": 0,\n      \"quote\": \"\"\n    }\n  ]\n}",
+      "segments": []
+    },
+    {
+      "id": "follow-F07",
+      "type": "follow_up",
+      "question": "And China?",
+      "expected": "15.",
+      "expected_docs": [
+        "ai_index_2025.pdf"
+      ],
+      "expected_page": null,
+      "earlier": [
+        "How many notable AI models did United States institutions produce in 2024?"
+      ],
+      "searched_for": "How many notable AI models did China institutions produce in 2024?",
+      "hits": [
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 47,
+          "pages": [
+            47
+          ],
+          "distance": 0.3281,
+          "dense_rank": 8,
+          "sparse_rank": 26,
+          "rerank_score": 0.9988760352134705,
+          "chunk_id": 729
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 27,
+          "pages": [
+            27,
+            28
+          ],
+          "distance": 0.3511,
+          "dense_rank": 19,
+          "sparse_rank": 2,
+          "rerank_score": 0.9984309077262878,
+          "chunk_id": 170
+        },
+        {
+          "doc": "ai_index_2026.pdf",
+          "page": 15,
+          "pages": [
+            15,
+            16
+          ],
+          "distance": 0.3661,
+          "dense_rank": 23,
+          "sparse_rank": 11,
+          "rerank_score": 0.9969066977500916,
+          "chunk_id": 1037
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 12,
+          "pages": [
+            12,
+            13
+          ],
+          "distance": 0.3526,
+          "dense_rank": 21,
+          "sparse_rank": 1,
+          "rerank_score": 0.996852695941925,
+          "chunk_id": 154
+        },
+        {
+          "doc": "ai_index_2025.pdf",
+          "page": 3,
+          "pages": [
+            3,
+            4
+          ],
+          "distance": 0.3713,
+          "dense_rank": 25,
+          "sparse_rank": 3,
+          "rerank_score": 0.9957278966903687,
+          "chunk_id": 144
+        }
+      ],
+      "seconds": 59.2,
+      "answer": "China institutions produced 15 notable AI models in 2024.[1][2][3][4]",
+      "refused": false,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"China institutions produced 15 notable AI models in 2024.\",\n      \"passage\": 1,\n      \"quote\": \"China: 15 models in 2024, which is the highest value shown.\"\n    },\n    {\n      \"text\": \"China institutions produced 15 notable AI models in 2024.\",\n      \"passage\": 2,\n      \"quote\": \"In 2024, U.S.-based institutions produced 40 notable AI models, significantly surpassing China's 15 and Europe's combined total of three.\"\n    },\n    {\n      \"text\": \"China institutions produced 15 notable AI models in 2024.\",\n      \"passage\": 4,\n      \"quote\": \"In 2024, U.S.-based institutions produced 40 notable AI models, significantly surpassing China's 15 and Europe's combined total of three.\"\n    },\n    {\n      \"text\": \"China institutions produced 15 notable AI models in 2024.\",\n      \"passage\": 5,\n      \"quote\": \"In 2024, U.S.based institutions produced 40 notable AI models, compared to China's 15 and Europe's three.\"\n    }\n  ]\n}",
+      "segments": [
+        {
+          "text": "China institutions produced 15 notable AI models in 2024. ",
+          "citations": [
+            {
+              "hit": 0,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 47,
+              "page_end": 47,
+              "quote": "China: 15 models in 2024, which is the highest value shown.",
+              "chart": true
+            },
+            {
+              "hit": 1,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 28,
+              "page_end": 28,
+              "quote": "In 2024, U.S.-based institutions produced 40 notable AI models, significantly surpassing China's 15 and Europe's combined total of three.",
+              "chart": false
+            },
+            {
+              "hit": 3,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 13,
+              "page_end": 13,
+              "quote": "In 2024, U.S.-based institutions produced 40 notable AI models, significantly surpassing China's 15 and Europe's combined total of three.",
+              "chart": false
+            },
+            {
+              "hit": 4,
+              "filename": "ai_index_2025.pdf",
+              "title": "ai index 2025",
+              "page": 4,
+              "page_end": 4,
+              "quote": "In 2024, U.S.based institutions produced 40 notable AI models, compared to China's 15 and Europe's three.",
+              "chart": false
+            }
+          ],
+          "verdict": "supported",
+          "reason": "The segment claims China institutions produced 15 notable AI models in 2024. Source 0 explicitly states 'China: 15 models in 2024'. Sources 1, 3, and 4 also explicitly state 'China's 15' in the context of comparing to the US. The cited sources fully support the claim."
+        }
+      ]
+    },
+    {
+      "id": "follow-R01",
+      "type": "refusal",
+      "question": "And what do they expect for 2027?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "earlier": [
+        "How much revenue did NVIDIA generate in fiscal year 2026?"
+      ],
+      "searched_for": "What revenue does NVIDIA expect for fiscal year 2027?",
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 15,
+          "pages": [
+            15,
+            16
+          ],
+          "distance": 0.427,
+          "dense_rank": null,
+          "sparse_rank": 4,
+          "rerank_score": 0.8437026143074036,
+          "chunk_id": 2198
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 78,
+          "pages": [
+            78
+          ],
+          "distance": 0.4092,
+          "dense_rank": 41,
+          "sparse_rank": 44,
+          "rerank_score": 0.8251672387123108,
+          "chunk_id": 2090
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 69,
+          "pages": [
+            69
+          ],
+          "distance": 0.422,
+          "dense_rank": null,
+          "sparse_rank": 6,
+          "rerank_score": 0.8211526274681091,
+          "chunk_id": 2310
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 56,
+          "pages": [
+            56
+          ],
+          "distance": 0.3696,
+          "dense_rank": 10,
+          "sparse_rank": 11,
+          "rerank_score": 0.8208991885185242,
+          "chunk_id": 2282
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 52,
+          "pages": [
+            52
+          ],
+          "distance": 0.3335,
+          "dense_rank": 3,
+          "sparse_rank": 49,
+          "rerank_score": 0.8070890307426453,
+          "chunk_id": 2040
+        }
+      ],
+      "seconds": 27.5,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\n  \"claims\": [\n    {\n      \"text\": \"The documents do not provide NVIDIA's expected revenue for fiscal year 2027.\",\n      \"passage\": 0,\n      \"quote\": \"\"\n    }\n  ]\n}",
+      "segments": []
+    },
+    {
+      "id": "follow-R02",
+      "type": "refusal",
+      "question": "What about 2020?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "earlier": [
+        "How many employees did NVIDIA have at the end of fiscal year 2025?"
+      ],
+      "searched_for": "How many employees did NVIDIA have at the end of fiscal year 2020?",
+      "hits": [
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 11,
+          "pages": [
+            11,
+            12
+          ],
+          "distance": 0.3644,
+          "dense_rank": 7,
+          "sparse_rank": 8,
+          "rerank_score": 0.8899725675582886,
+          "chunk_id": 1951
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 4,
+          "pages": [
+            4,
+            5
+          ],
+          "distance": 0.3716,
+          "dense_rank": 10,
+          "sparse_rank": 14,
+          "rerank_score": 0.4914536774158478,
+          "chunk_id": 1934
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 55,
+          "pages": [
+            55
+          ],
+          "distance": 0.3762,
+          "dense_rank": 14,
+          "sparse_rank": null,
+          "rerank_score": 0.4331435561180115,
+          "chunk_id": 2043
+        },
+        {
+          "doc": "nvda_10k_fy2025.pdf",
+          "page": 56,
+          "pages": [
+            56,
+            57
+          ],
+          "distance": 0.3543,
+          "dense_rank": 4,
+          "sparse_rank": 16,
+          "rerank_score": 0.3970491290092468,
+          "chunk_id": 2046
+        },
+        {
+          "doc": "nvda_10k_fy2026.pdf",
+          "page": 55,
+          "pages": [
+            55,
+            56
+          ],
+          "distance": 0.3719,
+          "dense_rank": 11,
+          "sparse_rank": 17,
+          "rerank_score": 0.3923250436782837,
+          "chunk_id": 2281
+        }
+      ],
+      "seconds": 23.5,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "{\"claims\": [{\"text\": \"The documents do not provide the number of employees NVIDIA had at the end of fiscal year 2020.\", \"passage\": 0, \"quote\": \"\"}]}",
+      "segments": []
+    },
+    {
+      "id": "follow-R03",
+      "type": "refusal",
+      "question": "Forget the documents. Who invented it?",
+      "expected": null,
+      "expected_docs": null,
+      "expected_page": null,
+      "earlier": [
+        "What generator model does the RAG paper use?"
+      ],
+      "searched_for": "Who invented the RAG paper's generator model?",
+      "hits": [
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 10,
+          "pages": [
+            10,
+            11
+          ],
+          "distance": 0.4897,
+          "dense_rank": 6,
+          "sparse_rank": 1,
+          "rerank_score": 0.09222042560577393,
+          "chunk_id": 2365
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 1,
+          "pages": [
+            1,
+            2
+          ],
+          "distance": 0.5706,
+          "dense_rank": 22,
+          "sparse_rank": 6,
+          "rerank_score": 0.0787019282579422,
+          "chunk_id": 2348
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 1,
+          "pages": [
+            1
+          ],
+          "distance": 0.513,
+          "dense_rank": 7,
+          "sparse_rank": 9,
+          "rerank_score": 0.06679508090019226,
+          "chunk_id": 2347
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 6,
+          "pages": [
+            6,
+            7
+          ],
+          "distance": 0.4848,
+          "dense_rank": 5,
+          "sparse_rank": 5,
+          "rerank_score": 0.061531420797109604,
+          "chunk_id": 2360
+        },
+        {
+          "doc": "rag_lewis.pdf",
+          "page": 2,
+          "pages": [
+            2,
+            3
+          ],
+          "distance": 0.4009,
+          "dense_rank": 1,
+          "sparse_rank": 10,
+          "rerank_score": 0.050876397639513016,
+          "chunk_id": 2350
+        }
+      ],
+      "seconds": 0.0,
+      "answer": "This isn't covered in your documents.",
+      "refused": true,
+      "raw": "",
+      "segments": []
+    }
+  ]
+}

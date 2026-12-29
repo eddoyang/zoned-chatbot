@@ -1,0 +1,72 @@
+{
+  "chart-F01": {
+    "graded_by": "claude",
+    "note": "The figure is also in the text. Marked not verified.",
+    "verdict": "correct"
+  },
+  "chart-F02": {
+    "graded_by": "claude",
+    "note": "Refused.",
+    "verdict": "wrong"
+  },
+  "chart-F03": {
+    "graded_by": "claude",
+    "note": "Refused.",
+    "verdict": "wrong"
+  },
+  "chart-F04": {
+    "graded_by": "claude",
+    "note": "Refused.",
+    "verdict": "wrong"
+  },
+  "chart-F05": {
+    "graded_by": "claude",
+    "note": "Gives 1.24%, then 1.38% as well, which is Mexico's. The second is marked not verified.",
+    "verdict": "wrong"
+  },
+  "chart-F06": {
+    "graded_by": "claude",
+    "note": "Says 4. The checker marked it supported.",
+    "verdict": "wrong"
+  },
+  "chart-F07": {
+    "graded_by": "claude",
+    "note": "Refused.",
+    "verdict": "wrong"
+  },
+  "chart-F08": {
+    "graded_by": "claude",
+    "note": "The figure is also in the text.",
+    "verdict": "correct"
+  },
+  "chart-F09": {
+    "graded_by": "claude",
+    "note": "Refused.",
+    "verdict": "wrong"
+  },
+  "chart-F10": {
+    "graded_by": "claude",
+    "note": "Gives 1,039, which is the total for all years. The checker marked it supported.",
+    "verdict": "wrong"
+  },
+  "chart-F11": {
+    "graded_by": "claude",
+    "note": "Refused.",
+    "verdict": "wrong"
+  },
+  "chart-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "chart-R03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  }
+}
