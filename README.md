@@ -45,7 +45,7 @@ against its source
 | 3 | Table-aware ingestion, hybrid search, reranking, chunk context | Done |
 | 4 | Verified citations and reliable refusal | Done |
 | 5 | App: collections, PDF uploads, follow-ups, click a citation to see its source | Done |
-| v1 | Final evaluation on PDFs Zoned has never seen | Next |
+| v1 | Final evaluation on PDFs Zoned has never seen | Done |
 | 6 | Harder documents: scans, charts, questions needing several searches | Optional |
 
 
@@ -60,7 +60,23 @@ against its source
 5. **Refuse clearly.** If the documents don't answer the question, Zoned says so and shows the closest passages it found.
 
 ## Evaluation
-Scored on 33 questions over six real PDFs: 23 the documents answer and 10 they don't.
+### Final evaluation
+Run once on seven AI-related PDFs (799 pages) that Zoned had never seen, with 33 new questions written before the run and the code frozen at the `final-eval` tag.
+
+| Metric | Final |
+| --- | --- |
+| Answered correctly | **22/23** |
+| Unanswerable questions declined | **10/10** |
+| Answers with a wrong citation | **0** |
+
+- **The miss:** asked what penalties apply for not following the NIST AI framework, Zoned refused instead of saying that the framework is voluntary. Search had ranked that passage first.
+- **Declined, with extras:** 4 of the 10 said the answer wasn't in the documents, then added related facts from them. The script's own count is 6/10, because it only recognises the standard refusal message.
+- **Limits:** this is one run of 33 questions. Claude wrote them, a second Claude agent checked them against the PDFs, and Claude graded the answers. None of them need facts from two separate places, which is a known weak spot.
+
+The PDFs are listed in [`corpus_final/SOURCES.md`](corpus_final/SOURCES.md), the questions are in `eval/golden_final.jsonl`, and the answers and grades are in `eval/runs/final/`.
+
+### During development
+Scored on 33 other questions over six real PDFs: 23 the documents answer and 10 they don't.
 
 | Metric | Phase 2 | Phase 3 | Phase 4 |
 | --- | --- | --- | --- |
@@ -68,7 +84,7 @@ Scored on 33 questions over six real PDFs: 23 the documents answer and 10 they d
 | Unanswerable questions declined | 10/10 | 10/10 | **10/10** |
 | Answers with a wrong citation | not checked | 4 | **0** |
 
-Phases 3 and 4 were graded by Claude against the source PDFs. **These questions and PDFs also guided development, so the scores likely overstate how Zoned does on new documents.** The final evaluation will use PDFs it has never seen, and hasn't been run yet.
+Phases 3 and 4 were graded by Claude against the source PDFs. **These questions and PDFs also guided development, so the scores likely overstate how Zoned does on new documents.** That is why the final evaluation above used new ones.
 
 Phase 5 didn't change how answers are written or checked. Two smaller tests cover what it added:
 - **Follow-ups:** 5 of 7 answerable follow-ups were correct, and nothing was made up for the 3 that the documents don't cover. Both misses came from search not finding the right passage.

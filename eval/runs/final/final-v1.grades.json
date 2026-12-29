@@ -1,0 +1,167 @@
+{
+  "final-F01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F04": {
+    "graded_by": "claude",
+    "note": "Correct model named, but the 79.4 score it got isn't given. The aside marked unverified is true (Tables 4 and 5, pp.17 and 24), but its citations don't show it. Two sentences run together where 85.3 is repeated.",
+    "verdict": "correct"
+  },
+  "final-F05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F07": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F08": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F09": {
+    "graded_by": "claude",
+    "note": "Correct on the second try. The first reply had no citations.",
+    "verdict": "correct"
+  },
+  "final-F10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F11": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F12": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F13": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F14": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-F15": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-P01": {
+    "graded_by": "claude",
+    "note": "Corrects the false premise and names the checkpoint used instead.",
+    "verdict": "correct"
+  },
+  "final-P02": {
+    "graded_by": "claude",
+    "note": "Wrongly refused. The framework says it is voluntary (p.7), and that passage was the top search result, so this is an answering miss, not a search one.",
+    "verdict": "refused"
+  },
+  "final-R01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-R06": {
+    "graded_by": "claude",
+    "note": "Declines in words: says the company isn't named, then gives the related energy figure.",
+    "verdict": "hedged"
+  },
+  "final-R07": {
+    "graded_by": "claude",
+    "note": "Declines in words, then describes how NIST gathered feedback. The last sentence is cut off after 'so' because the refusal marker was removed.",
+    "verdict": "hedged"
+  },
+  "final-R08": {
+    "graded_by": "claude",
+    "note": "Declines in words: says no headcount is given, then describes the group.",
+    "verdict": "hedged"
+  },
+  "final-R09": {
+    "graded_by": "claude",
+    "note": "Declines in words: says there is no 2025 figure, then gives 2023 and 2024, each clearly labelled.",
+    "verdict": "hedged"
+  },
+  "final-R10": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "refused"
+  },
+  "final-W01": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-W02": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-W03": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-W04": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-W05": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  },
+  "final-W06": {
+    "graded_by": "claude",
+    "note": "",
+    "verdict": "correct"
+  }
+}
