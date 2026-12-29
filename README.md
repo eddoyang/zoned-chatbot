@@ -35,29 +35,9 @@ against its source
 
 ## How it works
 
-```mermaid
-flowchart TD
-    subgraph add ["Adding a PDF"]
-        pdf(["PDF"]) --> parse["Read text, tables and pages<br/><i>Docling, on your computer</i>"]
-        pdf -- "no readable text" --> scan(["Refused"])
-        parse --> embed["Split into passages, make vectors<br/><i>OpenAI</i>"]
-        embed --> db[("Postgres<br/>+ pgvector")]
-    end
+![Adding a PDF: it is read, split into passages and stored. Asking a question: Zoned searches the stored passages, ranks them, answers and checks the answer, ending in either a cited answer or "Not in your documents".](images/workflow.svg)
 
-    subgraph ask ["Asking a question"]
-        question(["Question"]) -- "follow-up" --> rewrite["Rewrite in full<br/><i>Claude</i>"]
-        question --> search["Search by meaning and keyword<br/><i>OpenAI, Postgres</i>"]
-        rewrite --> search
-        search --> rerank["Rerank, keep the best 5<br/><i>on your computer</i>"]
-        rerank --> answer["Answer from those passages<br/><i>Claude</i>"]
-        rerank -- "nothing relevant" --> refused(["Not in your documents"])
-        answer -- "no answer or no citations" --> refused
-        answer --> check["Check each claim<br/><i>a second Claude model</i>"]
-        check --> shown(["Answer with numbered sources"])
-    end
-
-    db --> search
-```
+Reading and ranking happen on your computer. OpenAI's embeddings power the search, and Claude writes and checks the answers.
 
 ### How an answer is checked
 1. **Complete the question.** A follow-up such as "what about 2025?" is rewritten in full, using only your earlier questions, and the app shows what it searched for.

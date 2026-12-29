@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 822 257" width="822" height="257" role="img" aria-labelledby="t">
+  <title id="t">How Zoned works</title>
+  <style>
+    text { font: 600 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #fff; text-anchor: middle }
+    .label { font-size: 13px; fill: #7d8590; text-anchor: start }
+    path { fill: none; stroke: #8b949e; stroke-width: 2 }
+    #tip path { fill: #8b949e; stroke: none }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+  <text class="label" x="1" y="14">Add a PDF</text>
+  <rect x="1" y="24" width="110" height="44" rx="22" fill="#6b7480"/>
+  <text x="56" y="51">PDF</text>
+  <rect x="143" y="24" width="110" height="44" rx="8" fill="#2f6fd0"/>
+  <text x="198" y="51">Read</text>
+  <path d="M114 46H138" marker-end="url(#tip)"/>
+  <rect x="285" y="24" width="110" height="44" rx="8" fill="#2f6fd0"/>
+  <text x="340" y="51">Split</text>
+  <path d="M256 46H280" marker-end="url(#tip)"/>
+  <rect x="427" y="24" width="110" height="44" rx="8" fill="#2f6fd0"/>
+  <text x="482" y="51">Store</text>
+  <path d="M398 46H422" marker-end="url(#tip)"/>
+  <text class="label" x="1" y="126">Ask a question</text>
+  <rect x="1" y="136" width="110" height="44" rx="22" fill="#6b7480"/>
+  <text x="56" y="163">Question</text>
+  <rect x="143" y="136" width="110" height="44" rx="8" fill="#2f6fd0"/>
+  <text x="198" y="163">Search</text>
+  <path d="M114 158H138" marker-end="url(#tip)"/>
+  <rect x="285" y="136" width="110" height="44" rx="8" fill="#2f6fd0"/>
+  <text x="340" y="163">Rank</text>
+  <path d="M256 158H280" marker-end="url(#tip)"/>
+  <rect x="427" y="136" width="110" height="44" rx="8" fill="#2f6fd0"/>
+  <text x="482" y="163">Answer</text>
+  <path d="M398 158H422" marker-end="url(#tip)"/>
+  <rect x="569" y="136" width="110" height="44" rx="8" fill="#2f6fd0"/>
+  <text x="624" y="163">Check</text>
+  <path d="M540 158H564" marker-end="url(#tip)"/>
+  <rect x="711" y="136" width="110" height="44" rx="22" fill="#1f7a3d"/>
+  <text x="766" y="163">Cited answer</text>
+  <path d="M682 158H706" marker-end="url(#tip)"/>
+  <path d="M482 71V94a8 8 0 0 1 -8 8H206a8 8 0 0 0 -8 8V131" marker-end="url(#tip)"/>
+  <path d="M482 183V207" marker-end="url(#tip)"/>
+  <rect x="394" y="212" width="176" height="44" rx="22" fill="#a85a14"/>
+  <text x="482" y="239">Not in your documents</text>
+</svg>
