@@ -71,6 +71,7 @@ Run once on seven AI-related PDFs (799 pages) that Zoned had never seen, with 33
 
 - **The miss:** asked what penalties apply for not following the NIST AI framework, Zoned refused instead of saying that the framework is voluntary. Search had ranked that passage first.
 - **Declined, with extras:** 4 of the 10 said the answer wasn't in the documents, then added related facts from them. The script's own count is 6/10, because it only recognises the standard refusal message.
+- **An unverified remark:** one correct answer (F04) added a true side remark, but the passages it cited don't show it. The app marked it as not verified, so it isn't counted as a wrong citation.
 - **Limits:** this is one run of 33 questions. Claude wrote them, a second Claude agent checked them against the PDFs, and Claude graded the answers. None of them need facts from two separate places, which is a known weak spot.
 
 The PDFs are listed in [`corpus_final/SOURCES.md`](corpus_final/SOURCES.md), the questions are in `eval/golden_final.jsonl`, and the answers and grades are in `eval/runs/final/`.
